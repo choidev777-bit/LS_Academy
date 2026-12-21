@@ -1,0 +1,771 @@
+// Cable → neural network. The cable surface, optical fibres and synapses
+// share one coordinate system, clock and interactive displacement field.
+(() => {
+  "use strict";
+  const hero = document.querySelector(".hero");
+  const canvas = hero.querySelector("canvas");
+  const gl = canvas.getContext("webgl2", { alpha: false, antialias: false });
+  if (!gl) return;
+
+  const common = `#version 300 es
+  precision highp float;
+  // x uses the viewport width, y and z use the available artwork height.
+  uniform vec4 layoutPx; // width, height, centre y, artwork height
+  uniform float t, pixel, narrow;
+  uniform vec3 cursor;
+  uniform vec4 pull;
+  uniform vec4 waves[4];
+  uniform bool daylight;
+  const float TAU = 6.28318530718;
+  float bell(float d) { return exp(-d*d); }
+  float ratio() { return layoutPx.x/layoutPx.w; }
+
+  // Currents run along the cable and fan out through the same connections.
+  float signalAt(float x, float phase) {
+    float d = fract(x*1.62 - .325*t + phase + .5) - .5;
+    return .76*bell(d/.066) + 1.25*bell(d/.012);
+  }
+  // Advance to the next whole cycle so all four currents arrive together.
+  float cablePhase(float x, float wire) {
+    return mix(wire*.212,step(.1,wire),smoothstep(.31,.57,x));
+  }
+  vec3 braid(float x, float wire) {
+    float spin = .58*sin(t*.63) + .17*t;
+    float a = TAU*(wire*.25 + .05 + x*1.09 + 2.82*x*x) + spin;
+    float r = mix(.246,.059,smoothstep(-.035,.454,x));
+    float centre = -.075*sin(14.2*x-.26+.18*sin(t*.7))
+                 + .018*sin(23.*x+t*.77) + .026*sin(t*.42+8.*x);
+    return vec3(x,centre+r*cos(a),r*sin(a));
+  }
+  // Circular cross section in the plane perpendicular to the 3D centreline.
+  vec3 strand(float x, float wire, float theta, float scale, out vec3 normal) {
+    vec3 centre = braid(x,wire);
+    vec3 tangent = normalize((braid(x+.001,wire)-centre)*vec3(ratio(),1.,1.));
+    vec3 up = normalize(cross(vec3(0.,0.,1.),tangent));
+    vec3 side = cross(tangent,up);
+    float a = theta + x*13. - t*.34 + wire;
+    normal = cos(a)*up+sin(a)*side;
+    float taper = smoothstep(.13,.51,x);
+    float r = mix(.060,.029,taper)*(1.-.29*narrow);
+    r *= 1.+.065*sin(7.*theta) + .055*cos(wire*2.7);
+    return centre + normal*vec3(1./ratio(),1.,1.)*(r*scale);
+  }
+  vec3 synapse(vec3 p) {
+    float phase = p.x*29. + p.y*12. + p.z*23.;
+    p.xy += vec2(.007*sin(t*.49 + phase),.013*cos(t*.63 + phase));
+    p.y += .018*sin(t*.58+6.*p.x);
+    p.z += .023*sin(.5*t + p.y*9.);
+    return p;
+  }
+
+  // Use the same transform for both sides of every join during a drag.
+  vec3 project(vec3 p, out float heat, out float rippleHeat) {
+    vec2 aspect = vec2(ratio(),1.);
+    vec2 xy = vec2(p.x*layoutPx.x,layoutPx.z+p.y*layoutPx.w)/layoutPx.w;
+    xy += cursor.z*(cursor.xy-.5)*p.z*.115;
+    vec2 local = xy-pull.xy*aspect;
+    xy += pull.zw*exp(-dot(local,local)*9.);
+    vec2 rel = xy-cursor.xy*aspect;
+    float d = length(rel);
+    heat = cursor.z*bell(d/.161);
+    rippleHeat = 0.;
+    xy += rel*(.32*heat);
+    for(int i=0;i<4;i++){
+      if(waves[i].w<=0.) continue;
+      vec2 delta = xy-waves[i].xy*aspect;
+      float dist = length(delta);
+      float offset = dist-waves[i].z;
+      float amp = waves[i].w*bell(offset/.069);
+      heat += 1.6*amp;
+      rippleHeat += 1.6*amp;
+      xy += delta/max(dist,.01)*(.046*amp*cos(offset*37.));
+    }
+    vec2 ndc = xy*layoutPx.w/layoutPx.xy;
+    return vec3(2.*ndc.x-1.,1.-2.*ndc.y,-p.z);
+  }
+  float glowHeat(float heat, float rippleHeat) {
+    // In the light palette, larger blue values produce darker ink.
+    return daylight ? heat-.64*rippleHeat : heat;
+  }`;
+
+  const cableVS =
+    common +
+    `
+  layout(location=0) in vec4 bead; // distance, cable number, angle, unique seed
+  uniform bool halo;
+  out vec3 shade;
+  out float light;
+  out float jacket;
+  void main() {
+    vec3 n;
+    float x = bead.x, wire = bead.y, a = bead.z, seed = bead.w;
+    float unravel = smoothstep(.376,.524,x);
+    float fuzz = .62*unravel*unravel*seed;
+    vec3 p = strand(x,wire,a,1.+fuzz*1.9,n);
+    float touch, ripple;
+    vec3 clip = project(p,touch,ripple);
+    touch = glowHeat(touch,ripple);
+    jacket = 1.-smoothstep(.386,.51,x);
+    float z = clamp(.6+1.6*p.z,.19,1.);
+    float fresnel = pow(1.-abs(n.z),2.);
+    float diffuse = max(0.,dot(n,normalize(vec3(-.3,-.8,.65))));
+    float specular = pow(max(0.,dot(n,normalize(vec3(.13,-.53,.83)))),14.);
+    float ribbon = pow(.5+.5*cos(7.*a),6.);
+    float pulse = signalAt(x,cablePhase(x,wire)+.008*cos(a*3.));
+    float path = pow(.5+.5*cos(a*3.+2.*wire),10.);
+    float glitter = .5+.5*sin(4.3*t+seed*118.);
+    light = (.38*specular + .23*ribbon + .33*fresnel
+            + pulse*(.25+ribbon*.54+path*.69) + .87*touch)*
+            (.48+.52*z)*(.48+.64*seed+.21*glitter);
+    light += .45*step(.95,seed)*glitter;
+    float opacity = 1.-smoothstep(.403,.521,x);
+    float diameter = (2.65 + 1.6*seed + .62*ribbon)*(.82+.38*z)*pixel;
+    if (seed > opacity || n.z<-.22) {
+      gl_Position=vec4(2.,2.,2.,1.);
+      gl_PointSize=1.;
+      shade=vec3(0.);
+      return;
+    }
+    shade = (vec3(.004,.033,.143) + vec3(.01,.16,.55)*diffuse
+           + vec3(.02,.19,.58)*ribbon)*(.28+.72*z)*(.42+.59*seed);
+    shade += vec3(.046,.34,.91)*light + vec3(.49,.61,.89)*smoothstep(.69,1.39,light);
+    if(halo) {
+      diameter *= 4.8;
+      clip.z -= .016;
+      if(light<.40) clip.x=2.;
+    }
+    gl_Position=vec4(clip,1.);
+    gl_PointSize=max(1.,diameter);
+  }`;
+  const cableFS = `#version 300 es
+  precision highp float;
+  in vec3 shade;
+  in float light;
+  in float jacket;
+  uniform bool halo, daylight;
+  out vec4 color;
+  void main(){
+    vec2 uv = gl_PointCoord*2.-1.;
+    float r2=dot(uv,uv);
+    if(r2>1.) discard;
+    if(halo) {
+      float bloom = max(0.,light-.40)*exp(-4.*r2)*.093;
+      color=vec4(vec3(.03,.28,1.)*bloom,1.);
+    } else {
+      vec3 normal=vec3(uv,sqrt(1.-r2));
+      float lambert=max(0.,dot(normal,normalize(vec3(-.35,-.6,.81))));
+      float glint = pow(max(0.,dot(normal,normalize(vec3(-.15,-.29,.95)))),21.);
+      vec3 c = shade*(.31+.83*lambert)+vec3(.17,.4,.88)*glint*(.22+.53*light);
+      if (daylight) c.b += .055*jacket*(1.-min(c.b,1.));
+      color=vec4(c,1.);
+    }
+  }`;
+
+  // Each optical fibre has the position and tangent of a particular braid
+  // filament at the inlet and the exact animated node position at the outlet.
+  const routes = `
+  vec3 route(vec4 src, vec4 dst, float u, float seed) {
+    vec3 b = synapse(dst.xyz);
+    if(src.w >= 0.) {
+      vec3 normal;
+      float x=mix(src.x,dst.x,u);
+      vec3 a=strand(x,src.w,src.y,src.z,normal);
+      float s=smoothstep(.0,.97,u);
+      vec3 p=mix(a,vec3(x,b.yz),s);
+      p.y += sin(u*3.14159)*(.032*sin(34.*seed + t*.45)+.046*(seed-.5));
+      p.x += (b.x-dst.x)*s;
+      return p;
+    }
+    vec3 a=synapse(src.xyz);
+    vec3 p=mix(a,b,u);
+    p.y += u*(1.-u)*(b.x-a.x)*(.7*seed-.35);
+    return p;
+  }`;
+  const linkVS =
+    common +
+    routes +
+    `
+  layout(location=0) in vec4 src;
+  layout(location=1) in vec4 dst;
+  layout(location=2) in vec4 info; // fraction, side, random seed, layer brightness
+  uniform bool halo;
+  out float side, energy, power;
+  void main(){
+    float u=info.x;
+    side=info.y;
+    vec3 p=route(src,dst,u,info.z);
+    float touch, ripple, ignoredHeat, ignoredRipple;
+    vec3 q=project(p,touch,ripple);
+    vec3 next=project(route(src,dst,u+.002,info.z),ignoredHeat,ignoredRipple);
+    vec2 dir=normalize((next.xy-q.xy)*layoutPx.xy+vec2(.00001,0.));
+    float thickness=halo ? 7. : 1.38;
+    q.xy+=vec2(-dir.y,dir.x)*side*thickness*max(.85,pixel)/layoutPx.xy;
+    gl_Position=vec4(q,1.);
+    float phase=src.w>=0. ? cablePhase(p.x,src.w) : 0.;
+    energy = signalAt(p.x,phase+info.z*.034) + glowHeat(touch,ripple)*1.36;
+    float depth=clamp(.74+p.z*1.5,.21,1.3);
+    power=info.w*depth*(.60+.39*info.z)*(.86+.14*sin(t*2.+info.z*41.));
+    if(src.w>=0.) power*=smoothstep(.0,.18,u);
+  }`;
+  const linkFS = `#version 300 es
+  precision highp float;
+  in float side,energy,power;
+  uniform bool halo;
+  out vec4 color;
+  void main(){
+    float alpha = halo ? .17*exp(-3.9*side*side) : 1.-smoothstep(.21,1.,abs(side));
+    vec3 c = vec3(.033,.34,1.) + vec3(.29,.83,1.4)*energy;
+    color=vec4(c*alpha*power,1.);
+  }`;
+  const sparkVS =
+    common +
+    routes +
+    `
+  layout(location=0) in vec4 src;
+  layout(location=1) in vec4 dst;
+  layout(location=2) in vec4 info; // role, diameter, seed, radiance
+  out vec3 glow;
+  out float kind;
+  void main() {
+    kind=info.x;
+    float size=info.y, seed=info.z;
+    vec3 p;
+    float intensity=info.w;
+    if (kind==0.) {
+      p=synapse(src.xyz);
+    } else if (kind==1.) {
+      float u=fract(seed*87.+t*(.33+.45*seed));
+      p=route(src,dst,u,seed);
+      intensity*=smoothstep(0.,.13,u)*(1.-smoothstep(.80,1.,u));
+    } else if (kind==3.) {
+      // Small beads cling to the individual fibres after the jacket ends.
+      float u=dst.w;
+      p=route(src,dst,u,seed);
+      intensity*=smoothstep(.04,.3,u)*(1.-smoothstep(.31,1.,u));
+    } else {
+      p=src.xyz;
+      p.x+=.009*cos(seed*32.+t*.4);
+      p.y+=.019*sin(seed*58.+t*.62);
+      if(src.w>=0.) {
+        vec3 normal;
+        p=strand(p.x,src.w,seed*TAU,src.z,normal);
+      }
+    }
+    float touch, ripple;
+    vec3 q=project(p,touch,ripple);
+    float pulse=signalAt(p.x,.03*seed);
+    float flash=pulse+glowHeat(touch,ripple);
+    float flicker=.75+.25*sin(seed*180.+t*2.5);
+    float depth=clamp(.74+1.2*p.z,.23,1.3);
+    float strength=intensity*depth*(flicker+flash*.83);
+    float diameter = size * pixel * (1.+.13*(pulse+touch));
+    gl_PointSize=max(1.,diameter);
+    gl_Position=vec4(q,1.);
+    glow=vec3(strength, seed, flash);
+  }`;
+  const sparkFS = `#version 300 es
+  precision highp float;
+  in vec3 glow;
+  in float kind;
+  out vec4 color;
+  void main(){
+    vec2 uv=gl_PointCoord*2.-1.;
+    float d=length(uv);
+    if(d>1.) discard;
+    vec3 blue=mix(vec3(.035,.22,1.),vec3(.036,.52,1.),glow.y);
+    vec3 c;
+    if(kind==0.){
+      float core=1.-smoothstep(.081,.126,d);
+      float edge=exp(-abs(d-.19)*76.);
+      c = blue*(.31*exp(-4.8*d*d)+1.27*exp(-27.*d*d)+.35*edge);
+      c+=vec3(.78,1.,1.)*(core*1.35+.43*exp(-70.*d*d));
+      c+=blue*.34*exp(-abs(uv.y)*43.-abs(uv.x)*3.3);
+    } else if(kind==1.) {
+      c=blue*exp(-5.*d*d)+vec3(.72,.95,1.)*exp(-31.*d*d);
+    } else {
+      c=blue*(1.-smoothstep(.2,1.,d));
+    }
+    color=vec4(c*glow.x,1.);
+  }`;
+
+  // A deterministic graph keeps the same connections while resizing.
+  function geometry(compact) {
+    let state = 3792;
+    const random = () => {
+      state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+      return state / 4294967296;
+    };
+    const beads = [],
+      lines = [],
+      sparks = [];
+    const blank = [0, 0, 0, 0];
+    const count = compact ? 189 : 339;
+    const strands = compact ? 35 : 49;
+    for (let wire = 0; wire < 4; wire++) {
+      for (let j = 0; j < strands; j++) {
+        const angle = (2 * Math.PI * j) / strands;
+        for (let i = 0; i < count; i++) {
+          const k = (i + (j % 2) * 0.5 + random() * 0.11) / count;
+          const x = -0.081 + 0.611 * k;
+          beads.push(x, wire, angle, random());
+        }
+      }
+      // Loose dots just beyond the jacket show the direction of each cable.
+      for (let k = 0; k < (compact ? 175 : 460); k++) {
+        sparks.push(
+          random() * 0.56,
+          0,
+          1.08 + random() ** 3 * 1.28,
+          wire,
+          ...blank,
+          2,
+          1 + random() * 3,
+          random(),
+          random() * 0.89,
+        );
+      }
+    }
+
+    function link(from, to, weight, traveller) {
+      const seed = random();
+      const steps = from[3] >= 0 ? 48 : 7;
+      const vertex = (i, side) =>
+        lines.push(...from, ...to, i / steps, side, seed, weight);
+      for (let i = 0; i < steps; i++) {
+        vertex(i, -1);
+        vertex(i, 1);
+        vertex(i + 1, -1);
+        vertex(i + 1, -1);
+        vertex(i, 1);
+        vertex(i + 1, 1);
+      }
+      if (traveller)
+        sparks.push(...from, ...to, 1, 6 + 8 * random(), seed, weight * 2.4);
+      if (from[3] >= 0) {
+        const n = compact ? 25 : 52;
+        for (let j = 1; j < n; j++) {
+          const u = (j + 0.4 * Math.sin(j * 17 + seed)) / n;
+          sparks.push(
+            ...from,
+            to[0],
+            to[1],
+            to[2],
+            u,
+            3,
+            2.7 + 1.3 * Math.cos(j * 13 + seed * 9),
+            seed,
+            weight * 1.54,
+          );
+        }
+      }
+    }
+
+    // Staggered layers widen away from the bundle. Depth controls both
+    // luminance and parallax, with a dim secondary web behind the main one.
+    function graph(back) {
+      const columns = [];
+      const counts = compact ? [5, 7, 8, 10, 11, 12] : [6, 9, 13, 16, 19, 22];
+      for (let i = 0; i < counts.length; i++) {
+        const nodes = [];
+        const n = counts[i];
+        const spread = [0.158, 0.262, 0.35, 0.419, 0.456, 0.496][i];
+        for (let j = 0; j < n; j++) {
+          const x =
+            0.593 + i * 0.096 + (random() - 0.5) * 0.066 + (back ? 0.034 : 0);
+          const y =
+            ((2 * (j + 0.19 + 0.62 * random())) / n - 1) * spread -
+            0.038 * Math.sin(0.86 * i) +
+            0.036;
+          const z = back ? -0.32 + random() * 0.13 : random() * 0.36 - 0.13;
+          const node = [x, y, z, -1];
+          nodes.push(node);
+          const hub = !back && ((j + 2 * i) % 4 === 1 || (i === 0 && j === 2));
+          const size = back
+            ? 8 + random() * 17
+            : hub
+              ? 65 + random() * 21
+              : 22 + random() * 28;
+          sparks.push(
+            ...node,
+            ...blank,
+            0,
+            size,
+            random(),
+            back ? 0.55 : hub ? 1.57 : 1.06,
+          );
+          if (hub) {
+            for (let k = 0; k < 29; k++) {
+              const r = random() * 0.044;
+              const a = 6.283 * random();
+              sparks.push(
+                x + r * 0.43 * Math.cos(a),
+                y + r * Math.sin(a),
+                z,
+                -1,
+                ...blank,
+                2,
+                random() * 3 + 1,
+                random(),
+                random(),
+              );
+            }
+          }
+        }
+        const prev = columns.at(-1);
+        if (prev) {
+          const paths = new Set();
+          const join = (a, b, weight) => {
+            const key = a[0] + ":" + b[0];
+            if (paths.has(key)) return;
+            paths.add(key);
+            link(a, b, weight * (back ? 0.34 : 1), !back && random() < 0.29);
+          };
+          const closest = (arr, node) =>
+            arr
+              .slice()
+              .sort(
+                (a, b) => Math.abs(a[1] - node[1]) - Math.abs(b[1] - node[1]),
+              );
+          for (const node of nodes) {
+            const near = closest(prev, node);
+            join(near[0], node, 0.71 + random() * 0.45);
+            join(near[1], node, 0.36 + random() * 0.45);
+            if (random() < 0.78) join(near[2], node, 0.2 + random() * 0.34);
+            if (random() < 0.42)
+              join(near[Math.min(near.length - 1, 4)], node, 0.27);
+          }
+          for (const node of prev) join(node, closest(nodes, node)[0], 0.7);
+        }
+        for (let j = 1; j < n; j++) {
+          if (random() < 0.61)
+            link(nodes[j - 1], nodes[j], back ? 0.082 : 0.3, false);
+        }
+        columns.push(nodes);
+      }
+      return columns;
+    }
+    const layers = graph(false);
+    if (!compact) graph(true);
+    for (let wire = 0; wire < 4; wire++) {
+      const destinations = layers[0].length;
+      for (let j = 0; j < (compact ? 11 : 19); j++) {
+        const layer = j < destinations * 2 ? 0 : 1;
+        const to = layers[layer][j % layers[layer].length];
+        const from = [
+          0.379 + random() * 0.092,
+          6.283 * random(),
+          0.72 + random() * 0.49,
+          wire,
+        ];
+        link(from, to, layer ? 0.2 : 0.38 + random() * 0.48, true);
+      }
+    }
+    for (let i = 0; i < (compact ? 420 : 1300); i++) {
+      const x = 0.43 + random() * 0.61;
+      const y = (random() - 0.5) * (0.32 + 1.65 * (x - 0.4));
+      sparks.push(
+        x,
+        y,
+        random() * 0.4 - 0.26,
+        -1,
+        ...blank,
+        2,
+        1 + random() ** 2 * 4,
+        random(),
+        0.15 + random() * 0.73,
+      );
+    }
+    return { beads, lines, sparks };
+  }
+
+  let programs,
+    meshes,
+    mode,
+    ready = false;
+  let frame = 0,
+    previous = 0,
+    visible = true,
+    t = 0,
+    clock = 0,
+    settle = 0;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const view = new Float32Array(4);
+  const waveData = new Float32Array(16);
+  const taps = [];
+  const mouse = {
+    id: null,
+    x: 0.5,
+    y: 0.5,
+    active: false,
+    heat: 0,
+    dx: 0,
+    dy: 0,
+    ox: 0,
+    oy: 0,
+  };
+  const spring = [0, 0],
+    speed = [0, 0];
+
+  function program(vs, fs) {
+    const id = gl.createProgram();
+    for (const [type, source] of [
+      [gl.VERTEX_SHADER, vs],
+      [gl.FRAGMENT_SHADER, fs],
+    ]) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+        throw Error(gl.getShaderInfoLog(shader));
+      gl.attachShader(id, shader);
+      gl.deleteShader(shader);
+    }
+    gl.linkProgram(id);
+    if (!gl.getProgramParameter(id, gl.LINK_STATUS))
+      throw Error(gl.getProgramInfoLog(id));
+    const uniforms = {};
+    for (const name of [
+      "layoutPx",
+      "t",
+      "pixel",
+      "narrow",
+      "cursor",
+      "pull",
+      "waves",
+      "halo",
+      "daylight",
+    ]) {
+      uniforms[name] = gl.getUniformLocation(id, name);
+    }
+    return { id, uniforms };
+  }
+
+  function upload(array, stride) {
+    const vao = gl.createVertexArray(),
+      buffer = gl.createBuffer();
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(array), gl.STATIC_DRAW);
+    for (let i = 0; i < stride / 4; i++) {
+      gl.enableVertexAttribArray(i);
+      gl.vertexAttribPointer(i, 4, gl.FLOAT, false, stride * 4, i * 16);
+    }
+    return { vao, buffer, count: array.length / stride };
+  }
+  function init() {
+    try {
+      programs = {
+        cable: program(cableVS, cableFS),
+        network: program(linkVS, linkFS),
+        stars: program(sparkVS, sparkFS),
+      };
+      gl.blendFunc(gl.ONE, gl.ONE);
+      meshes = null;
+      ready = true;
+      resize();
+    } catch (error) {
+      ready = false;
+      canvas.classList.remove("live");
+      console.error(error);
+    }
+  }
+  function resize() {
+    if (!ready) return;
+    const w = canvas.clientWidth,
+      h = canvas.clientHeight;
+    if (!w || !h) return;
+    const resolution = Math.min(
+      devicePixelRatio || 1,
+      2,
+      Math.sqrt(4400000 / (w * h)),
+    );
+    const compact = w < 700;
+    if (!meshes || mode !== compact) {
+      if (meshes)
+        for (const mesh of Object.values(meshes)) {
+          gl.deleteBuffer(mesh.buffer);
+          gl.deleteVertexArray(mesh.vao);
+        }
+      mode = compact;
+      const data = geometry(compact);
+      meshes = {
+        cable: upload(data.beads, 4),
+        network: upload(data.lines, 12),
+        stars: upload(data.sparks, 12),
+      };
+    }
+    canvas.width = Math.round(w * resolution);
+    canvas.height = Math.round(h * resolution);
+    // Leave space for the heading, even when the CTA wraps to two lines.
+    const copyTop =
+      hero.querySelector(".content").getBoundingClientRect().top -
+      hero.getBoundingClientRect().top;
+    const top = compact ? 55 : 66;
+    const span = Math.max(
+      142,
+      Math.min(h * 0.68, (copyTop - top) * (compact ? 1.04 : 1.38), w * 0.79),
+    );
+    const middle = Math.max(
+      top + span * 0.41,
+      Math.min(h * 0.383, top + (copyTop - top) * 0.53),
+    );
+    view.set([w, h, middle, span]);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    requestDraw();
+  }
+  function paint(name, daylight, halo = false) {
+    const { id, uniforms: u } = programs[name],
+      mesh = meshes[name];
+    const unit = view[3];
+    const density = canvas.width / view[0];
+    gl.useProgram(id);
+    gl.uniform4fv(u.layoutPx, view);
+    gl.uniform1f(u.t, t);
+    gl.uniform1f(u.narrow, mode ? 1 : 0);
+    gl.uniform1f(
+      u.pixel,
+      density * Math.min(1.75, Math.max(mode ? 0.48 : 0.66, unit / 580)),
+    );
+    gl.uniform3f(u.cursor, mouse.x, mouse.y, mouse.heat);
+    gl.uniform4f(u.pull, mouse.ox, mouse.oy, ...spring);
+    gl.uniform4fv(u.waves, waveData);
+    gl.uniform1i(u.halo, halo);
+    gl.uniform1i(u.daylight, daylight);
+    gl.bindVertexArray(mesh.vao);
+    gl.drawArrays(name === "network" ? gl.TRIANGLES : gl.POINTS, 0, mesh.count);
+  }
+  function requestDraw() {
+    if (!frame && visible && ready && !document.hidden)
+      frame = requestAnimationFrame(render);
+  }
+  function render(now) {
+    frame = 0;
+    if (!visible || !ready || document.hidden || !meshes) return;
+    if (previous && now - previous < 15) return requestDraw();
+    const dt = previous ? Math.min(0.064, (now - previous) / 1000) : 0;
+    previous = now;
+    clock += dt;
+    if (!motion.matches) t += dt;
+    mouse.heat +=
+      ((mouse.active ? 1 : 0) - mouse.heat) * (1 - Math.exp(-11 * dt));
+    for (let i = 0; i < 2; i++) {
+      const target = i ? mouse.dy : mouse.dx;
+      const k = mouse.id === null ? 10 : 26;
+      const damping = mouse.id === null ? 0.46 : 1;
+      for (let left = dt; left > 0; left -= 1 / 120) {
+        const step = Math.min(1 / 120, left);
+        speed[i] +=
+          ((target - spring[i]) * k * k - 2 * damping * k * speed[i]) * step;
+        spring[i] += speed[i] * step;
+      }
+    }
+    waveData.fill(0);
+    while (taps.length && clock - taps[0].time > 2.3) taps.shift();
+    taps.forEach(({ x, y, time }, i) => {
+      const age = clock - time;
+      waveData.set([x, y, age * 1.02, (1 - age / 2.3) ** 2], 4 * i);
+    });
+    gl.depthMask(true);
+    gl.enable(gl.DEPTH_TEST);
+    gl.disable(gl.BLEND);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const daylight = document.documentElement.dataset.mode === "light";
+    paint("cable", daylight);
+    gl.depthMask(false);
+    gl.enable(gl.BLEND);
+    paint("cable", daylight, true);
+    paint("network", daylight, true);
+    paint("network", daylight);
+    paint("stars", daylight);
+    canvas.classList.add("live");
+    if (!motion.matches || now < settle) requestDraw();
+    else previous = 0;
+  }
+  function wake() {
+    settle = performance.now() + 2600;
+    requestDraw();
+  }
+  function move(event) {
+    if (!event.isPrimary) return;
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = (event.clientX - rect.left) / rect.width;
+    mouse.y = (event.clientY - rect.top) / view[3];
+    mouse.active = true;
+    if (mouse.id === event.pointerId) {
+      const dx = ((mouse.x - mouse.ox) * view[0]) / view[3],
+        dy = mouse.y - mouse.oy;
+      const dist = Math.hypot(dx, dy);
+      mouse.moved = Math.max(mouse.moved, dist * view[3]);
+      const limit = Math.max(1, dist / 0.29);
+      mouse.dx = dx / limit;
+      mouse.dy = dy / limit;
+    }
+    wake();
+  }
+  canvas.addEventListener("pointermove", move);
+  canvas.addEventListener("pointerenter", move);
+  canvas.addEventListener("pointerleave", () => {
+    if (mouse.id === null) mouse.active = false;
+    wake();
+  });
+  canvas.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0 || !ready) return;
+    move(event);
+    Object.assign(mouse, {
+      id: event.pointerId,
+      ox: mouse.x,
+      oy: mouse.y,
+      moved: 0,
+      start: performance.now(),
+    });
+    canvas.setPointerCapture(event.pointerId);
+  });
+  function release(event) {
+    if (mouse.id !== event.pointerId) return;
+    if (event.type === "pointerup") {
+      move(event);
+      if (
+        !motion.matches &&
+        mouse.moved < 9 &&
+        performance.now() - mouse.start < 420
+      ) {
+        taps.push({ x: mouse.x, y: mouse.y, time: clock });
+        if (taps.length > 4) taps.shift();
+      }
+    }
+    mouse.id = null;
+    mouse.dx = mouse.dy = 0;
+    mouse.active =
+      event.type === "pointerup" &&
+      event.pointerType !== "touch" &&
+      canvas.matches(":hover");
+    wake();
+  }
+  for (const evt of ["pointerup", "pointercancel", "lostpointercapture"])
+    canvas.addEventListener(evt, release);
+  canvas.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault();
+    ready = false;
+    canvas.classList.remove("live");
+  });
+  canvas.addEventListener("webglcontextrestored", init);
+  motion.addEventListener("change", wake);
+  new MutationObserver(requestDraw).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-mode"],
+  });
+  document.addEventListener("visibilitychange", () => {
+    previous = 0;
+    requestDraw();
+  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    previous = 0;
+    requestDraw();
+  }).observe(hero);
+  const observer = new ResizeObserver(resize);
+  observer.observe(hero);
+  observer.observe(hero.querySelector(".content"));
+  window.addEventListener("resize", resize);
+  init();
+})();
