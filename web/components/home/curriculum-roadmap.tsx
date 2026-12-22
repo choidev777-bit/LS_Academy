@@ -61,7 +61,7 @@ export function CurriculumRoadmap() {
   return (
     <div className="flex flex-col gap-10 px-[var(--pad)] py-12 lg:py-10">
       {/* Two-Column Editorial + Timeline Layout */}
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
         {/* Left Column: Title + CTA */}
         <div className="flex flex-col items-start gap-6 lg:col-span-5">
           <div className="flex items-center gap-2 text-sm font-semibold tracking-tight text-muted-foreground">
