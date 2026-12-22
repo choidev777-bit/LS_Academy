@@ -1,9 +1,8 @@
 "use client"
 
 import * as React from "react"
-import Link from "next/link"
 
-import { COHORT_SUMMARY } from "@/lib/site-data"
+import { COHORT_SUMMARY, RECRUITMENT_LINKS } from "@/lib/site-data"
 import { ActionButton } from "@/components/site/action-button"
 
 const COMMON_GLSL = `#version 300 es
@@ -856,17 +855,24 @@ export function CableHero() {
     }
   }, [])
 
+  const hasApplicationUrl = Boolean(RECRUITMENT_LINKS.applicationUrl)
+
   return (
     <section ref={heroRef} aria-label="LS ACE 아카데미 소개" className="ls-hero">
       <canvas ref={canvasRef} aria-hidden="true" />
       <div className="ls-hero-frame">
         <div ref={contentRef} className="ls-hero-content">
-          <Link
-            href="/program"
-            className="inline-flex items-center rounded-[5px] bg-[#2c4cfd] px-3 py-1.5 font-mono text-xs font-medium leading-none tracking-[0.04em] text-white shadow-[0_4px_16px_rgba(44,76,253,0.45)] transition-all duration-150 hover:brightness-110"
-          >
-            {COHORT_SUMMARY.cohort} 모집
-          </Link>
+          <div className="inline-flex items-center gap-3 rounded-full border border-[#6F8BFF]/55 bg-[#081A4B]/80 px-5 py-2.5 font-sans text-[15px] leading-none font-semibold tracking-[-0.015em] text-white shadow-[0_0_32px_rgba(44,76,253,0.45),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-md select-none sm:gap-3.5 sm:px-6 sm:py-3 sm:text-[17px]">
+            <span className="relative flex size-2.5 shrink-0" aria-hidden="true">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#60A5FA] opacity-75" />
+              <span className="relative inline-flex size-2.5 rounded-full bg-[#60A5FA]" />
+            </span>
+            <span>{COHORT_SUMMARY.cohort} 모집</span>
+            <span aria-hidden="true" className="h-3.5 w-px bg-white/30" />
+            <span className="font-mono text-[15px] font-bold tracking-tight text-[#B8D4FF] tabular-nums sm:text-[17px]">
+              {COHORT_SUMMARY.recruitmentPeriod}
+            </span>
+          </div>
 
           <div className="mt-6 flex flex-col items-center gap-3.5 sm:mt-7 sm:gap-4">
             <h1 className="ls-hero-title">LS ACE 아카데미</h1>
@@ -875,8 +881,25 @@ export function CableHero() {
             </p>
           </div>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4 sm:mt-11">
-            <ActionButton label="커리큘럼" href="/curriculum" />
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5 sm:mt-10 sm:gap-4">
+            {hasApplicationUrl ? (
+              <ActionButton
+                label="지원하기"
+                href={RECRUITMENT_LINKS.applicationUrl}
+                external
+              />
+            ) : (
+              <ActionButton
+                label="지원하기"
+                href="#apply"
+                onClick={(e) => {
+                  e.preventDefault()
+                  window.alert(
+                    "1기 지원서(Google Forms) 링크가 곧 공개될 예정입니다."
+                  )
+                }}
+              />
+            )}
             <ActionButton
               label="과정안내"
               href="/program"

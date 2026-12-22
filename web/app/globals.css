@@ -35,7 +35,7 @@
   --font-display: "Inter Tight", "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --font-heading: "Inter Tight", "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --font-sans: "Pretendard Variable", Pretendard, "Inter Tight", "Geist Local", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --font-mono: "Geist Mono Local", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "Geist Mono Local", "Geist Mono", "Pretendard Variable", Pretendard, ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Core shadcn semantic slots */
   --color-background: var(--background);
@@ -493,7 +493,7 @@ html:not(.dark) .ls-hero::before {
   min-height: 100vh;
   min-height: 100svh;
   margin-inline: auto;
-  padding: clamp(140px, 22vh, 220px) var(--pad) clamp(64px, 10vh, 120px);
+  padding: calc(var(--nav-h) + 24px) var(--pad);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -510,9 +510,6 @@ html:not(.dark) .ls-hero::before {
 }
 
 @media (max-width: 1024px) {
-  .ls-hero-frame {
-    padding: clamp(128px, 20vh, 190px) var(--pad) clamp(56px, 9vh, 100px);
-  }
   .ls-hero-content {
     width: min(720px, 100%);
   }

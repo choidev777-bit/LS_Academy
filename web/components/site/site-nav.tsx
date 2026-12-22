@@ -3,8 +3,9 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useTheme } from "next-themes"
-import { MenuIcon, MoonIcon, SunIcon } from "lucide-react"
+// import { useTheme } from "next-themes"
+import { MenuIcon } from "lucide-react"
+// import { MoonIcon, SunIcon } from "lucide-react"
 
 import { NAV_ITEMS } from "@/lib/site-data"
 import { cn } from "@/lib/utils"
@@ -17,11 +18,9 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { Separator } from "@/components/ui/separator"
-import { ActionButton } from "@/components/site/action-button"
-import { BrandMark } from "@/components/site/brand-mark"
+import { LsaLogo } from "@/components/site/brand-mark"
 
-const emptySubscribe = () => () => {}
+// const emptySubscribe = () => () => {}
 
 function subscribeScroll(onStoreChange: () => void) {
   window.addEventListener("scroll", onStoreChange, { passive: true })
@@ -34,12 +33,13 @@ function getIsCompact() {
 
 export function SiteNav() {
   const pathname = usePathname()
-  const { resolvedTheme, setTheme } = useTheme()
-  const mounted = React.useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false
-  )
+  // 라이트 모드 잠금 (추후 재개 시 주석 해제)
+  // const { resolvedTheme, setTheme } = useTheme()
+  // const mounted = React.useSyncExternalStore(
+  //   emptySubscribe,
+  //   () => true,
+  //   () => false
+  // )
   const compact = React.useSyncExternalStore(
     subscribeScroll,
     getIsCompact,
@@ -47,8 +47,8 @@ export function SiteNav() {
   )
   const [mobileOpen, setMobileOpen] = React.useState(false)
 
-  const isLight = mounted && resolvedTheme === "light"
-  const toggleTheme = () => setTheme(isLight ? "dark" : "light")
+  // const isLight = mounted && resolvedTheme === "light"
+  // const toggleTheme = () => setTheme(isLight ? "dark" : "light")
 
   return (
     <header
@@ -62,9 +62,9 @@ export function SiteNav() {
         className="nav-brand inline-flex items-center gap-2.5 justify-self-start outline-none"
         aria-label="LS ACE 아카데미 홈"
       >
-        <BrandMark className="size-7" />
+        <LsaLogo className="h-[22px] w-auto sm:h-6" />
         <span className="flex items-baseline gap-1.5 font-heading text-lg font-medium tracking-[-0.02em] sm:text-xl">
-          <span>LS ACE</span>
+          <span>ACE</span>
           <span className="text-sm font-normal text-muted-foreground sm:text-[15px]">
             아카데미
           </span>
@@ -96,6 +96,7 @@ export function SiteNav() {
       </nav>
 
       <div className="nav-tools col-start-3 flex items-center gap-2.5 justify-self-end">
+        {/* 라이트 모드 잠금 (추후 재개 시 주석 해제)
         <Button
           type="button"
           variant="outline"
@@ -106,6 +107,7 @@ export function SiteNav() {
         >
           {isLight ? <MoonIcon /> : <SunIcon />}
         </Button>
+        */}
 
         <div className="lg:hidden">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -121,82 +123,51 @@ export function SiteNav() {
             >
               <MenuIcon />
             </SheetTrigger>
-            <SheetContent side="right" className="w-[86vw] max-w-sm gap-0 p-0">
+            <SheetContent side="right" className="w-[78vw] max-w-xs gap-0 p-0">
               <SheetHeader className="border-b border-border px-5 py-4">
                 <SheetTitle className="flex items-center gap-2">
-                  <BrandMark className="size-6" />
-                  <span>LS ACE 아카데미</span>
+                  <LsaLogo className="h-5 w-auto" />
+                  <span>ACE 아카데미</span>
                 </SheetTitle>
-                <SheetDescription>
-                  ㈜LS 주도 K-디지털 트레이닝 1기 모집 안내
+                <SheetDescription className="sr-only">
+                  LS ACE 아카데미 메뉴
                 </SheetDescription>
               </SheetHeader>
 
               <nav
                 aria-label="모바일 메뉴"
-                className="flex flex-1 flex-col px-5 py-4"
+                className="flex flex-1 flex-col px-5 py-3"
               >
-                <div className="flex flex-col">
-                  <Link
-                    href="/"
-                    onClick={() => setMobileOpen(false)}
-                    className={cn(
-                      "flex items-center justify-between border-b border-border py-3.5 text-base font-medium transition-colors",
-                      pathname === "/"
-                        ? "text-primary"
-                        : "text-foreground hover:text-primary"
-                    )}
-                  >
-                    <span>홈</span>
-                    <span className="font-mono text-xs text-muted-foreground">
-                      00
-                    </span>
-                  </Link>
-                  {NAV_ITEMS.map((item, idx) => {
-                    const active = pathname === item.href
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setMobileOpen(false)}
-                        className={cn(
-                          "flex flex-col gap-0.5 border-b border-border py-3.5 transition-colors",
-                          active
-                            ? "text-primary"
-                            : "text-foreground hover:text-primary"
-                        )}
-                      >
-                        <span className="flex items-center justify-between text-base font-medium">
-                          <span>{item.label}</span>
-                          <span className="font-mono text-xs text-muted-foreground">
-                            0{idx + 1}
-                          </span>
-                        </span>
-                        <span className="text-xs text-muted-foreground">
-                          {item.summary}
-                        </span>
-                      </Link>
-                    )
-                  })}
-                </div>
-
-                <Separator className="my-5" />
-
-                <div className="flex flex-col gap-2.5">
-                  <ActionButton
-                    label="1기 과정안내 보기"
-                    href="/program"
-                    className="w-full"
-                    onClick={() => setMobileOpen(false)}
-                  />
-                  <ActionButton
-                    label="커리큘럼 보기"
-                    href="/curriculum"
-                    variant="secondary"
-                    className="w-full"
-                    onClick={() => setMobileOpen(false)}
-                  />
-                </div>
+                <Link
+                  href="/"
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "border-b border-border py-4 text-base font-medium transition-colors",
+                    pathname === "/"
+                      ? "text-primary"
+                      : "text-foreground hover:text-primary"
+                  )}
+                >
+                  홈
+                </Link>
+                {NAV_ITEMS.map((item) => {
+                  const active = pathname === item.href
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        "border-b border-border py-4 text-base font-medium transition-colors last:border-b-0",
+                        active
+                          ? "text-primary"
+                          : "text-foreground hover:text-primary"
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  )
+                })}
               </nav>
             </SheetContent>
           </Sheet>

@@ -1,0 +1,121 @@
+.hero,
+.section,
+.frame {
+  width: calc(min(100%, 1710px) - 2 * var(--rail));
+  margin-inline: auto;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(380px, 34vw, 540px);
+}
+.visual {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 61%;
+  z-index: -1;
+}
+.photo {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(90deg, transparent, black 43%);
+}
+.photo:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--background), transparent 28%),
+    linear-gradient(90deg, var(--background), transparent 53%);
+}
+.intro {
+  padding: clamp(56px, 5vw, 88px) var(--pad);
+}
+.label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand-soft);
+}
+.overline {
+  font: 600 13px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--brand-soft);
+}
+.intro h1 {
+  font: 670 clamp(38px, 4vw, 64px)/1.16 var(--font-sans);
+  letter-spacing: -0.045em;
+  margin: 18px 0 20px;
+}
+.intro p {
+  text-wrap: pretty;
+  max-width: min(44vw, 560px);
+  font-size: clamp(16px, 1.2vw, 19px);
+  line-height: 1.65;
+  letter-spacing: -0.02em;
+  color: color-mix(in srgb, var(--foreground) 78%, transparent);
+}
+.intro p + div,
+.intro h1 + div {
+  margin-top: 28px;
+}
+.section {
+  padding: clamp(48px, 5.2vw, 84px) var(--pad);
+  scroll-margin-top: var(--nav-h);
+}
+.section h2 {
+  font-size: clamp(26px, 2.7vw, 42px);
+  font-weight: 620;
+  letter-spacing: -0.04em;
+  line-height: 1.24;
+  margin: 10px 0 clamp(28px, 3vw, 44px);
+  text-wrap: balance;
+}
+.section [data-slot="accordion-trigger"] {
+  text-wrap: balance;
+}
+.section [data-slot="accordion-trigger"]:global(.border-y) {
+  padding-inline: 14px;
+}
+@media (max-width: 900px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: auto;
+  }
+  .intro {
+    padding-block: 44px 28px;
+  }
+  .intro h1 {
+    font-size: clamp(29px, 6.9vw, 48px);
+    margin: 14px 0 14px;
+  }
+  .intro p {
+    max-width: 520px;
+    font-size: 16px;
+  }
+  .visual {
+    position: relative;
+    order: 1;
+    width: 100%;
+    height: clamp(235px, 58vw, 400px);
+  }
+  .photo {
+    mask-image: linear-gradient(transparent, black 21%);
+  }
+  .photo:after {
+    background: linear-gradient(0deg, var(--background), transparent 28%);
+  }
+}
+@media (max-width: 480px) {
+  .intro p {
+    text-wrap: balance;
+  }
+  .section h2 {
+    font-size: 26px;
+  }
+}

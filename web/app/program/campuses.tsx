@@ -1,0 +1,65 @@
+"use client"
+import { useState } from "react"
+import Image from "next/image"
+import { ArrowLeft, ArrowRight, MapPin } from "lucide-react"
+import { CAMPUS_SCENES } from "@/lib/site-data"
+import { Button } from "@/components/ui/button"
+import styles from "@/components/academy/academy.module.css"
+
+export function Campuses() {
+  const [index, setIndex] = useState(1)
+  const scene = CAMPUS_SCENES[index]
+  const move = (delta: number) =>
+    setIndex((index + delta + CAMPUS_SCENES.length) % CAMPUS_SCENES.length)
+  return (
+    <div
+      role="region"
+      aria-label="교육 장소"
+      aria-roledescription="슬라이드 쇼"
+      className="relative isolate size-full"
+    >
+      <div className={styles.photo} key={scene.id}>
+        {Object.values(scene.layers).map((src) => (
+          <Image
+            key={src}
+            src={src}
+            fill
+            unoptimized
+            priority
+            alt=""
+            className="object-cover brightness-75 motion-safe:animate-in motion-safe:duration-500 motion-safe:fade-in"
+          />
+        ))}
+        <div className="absolute inset-0 bg-linear-to-t from-black/95 via-transparent to-brand-deep/10" />
+      </div>
+      <div className="absolute inset-x-[var(--pad)] bottom-5 flex flex-wrap items-center justify-end gap-3 sm:bottom-8">
+        <p
+          aria-live="polite"
+          aria-atomic="true"
+          className="mr-auto flex items-center gap-1.5 text-base font-semibold text-white min-[901px]:mr-4"
+        >
+          <MapPin aria-hidden size={16} />
+          {index === 1 ? "LS미래원" : "서울 성수 캠퍼스"}
+        </p>
+        <div className="flex gap-2">
+          <Button
+            variant="secondary"
+            size="icon"
+            aria-label="이전 교육 장소"
+            onClick={() => move(-1)}
+          >
+            <ArrowLeft aria-hidden />
+          </Button>
+          <Button
+            variant="secondary"
+            size="icon"
+            aria-label="다음 교육 장소"
+            onClick={() => move(1)}
+          >
+            <ArrowRight aria-hidden />
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}

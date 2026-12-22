@@ -1,5 +1,5 @@
 import { PARTICIPATING_ORGS } from "@/lib/site-data"
-import { Badge } from "@/components/ui/badge"
+import { LsLogo } from "@/components/site/brand-mark"
 
 export function LsRoleSection() {
   return (
@@ -18,19 +18,22 @@ export function LsRoleSection() {
       />
 
       <div className="relative mx-auto w-full max-w-[1710px] px-[var(--rail)]">
-        {/* Top editorial copy */}
-        <div className="grid gap-6 px-[var(--pad)] pt-16 pb-10 lg:grid-cols-12 lg:items-end lg:gap-10 lg:pt-12 lg:pb-12">
+        {/* Top split: Left editorial copy + Right pure iconic LS mark */}
+        <div className="grid gap-10 px-[var(--pad)] pt-16 pb-10 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pt-12 lg:pb-12">
           <div className="flex flex-col items-start gap-5 lg:col-span-7">
-            <Badge variant="brand">LS의 역할</Badge>
             <h2 id="ls-role-heading" className="type-h2 max-w-[720px]">
               제조 현장의 데이터와 직무 수요를 교육과정 설계에 반영했습니다
             </h2>
+            <p className="type-lead max-w-[640px] text-ink-secondary">
+              LS그룹은 전선·전력기기·에너지·산업 자동화·소재 등 제조 분야에서
+              사업을 운영하고 있습니다. 설비·품질·에너지 데이터를 활용해 온
+              경험과 계열사 현업부서의 직무 수요를 교육과정 설계에 반영했습니다.
+            </p>
           </div>
-          <p className="type-lead text-ink-secondary lg:col-span-5">
-            LS그룹은 전선·전력기기·에너지·산업 자동화·소재 등 제조 분야에서
-            사업을 운영하고 있습니다. 설비·품질·에너지 데이터를 활용해 온 경험과
-            계열사 현업부서의 직무 수요를 교육과정 설계에 반영했습니다.
-          </p>
+
+          <div className="flex items-center justify-center py-4 lg:col-span-5 lg:py-0">
+            <LsLogo className="h-20 w-auto sm:h-24 lg:h-28" />
+          </div>
         </div>
 
         {/* Full-width 3-organization hairline grid */}
@@ -40,7 +43,7 @@ export function LsRoleSection() {
               key={org.name}
               className="flex flex-col gap-3 bg-background px-[var(--pad)] py-8 sm:py-10"
             >
-              <span className="font-mono text-xs text-brand-soft">
+              <span className="font-sans text-xs font-medium text-brand-soft">
                 {org.role}
               </span>
               <span className="font-heading text-lg font-medium text-foreground sm:text-xl">

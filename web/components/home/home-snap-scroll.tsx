@@ -14,9 +14,7 @@ const SNAP_SECTIONS: readonly SnapSection[] = [
   { id: "home-hero", label: "홈", showDot: true },
   { id: "ls-role", label: "LS의 역할", showDot: true },
   { id: "campus-journey", label: "교육 장소", showDot: true },
-  { id: "training-method", label: "교육 방식", showDot: true },
-  { id: "core-subjects", label: "주요 과목", showDot: true },
-  { id: "get-started", label: "1기 모집", showDot: true },
+  { id: "core-subjects", label: "커리큘럼 로드맵", showDot: true },
   { id: "site-footer", label: "안내", showDot: false },
 ] as const
 
@@ -215,7 +213,7 @@ export function HomeSnapScroll() {
       {dotSections.map((sec) => {
         const isActive =
           activeId === sec.id ||
-          (activeId === "site-footer" && sec.id === "get-started")
+          (activeId === "site-footer" && sec.id === "core-subjects")
         return (
           <button
             key={sec.id}

@@ -290,72 +290,78 @@ export function CampusParallaxSection() {
 
         {/* TOP CENTER EDITORIAL HEADER OVERLAY */}
         <div className="pointer-events-none absolute inset-x-0 top-0 z-40 mx-auto flex max-w-[1710px] flex-col items-center px-[var(--edge)] pt-9 text-center xl:pt-11">
-          <span className="inline-flex items-center rounded-[4px] border border-white/25 bg-[#050C1F]/55 px-3 py-1 font-mono text-xs font-medium text-[#CFE1FF] backdrop-blur-md">
-            교육 장소 · 560시간 연계 운영
-          </span>
           <h2
             id="campus-journey-heading"
-            className="mt-3 font-display text-[clamp(26px,2.8vw,42px)] leading-[1.15] font-semibold tracking-[-0.025em] text-white drop-shadow-[0_4px_20px_rgba(3,10,28,0.65)]"
+            className="font-sans text-[clamp(26px,2.8vw,42px)] leading-[1.15] font-semibold tracking-[-0.025em] text-white drop-shadow-[0_4px_20px_rgba(3,10,28,0.65)]"
           >
-            서울 성수에서 쌓고, 안성 LS미래원에서 완성합니다
+            정규교과는 성수에서, 팀 프로젝트는{" "}
+            <span className="font-bold">LS</span>미래원에서
           </h2>
         </div>
 
         {/* BOTTOM LEFT & RIGHT CAMPUS INFO OVERLAYS */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-40 mx-auto grid max-w-[1710px] grid-cols-2 items-end gap-8 px-[var(--edge)] pb-10 xl:pb-12">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-40 mx-auto grid max-w-[1710px] grid-cols-2 items-end gap-8 px-[var(--edge)] pb-16 xl:pb-20">
           {/* Left: Seongsu Campus Info */}
           <div
             className={cn(
-              "flex max-w-[460px] flex-col items-start gap-2.5 text-left transition-all duration-500",
+              "flex max-w-[500px] flex-col items-start gap-3 text-left transition-all duration-500",
               hoveredSide === "right" ? "opacity-65" : "opacity-100"
             )}
           >
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-[4px] border border-white/25 bg-[#2C4CFD]/85 px-2.5 py-0.5 font-mono text-xs font-medium text-white tabular-nums">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="rounded-[4px] border border-white/25 bg-[#2C4CFD]/85 px-2.5 py-0.5 font-sans text-[13px] font-semibold text-white tabular-nums">
                 {seongsu.hours}
               </span>
-              <span className="font-mono text-xs text-[#CFE1FF]">
+              <span className="font-sans text-sm font-medium text-[#CFE1FF]">
                 {seongsu.title}
               </span>
             </div>
-            <h3 className="font-display text-[clamp(30px,3.2vw,48px)] leading-[1.08] font-bold tracking-[-0.03em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+            <h3 className="font-sans text-[clamp(36px,3.8vw,56px)] leading-[1.06] font-bold tracking-[-0.03em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
               {seongsu.displayWord}
             </h3>
-            <p className="font-mono text-xs text-[#9FC7FF]">{seongsu.venue}</p>
-            <p className="type-body-sm text-white/85">{seongsu.summary}</p>
+            <p className="font-sans text-sm font-medium text-[#9FC7FF]">
+              {seongsu.venue}
+            </p>
+            <p className="type-body whitespace-pre-line text-white/90">
+              {seongsu.summary}
+            </p>
           </div>
 
           {/* Right: LS Miraewon Info */}
           <div
             className={cn(
-              "ml-auto flex max-w-[460px] flex-col items-end gap-2.5 text-right transition-all duration-500",
+              "ml-auto flex max-w-[500px] flex-col items-end gap-3 text-right transition-all duration-500",
               hoveredSide === "left" ? "opacity-65" : "opacity-100"
             )}
           >
-            <div className="flex flex-wrap items-center justify-end gap-2">
-              <span className="font-mono text-xs text-[#CFE1FF]">
+            <div className="flex flex-wrap items-center justify-end gap-2.5">
+              <span className="font-sans text-sm font-medium text-[#CFE1FF]">
                 {miraewon.title}
               </span>
-              <span className="rounded-[4px] border border-white/25 bg-[#2C4CFD]/85 px-2.5 py-0.5 font-mono text-xs font-medium text-white tabular-nums">
+              <span className="rounded-[4px] border border-white/25 bg-[#2C4CFD]/85 px-2.5 py-0.5 font-sans text-[13px] font-semibold text-white tabular-nums">
                 {miraewon.hours}
               </span>
             </div>
-            <h3 className="font-display text-[clamp(30px,3.2vw,48px)] leading-[1.08] font-bold tracking-[-0.03em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
-              {miraewon.displayWord}
+            <h3 className="font-sans text-[clamp(36px,3.8vw,56px)] leading-[1.06] font-bold tracking-[-0.03em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+              <span className="font-extrabold">LS</span>미래원
             </h3>
-            <p className="font-mono text-xs text-[#9FC7FF]">{miraewon.venue}</p>
-            <p className="type-body-sm text-white/85">{miraewon.summary}</p>
+            <p className="font-sans text-sm font-medium text-[#9FC7FF]">
+              {miraewon.venue}
+            </p>
+            <p className="type-body whitespace-pre-line text-white/90">
+              {miraewon.summary}
+            </p>
           </div>
         </div>
 
         {/* Bottom Center CTA Pill */}
-        <div className="absolute bottom-10 left-1/2 z-40 -translate-x-1/2 xl:bottom-12">
+        <div className="absolute bottom-14 left-1/2 z-40 -translate-x-1/2 xl:bottom-16">
           <Link
             href="/program"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-[#050C1F]/70 px-4 py-2 font-sans text-xs font-medium text-white backdrop-blur-md transition-colors hover:border-white/60 hover:bg-[#2C4CFD]"
+            className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-[#050C1F]/70 px-5 py-2.5 font-sans text-sm font-medium text-white backdrop-blur-md transition-colors hover:border-white/60 hover:bg-[#2C4CFD]"
           >
             교육 장소·일정 보기
-            <ArrowUpRightIcon className="size-3.5" aria-hidden="true" />
+            <ArrowUpRightIcon className="size-4" aria-hidden="true" />
           </Link>
         </div>
       </div>
@@ -363,11 +369,9 @@ export function CampusParallaxSection() {
       {/* Mobile / Tablet Stacked Full-Bleed Fallback (< 1024px) */}
       <div className="flex flex-col lg:hidden">
         <div className="border-b border-white/10 bg-[#050A17] px-[var(--edge)] py-10">
-          <span className="inline-flex items-center rounded-[4px] border border-white/20 bg-white/10 px-2.5 py-1 font-mono text-xs text-[#CFE1FF]">
-            교육 장소 · 560시간 연계 운영
-          </span>
-          <h2 className="mt-3 font-display text-2xl leading-snug font-semibold tracking-[-0.02em] text-white sm:text-3xl">
-            서울 성수에서 쌓고, 안성 LS미래원에서 완성합니다
+          <h2 className="font-sans text-2xl leading-snug font-semibold tracking-[-0.02em] text-white sm:text-3xl">
+            정규교과는 성수에서, 팀 프로젝트는{" "}
+            <span className="font-bold">LS</span>미래원에서
           </h2>
         </div>
 
@@ -400,20 +404,30 @@ export function CampusParallaxSection() {
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-t from-[#040B1C]/92 via-[#040B1C]/40 to-[#040B1C]/20"
             />
-            <div className="relative z-10 flex flex-col gap-2 px-[var(--edge)] py-7">
+            <div className="relative z-10 flex flex-col gap-2.5 px-[var(--edge)] pt-7 pb-10">
               <div className="flex items-center gap-2">
-                <span className="rounded-[4px] bg-[#2C4CFD] px-2 py-0.5 font-mono text-xs font-medium text-white tabular-nums">
+                <span className="rounded-[4px] bg-[#2C4CFD] px-2.5 py-0.5 font-sans text-[13px] font-semibold text-white tabular-nums">
                   {scene.hours}
                 </span>
-                <span className="font-mono text-xs text-[#CFE1FF]">
+                <span className="font-sans text-sm font-medium text-[#CFE1FF]">
                   {scene.title}
                 </span>
               </div>
-              <h3 className="font-display text-3xl font-bold tracking-[-0.025em] text-white">
-                {scene.displayWord}
+              <h3 className="font-sans text-4xl font-bold tracking-[-0.025em] text-white">
+                {scene.id === "miraewon" ? (
+                  <>
+                    <span className="font-extrabold">LS</span>미래원
+                  </>
+                ) : (
+                  scene.displayWord
+                )}
               </h3>
-              <p className="font-mono text-xs text-[#9FC7FF]">{scene.venue}</p>
-              <p className="type-body-sm text-white/85">{scene.summary}</p>
+              <p className="font-sans text-sm font-medium text-[#9FC7FF]">
+                {scene.venue}
+              </p>
+              <p className="type-body sm:whitespace-pre-line text-white/90">
+                {scene.summary}
+              </p>
             </div>
           </article>
         ))}

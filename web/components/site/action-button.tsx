@@ -1,5 +1,6 @@
 import * as React from "react"
 import Link from "next/link"
+
 import { cn } from "@/lib/utils"
 
 interface ActionButtonProps {
@@ -9,11 +10,8 @@ interface ActionButtonProps {
   compact?: boolean
   external?: boolean
   className?: string
-  onClick?: () => void
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>
 }
-
-const CHEVRON_STEPS = [3, 2, 1, 0] as const
-const DOT_OFFSETS = [2, 1, 0, 1, 2] as const
 
 export function ActionButton({
   label,
@@ -25,36 +23,14 @@ export function ActionButton({
   onClick,
 }: ActionButtonProps) {
   const classes = cn(
-    "button05",
-    variant === "secondary" && "button05--secondary",
-    compact && "button05--compact",
+    "inline-flex items-center justify-center rounded-[6px] font-sans font-semibold tracking-[-0.015em] whitespace-nowrap transition-all duration-200 select-none outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98]",
+    compact
+      ? "h-10 px-4 text-sm"
+      : "h-12 min-w-[144px] px-6 text-[15px] sm:px-7",
+    variant === "primary"
+      ? "border border-white/20 bg-primary text-white shadow-[0_10px_28px_-8px_rgba(44,76,253,0.65),inset_0_1px_0_rgba(255,255,255,0.22)] hover:bg-[#3A59FF] hover:shadow-[0_12px_32px_-6px_rgba(44,76,253,0.75),inset_0_1px_0_rgba(255,255,255,0.28)]"
+      : "border border-[#194CC1]/25 bg-white/85 text-[#101F41] backdrop-blur-md shadow-[0_4px_14px_rgba(16,31,65,0.06)] hover:border-[#194CC1]/50 hover:bg-white dark:border-white/25 dark:bg-white/[0.08] dark:text-white dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] dark:hover:border-white/45 dark:hover:bg-white/[0.15]",
     className
-  )
-
-  const inner = (
-    <>
-      <span className="button05_bg" aria-hidden="true" />
-      <span className="button05_inner" data-text={label}>
-        <span className="button05_text">{label}</span>
-        <span className="button05_icon-wrap" aria-hidden="true">
-          {CHEVRON_STEPS.map((step) => (
-            <span
-              key={step}
-              className="button05_icon"
-              style={{ "--index-parent": step } as React.CSSProperties}
-            >
-              {DOT_OFFSETS.map((offset, idx) => (
-                <span
-                  key={`${step}-${idx}`}
-                  className="button05_dot"
-                  style={{ "--index": offset } as React.CSSProperties}
-                />
-              ))}
-            </span>
-          ))}
-        </span>
-      </span>
-    </>
   )
 
   if (external) {
@@ -66,14 +42,14 @@ export function ActionButton({
         className={classes}
         onClick={onClick}
       >
-        {inner}
+        {label}
       </a>
     )
   }
 
   return (
     <Link href={href} className={classes} onClick={onClick}>
-      {inner}
+      {label}
     </Link>
   )
 }

@@ -11,6 +11,7 @@ function ThemeProvider({
     <NextThemesProvider
       attribute="class"
       defaultTheme="dark"
+      forcedTheme="dark" // 라이트 모드 잠금: 다크 모드 유지 (재개 시 이 줄 주석 처리)
       enableSystem={false}
       storageKey="ls-ace.theme"
       disableTransitionOnChange

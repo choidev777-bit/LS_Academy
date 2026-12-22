@@ -1,0 +1,61 @@
+.art {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 12%,
+    #000 98%,
+    transparent
+  );
+}
+.glow {
+  filter: blur(5px);
+}
+.flow {
+  stroke-dasharray: 12 240;
+}
+.rise {
+  stroke-dasharray: 14 96;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .layer {
+    animation: layerFloat 5.2s ease-in-out infinite alternate;
+  }
+  .flow {
+    animation: flow 6.5s linear infinite;
+  }
+  .rise {
+    animation: rise 3.4s linear infinite;
+  }
+  .pulse {
+    animation: pulse 3.2s ease-in-out infinite alternate;
+  }
+}
+@keyframes layerFloat {
+  to {
+    transform: translateY(-6px);
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -504;
+  }
+}
+@keyframes rise {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 110;
+  }
+}
+@keyframes pulse {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
