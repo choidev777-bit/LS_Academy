@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { ArrowRightIcon } from "lucide-react"
 
 import { COHORT_SUMMARY } from "@/lib/site-data"
 import { ActionButton } from "@/components/site/action-button"
@@ -611,17 +610,9 @@ export function CableHero() {
       }
       canvas.width = Math.round(w * resolution)
       canvas.height = Math.round(h * resolution)
-      const copyTop =
-        contentEl.getBoundingClientRect().top - hero.getBoundingClientRect().top
       const top = compact ? 55 : 66
-      const span = Math.max(
-        142,
-        Math.min(h * 0.68, (copyTop - top) * (compact ? 1.04 : 1.38), w * 0.79)
-      )
-      const middle = Math.max(
-        top + span * 0.41,
-        Math.min(h * 0.383, top + (copyTop - top) * 0.53)
-      )
+      const span = Math.max(180, Math.min(h * 0.66, w * 0.79))
+      const middle = Math.max(top + span * 0.36, h * 0.37)
       view.set([w, h, middle, span])
       gl!.viewport(0, 0, canvas.width, canvas.height)
       requestDraw()
@@ -870,39 +861,24 @@ export function CableHero() {
       <canvas ref={canvasRef} aria-hidden="true" />
       <div className="ls-hero-frame">
         <div ref={contentRef} className="ls-hero-content">
-          <Link href="/program" className="ls-announcement group">
-            <span className="rounded-[3px] bg-[#0b43a2] px-2 py-1 font-mono text-xs font-medium leading-none text-white">
-              1기 모집
-            </span>
-            <span className="px-2.5 py-1 text-[13px] font-medium leading-tight sm:text-[14px]">
-              LS ACE 아카데미 {COHORT_SUMMARY.cohort} ({COHORT_SUMMARY.capacity}
-              ) · {COHORT_SUMMARY.startDate}
-            </span>
-            <span
-              aria-hidden="true"
-              className="flex h-full w-7 shrink-0 items-center justify-center border-l border-[#0b43a2]/20"
-            >
-              <ArrowRightIcon className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
-            </span>
+          <Link
+            href="/program"
+            className="inline-flex items-center rounded-[5px] bg-[#2c4cfd] px-3 py-1.5 font-mono text-xs font-medium leading-none tracking-[0.04em] text-white shadow-[0_4px_16px_rgba(44,76,253,0.45)] transition-all duration-150 hover:brightness-110"
+          >
+            {COHORT_SUMMARY.cohort} 모집
           </Link>
 
-          <div className="flex flex-col gap-3.5">
-            <h1 className="type-hero">
-              제조업의 AI 전환을 현장에서 이끌
-              <br className="hidden sm:inline" /> 실무 인재를 양성합니다
-            </h1>
-            <p className="type-lead ls-hero-lead max-w-[650px]">
-              LS ACE 아카데미는 ㈜LS가 주도하는 K-디지털 트레이닝 과정입니다.
-              제조업의 업무와 데이터를 이해하고, 분석 결과를 업무 자동화와 공정
-              개선에 적용할 수 있는 인재를 양성합니다. 제조업 디지털 전환(DX),
-              데이터 분석, AI 서비스 분야의 실무를 준비할 수 있습니다.
+          <div className="mt-6 flex flex-col items-center gap-3.5 sm:mt-7 sm:gap-4">
+            <h1 className="ls-hero-title">LS ACE 아카데미</h1>
+            <p className="ls-hero-subtitle">
+              제조업의 AI 전환을 이끌 AX 인재 양성 과정
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 pt-1">
-            <ActionButton label="커리큘럼 보기" href="/curriculum" />
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-4 sm:mt-11">
+            <ActionButton label="커리큘럼" href="/curriculum" />
             <ActionButton
-              label="과정안내 보기"
+              label="과정안내"
               href="/program"
               variant="secondary"
             />

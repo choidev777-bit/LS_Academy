@@ -107,16 +107,6 @@ export function SiteNav() {
           {isLight ? <MoonIcon /> : <SunIcon />}
         </Button>
 
-        <div className="hidden items-center gap-2 xl:flex">
-          <ActionButton
-            label="커리큘럼"
-            href="/curriculum"
-            variant="secondary"
-            compact
-          />
-          <ActionButton label="1기 과정안내" href="/program" compact />
-        </div>
-
         <div className="lg:hidden">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger

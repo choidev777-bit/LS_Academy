@@ -6,7 +6,10 @@ import { BrandMark } from "@/components/site/brand-mark"
 
 export function SiteFooter() {
   return (
-    <footer className="ls-footer-surface relative overflow-hidden border-t border-border text-foreground">
+    <footer
+      id="site-footer"
+      className="ls-footer-surface relative overflow-hidden border-t border-border text-foreground"
+    >
       <div className="mx-auto max-w-[1710px] px-[var(--rail)]">
         <div className="flex flex-col gap-12 px-[var(--pad)] pt-14 pb-8 lg:pt-16">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1.2fr)]">
@@ -33,9 +36,7 @@ export function SiteFooter() {
 
             {/* Site Links */}
             <div className="flex flex-col gap-4">
-              <h2 className="type-mono-tag text-muted-foreground">
-                ACADEMY MENU
-              </h2>
+              <h2 className="type-mono-tag text-muted-foreground">메뉴</h2>
               <ul className="flex flex-col gap-2.5">
                 <li>
                   <Link
@@ -60,9 +61,7 @@ export function SiteFooter() {
 
             {/* Participating Organizations & Operator Notice */}
             <div className="flex flex-col gap-4">
-              <h2 className="type-mono-tag text-muted-foreground">
-                PARTICIPATING ORGANIZATIONS
-              </h2>
+              <h2 className="type-mono-tag text-muted-foreground">참여 기관</h2>
               <ul className="flex flex-col gap-2.5">
                 {PARTICIPATING_ORGS.map((org) => (
                   <li
@@ -105,9 +104,9 @@ export function SiteFooter() {
 
             <a
               href="#top"
-              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.06em] text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
             >
-              Back to top
+              맨 위로
               <ArrowUpIcon className="size-3.5" aria-hidden="true" />
             </a>
           </div>
