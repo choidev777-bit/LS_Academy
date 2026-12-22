@@ -52,11 +52,11 @@ export default function CareerPage() {
         kicker="01"
         title="하나의 프로젝트, 세 가지 취업 준비"
       >
-        <div className="grid gap-px border border-border bg-border lg:grid-cols-3">
+        <div className="grid gap-px border border-border bg-border lg:grid-cols-3 lg:gap-y-0">
           {CAREER_COACHING_ITEMS.map((item, i) => (
             <article
               key={item.code}
-              className="flex flex-col gap-4 bg-card p-7 sm:p-8"
+              className="flex flex-col gap-4 bg-card p-7 sm:p-8 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-4"
             >
               <span className="font-mono text-xs font-semibold text-brand-soft tabular-nums">
                 {item.code}
