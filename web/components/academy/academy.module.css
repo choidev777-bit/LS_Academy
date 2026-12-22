@@ -64,6 +64,7 @@
 }
 .section {
   padding: clamp(48px, 5.2vw, 84px) var(--pad);
+  border-top: 1px solid var(--border);
   scroll-margin-top: var(--nav-h);
 }
 .section h2 {

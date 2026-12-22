@@ -14,7 +14,6 @@ import {
   CURRICULUM_BREAKDOWN,
   COHORT_SUMMARY,
 } from "@/lib/site-data"
-import { SectionDivider } from "@/components/site/section-divider"
 import {
   Accordion,
   AccordionContent,
@@ -147,7 +146,6 @@ export default function CurriculumPage() {
           </Accordion>
         </div>
       </Section>
-      <SectionDivider />
       <Section id="projects" kicker="02" title="두 번의 팀 프로젝트">
         <p className="mb-8 flex items-center gap-2 text-ink-secondary">
           <MapPin size={17} aria-hidden />
@@ -172,7 +170,6 @@ export default function CurriculumPage() {
           ))}
         </div>
       </Section>
-      <SectionDivider tone="footer" />
     </>
   )
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { UserRound } from "lucide-react"
 import { CAREER_COACHING_ITEMS, CAREER_LINKAGE_ITEMS } from "@/lib/site-data"
-import { SectionDivider } from "@/components/site/section-divider"
 import { Hero, Photo, Section } from "@/components/academy/layout"
 
 export const metadata: Metadata = {
@@ -46,7 +45,6 @@ export default function CareerPage() {
         }
         visual={<Photo name="interview" />}
       />
-      <SectionDivider />
       <Section
         id="coaching"
         kicker="01"
@@ -85,7 +83,6 @@ export default function CareerPage() {
           ))}
         </div>
       </Section>
-      <SectionDivider />
       <Section
         id="follow-up"
         kicker="02"
@@ -113,7 +110,6 @@ export default function CareerPage() {
           </div>
         </div>
       </Section>
-      <SectionDivider tone="footer" />
     </>
   )
 }

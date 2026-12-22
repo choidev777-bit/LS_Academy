@@ -1,6 +1,5 @@
 import { Badge } from "@/components/ui/badge"
 import { ActionButton } from "@/components/site/action-button"
-import { SectionDivider } from "@/components/site/section-divider"
 
 interface PageStubProps {
   tag: string
@@ -32,7 +31,6 @@ export function PageStub({
           </div>
         </div>
       </section>
-      <SectionDivider tone="footer" />
     </>
   )
 }

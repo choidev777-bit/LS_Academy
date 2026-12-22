@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import { BENEFITS_PROGRAMS } from "@/lib/site-data"
-import { SectionDivider } from "@/components/site/section-divider"
 import { Hero, Photo, Section } from "@/components/academy/layout"
 
 export const metadata: Metadata = {
@@ -48,7 +47,6 @@ export default function BenefitsPage() {
         }
         visual={<Photo name="mentor" />}
       />
-      <SectionDivider />
       <Section
         id="programs"
         kicker="01"
@@ -73,7 +71,6 @@ export default function BenefitsPage() {
           ))}
         </div>
       </Section>
-      <SectionDivider />
       <Section id="mentoring" kicker="02" title={mentoring.title}>
         <p className="mb-8 max-w-2xl type-lead text-muted-foreground">
           {mentoring.description}
@@ -97,7 +94,6 @@ export default function BenefitsPage() {
           ))}
         </ol>
       </Section>
-      <SectionDivider tone="footer" />
     </>
   )
 }

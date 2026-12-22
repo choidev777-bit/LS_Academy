@@ -10,7 +10,6 @@ import {
 } from "@/lib/site-data"
 import { Button } from "@/components/ui/button"
 import { ActionButton } from "@/components/site/action-button"
-import { SectionDivider } from "@/components/site/section-divider"
 import { Hero, Section } from "@/components/academy/layout"
 import styles from "@/components/academy/academy.module.css"
 import { Campuses } from "./campuses"
@@ -115,8 +114,6 @@ export default function ProgramPage() {
         </div>
       </Section>
 
-      <SectionDivider />
-
       <Section id="selection" kicker="02" title="지원 대상과 선발 절차">
         <p className="mb-10 max-w-2xl leading-relaxed text-muted-foreground">
           <strong className="font-semibold text-foreground">
@@ -179,8 +176,6 @@ export default function ProgramPage() {
           )}
         </div>
       </Section>
-
-      <SectionDivider tone="footer" />
     </>
   )
 }
