@@ -27,12 +27,33 @@ const SLANT = 5 // +/- 5% horizontal slant from top to bottom (10% total diagona
 
 export function CampusParallaxSection() {
   const reduced = useReducedMotion()
+  const sectionRef = React.useRef<HTMLElement>(null)
   const stageRef = React.useRef<HTMLDivElement>(null)
   const seamRef = React.useRef<SVGLineElement>(null)
+
+  // Defer mounting the 5 large (~1.63 MB) campus layer images until the user scrolls near this section,
+  // since Chromium's native loading="lazy" distance threshold (~1250-2500px) still fetches them during initial Hero load.
+  const [loadImages, setLoadImages] = React.useState(false)
 
   const [hoveredSide, setHoveredSide] = React.useState<"left" | "right" | null>(
     null
   )
+
+  React.useEffect(() => {
+    const section = sectionRef.current
+    if (!section || loadImages) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setLoadImages(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: "350px 0px" }
+    )
+    io.observe(section)
+    return () => io.disconnect()
+  }, [loadImages])
 
   const targetRef = React.useRef({
     px: 0,
@@ -206,6 +227,7 @@ export function CampusParallaxSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="campus-journey"
       aria-labelledby="campus-journey-heading"
       className="relative w-full overflow-hidden border-t border-border bg-[#050A17] text-white"
@@ -240,33 +262,37 @@ export function CampusParallaxSection() {
           }}
         >
           {/* Layer 0: Bright white Seongsu classroom & back rows */}
-          <img
-            src={seongsu.layers.bg}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-            className="pointer-events-none absolute inset-0 size-full object-cover object-[38%_center] will-change-transform"
-            style={{
-              transform:
-                "translate3d(calc(var(--px) * -9px), calc(var(--py) * -5px + var(--scroll) * -14px), 0) scale(1.09)",
-            }}
-          />
+          {loadImages && (
+            <img
+              src={seongsu.layers.bg}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              className="pointer-events-none absolute inset-0 size-full object-cover object-[38%_center] will-change-transform"
+              style={{
+                transform:
+                  "translate3d(calc(var(--px) * -9px), calc(var(--py) * -5px + var(--scroll) * -14px), 0) scale(1.09)",
+              }}
+            />
+          )}
           {/* Layer 1: Single intact foreground workstation & trainee (zero cutout seams) */}
-          <img
-            src={seongsu.layers.fg}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-            className="pointer-events-none absolute inset-0 z-10 size-full object-cover object-[38%_center] will-change-transform"
-            style={{
-              transform:
-                "translate3d(calc(var(--px) * 11px), calc(var(--py) * 5px + var(--scroll) * 8px), 0) scale(1.07)",
-            }}
-          />
+          {loadImages && (
+            <img
+              src={seongsu.layers.fg}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              className="pointer-events-none absolute inset-0 z-10 size-full object-cover object-[38%_center] will-change-transform"
+              style={{
+                transform:
+                  "translate3d(calc(var(--px) * 11px), calc(var(--py) * 5px + var(--scroll) * 8px), 0) scale(1.07)",
+              }}
+            />
+          )}
           {/* Scrim for crisp white typography readability */}
           <div
             aria-hidden="true"
@@ -288,47 +314,53 @@ export function CampusParallaxSection() {
           }}
         >
           {/* Layer 0: Clear Azure Morning Sky */}
-          <img
-            src={miraewon.layers.bg}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-            className="pointer-events-none absolute inset-0 size-full object-cover object-[42%_center] will-change-transform"
-            style={{
-              transform:
-                "translate3d(calc(var(--px) * -9px), calc(var(--py) * -5px + var(--scroll) * -16px), 0) scale(1.09)",
-            }}
-          />
+          {loadImages && (
+            <img
+              src={miraewon.layers.bg}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              className="pointer-events-none absolute inset-0 size-full object-cover object-[42%_center] will-change-transform"
+              style={{
+                transform:
+                  "translate3d(calc(var(--px) * -9px), calc(var(--py) * -5px + var(--scroll) * -16px), 0) scale(1.09)",
+              }}
+            />
+          )}
           {/* Layer 1: Real Green Mountain Ridge + Real LS Miraewon Buildings */}
-          <img
-            src={miraewon.layers.mid}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-            className="pointer-events-none absolute inset-0 z-10 size-full object-cover object-[42%_center] will-change-transform"
-            style={{
-              transform:
-                "translate3d(calc(var(--px) * 7px), calc(var(--py) * 4px + var(--scroll) * 0px), 0) scale(1.07)",
-            }}
-          />
+          {loadImages && (
+            <img
+              src={miraewon.layers.mid}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              className="pointer-events-none absolute inset-0 z-10 size-full object-cover object-[42%_center] will-change-transform"
+              style={{
+                transform:
+                  "translate3d(calc(var(--px) * 7px), calc(var(--py) * 4px + var(--scroll) * 0px), 0) scale(1.07)",
+              }}
+            />
+          )}
           {/* Layer 2: Closest Foreground Pines & Blooming Azaleas */}
-          <img
-            src={miraewon.layers.fg}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-            className="pointer-events-none absolute inset-0 z-20 size-full object-cover object-[42%_center] will-change-transform"
-            style={{
-              transform:
-                "translate3d(calc(var(--px) * 12px), calc(var(--py) * 6px + var(--scroll) * 5px), 0) scale(1.095)",
-            }}
-          />
+          {loadImages && (
+            <img
+              src={miraewon.layers.fg}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              className="pointer-events-none absolute inset-0 z-20 size-full object-cover object-[42%_center] will-change-transform"
+              style={{
+                transform:
+                  "translate3d(calc(var(--px) * 12px), calc(var(--py) * 6px + var(--scroll) * 5px), 0) scale(1.095)",
+              }}
+            />
+          )}
           {/* Scrim for crisp white typography readability */}
           <div
             aria-hidden="true"
@@ -447,15 +479,17 @@ export function CampusParallaxSection() {
             key={scene.id}
             className="relative flex min-h-[380px] flex-col justify-end overflow-hidden border-b border-white/10 sm:min-h-[440px]"
           >
-            <img
-              src={scene.layers.bg}
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 size-full object-cover"
-            />
-            {scene.layers.mid && (
+            {loadImages && (
+              <img
+                src={scene.layers.bg}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 size-full object-cover"
+              />
+            )}
+            {loadImages && scene.layers.mid && (
               <img
                 src={scene.layers.mid}
                 alt=""
@@ -465,14 +499,16 @@ export function CampusParallaxSection() {
                 className="absolute inset-0 size-full object-cover"
               />
             )}
-            <img
-              src={scene.layers.fg}
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 size-full object-cover"
-            />
+            {loadImages && (
+              <img
+                src={scene.layers.fg}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 size-full object-cover"
+              />
+            )}
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-t from-[#040B1C]/92 via-[#040B1C]/40 to-[#040B1C]/20"

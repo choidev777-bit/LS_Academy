@@ -8,6 +8,20 @@ import { SectionDivider } from "@/components/site/section-divider"
 export default function HomePage() {
   return (
     <>
+      <link
+        rel="preload"
+        as="image"
+        href="/assets/cloth.webp"
+        media="(min-width: 700px)"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/assets/cable-mobile.webp"
+        media="(max-width: 699px)"
+        fetchPriority="high"
+      />
       <HomeSnapScroll />
       <div id="home-hero">
         <CableHero />
