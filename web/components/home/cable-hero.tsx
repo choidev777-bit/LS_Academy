@@ -290,9 +290,8 @@ function buildGeometry(compact: boolean) {
   const beads: number[] = []
   const lines: number[] = []
   const sparks: number[] = []
-  const blank = [0, 0, 0, 0]
-  const count = compact ? 189 : 339
-  const strands = compact ? 35 : 49
+  const count = compact ? 168 : 240
+  const strands = compact ? 32 : 40
 
   for (let wire = 0; wire < 4; wire++) {
     for (let j = 0; j < strands; j++) {
@@ -303,13 +302,16 @@ function buildGeometry(compact: boolean) {
         beads.push(x, wire, angle, random())
       }
     }
-    for (let k = 0; k < (compact ? 175 : 460); k++) {
+    for (let k = 0; k < (compact ? 140 : 340); k++) {
       sparks.push(
         random() * 0.56,
         0,
         1.08 + random() ** 3 * 1.28,
         wire,
-        ...blank,
+        0,
+        0,
+        0,
+        0,
         2,
         1 + random() * 3,
         random(),
@@ -320,9 +322,17 @@ function buildGeometry(compact: boolean) {
 
   function link(from: number[], to: number[], weight: number, traveller: boolean) {
     const seed = random()
-    const steps = from[3] >= 0 ? 48 : 7
+    const steps = from[3] >= 0 ? 32 : 6
+    const f0 = from[0]
+    const f1 = from[1]
+    const f2 = from[2]
+    const f3 = from[3]
+    const t0 = to[0]
+    const t1 = to[1]
+    const t2 = to[2]
+    const t3 = to[3]
     const vertex = (i: number, side: number) =>
-      lines.push(...from, ...to, i / steps, side, seed, weight)
+      lines.push(f0, f1, f2, f3, t0, t1, t2, t3, i / steps, side, seed, weight)
     for (let i = 0; i < steps; i++) {
       vertex(i, -1)
       vertex(i, 1)
@@ -332,17 +342,33 @@ function buildGeometry(compact: boolean) {
       vertex(i + 1, 1)
     }
     if (traveller) {
-      sparks.push(...from, ...to, 1, 6 + 8 * random(), seed, weight * 2.4)
+      sparks.push(
+        f0,
+        f1,
+        f2,
+        f3,
+        t0,
+        t1,
+        t2,
+        t3,
+        1,
+        6 + 8 * random(),
+        seed,
+        weight * 2.4
+      )
     }
-    if (from[3] >= 0) {
-      const n = compact ? 25 : 52
+    if (f3 >= 0) {
+      const n = compact ? 22 : 40
       for (let j = 1; j < n; j++) {
         const u = (j + 0.4 * Math.sin(j * 17 + seed)) / n
         sparks.push(
-          ...from,
-          to[0],
-          to[1],
-          to[2],
+          f0,
+          f1,
+          f2,
+          f3,
+          t0,
+          t1,
+          t2,
           u,
           3,
           2.7 + 1.3 * Math.cos(j * 13 + seed * 9),
@@ -355,7 +381,7 @@ function buildGeometry(compact: boolean) {
 
   function graph(back: boolean) {
     const columns: number[][][] = []
-    const counts = compact ? [5, 7, 8, 10, 11, 12] : [6, 9, 13, 16, 19, 22]
+    const counts = compact ? [5, 7, 8, 10, 11, 12] : [6, 9, 12, 14, 17, 20]
     for (let i = 0; i < counts.length; i++) {
       const nodes: number[][] = []
       const n = counts[i]
@@ -377,15 +403,21 @@ function buildGeometry(compact: boolean) {
             ? 65 + random() * 21
             : 22 + random() * 28
         sparks.push(
-          ...node,
-          ...blank,
+          x,
+          y,
+          z,
+          -1,
+          0,
+          0,
+          0,
+          0,
           0,
           size,
           random(),
           back ? 0.55 : hub ? 1.57 : 1.06
         )
         if (hub) {
-          for (let k = 0; k < 29; k++) {
+          for (let k = 0; k < 22; k++) {
             const r = random() * 0.044
             const a = 6.283 * random()
             sparks.push(
@@ -393,7 +425,10 @@ function buildGeometry(compact: boolean) {
               y + r * Math.sin(a),
               z,
               -1,
-              ...blank,
+              0,
+              0,
+              0,
+              0,
               2,
               random() * 3 + 1,
               random(),
@@ -450,7 +485,7 @@ function buildGeometry(compact: boolean) {
       link(from, to, layer ? 0.2 : 0.38 + random() * 0.48, true)
     }
   }
-  for (let i = 0; i < (compact ? 420 : 1300); i++) {
+  for (let i = 0; i < (compact ? 360 : 950); i++) {
     const x = 0.43 + random() * 0.61
     const y = (random() - 0.5) * (0.32 + 1.65 * (x - 0.4))
     sparks.push(
@@ -458,7 +493,10 @@ function buildGeometry(compact: boolean) {
       y,
       random() * 0.4 - 0.26,
       -1,
-      ...blank,
+      0,
+      0,
+      0,
+      0,
       2,
       1 + random() ** 2 * 4,
       random(),
@@ -490,8 +528,18 @@ export function CableHero() {
     const contentEl = contentRef.current
     if (!hero || !canvas || !contentEl) return
 
-    const gl = canvas.getContext("webgl2", { alpha: false, antialias: false })
+    const gl = canvas.getContext("webgl2", {
+      alpha: false,
+      antialias: false,
+      depth: true,
+      stencil: false,
+      powerPreference: "high-performance",
+    })
     if (!gl) return
+
+    const parallelExt = gl.getExtension("KHR_parallel_shader_compile") as {
+      COMPLETION_STATUS_KHR: number
+    } | null
 
     let disposed = false
     let programs: Record<"cable" | "network" | "stars", ProgramBundle> | null =
@@ -500,11 +548,14 @@ export function CableHero() {
     let mode: boolean | null = null
     let ready = false
     let frame = 0
+    let initRaf = 0
+    let compileRaf = 0
     let previous = 0
     let visible = true
     let t = 0
     let clock = 0
     let settle = 0
+    let isDaylight = !document.documentElement.classList.contains("dark")
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
     const view = new Float32Array(4)
@@ -526,7 +577,19 @@ export function CableHero() {
     const spring = [0, 0]
     const speed = [0, 0]
 
-    function createProgram(vs: string, fs: string): ProgramBundle {
+    const UNIFORM_NAMES = [
+      "layoutPx",
+      "t",
+      "pixel",
+      "narrow",
+      "cursor",
+      "pull",
+      "waves",
+      "halo",
+      "daylight",
+    ] as const
+
+    function startProgramLink(vs: string, fs: string): WebGLProgram {
       const id = gl!.createProgram()!
       for (const [type, source] of [
         [gl!.VERTEX_SHADER, vs],
@@ -535,28 +598,19 @@ export function CableHero() {
         const shader = gl!.createShader(type)!
         gl!.shaderSource(shader, source)
         gl!.compileShader(shader)
-        if (!gl!.getShaderParameter(shader, gl!.COMPILE_STATUS)) {
-          throw new Error(gl!.getShaderInfoLog(shader) || "Shader compile error")
-        }
         gl!.attachShader(id, shader)
         gl!.deleteShader(shader)
       }
       gl!.linkProgram(id)
+      return id
+    }
+
+    function finalizeProgram(id: WebGLProgram): ProgramBundle {
       if (!gl!.getProgramParameter(id, gl!.LINK_STATUS)) {
         throw new Error(gl!.getProgramInfoLog(id) || "Program link error")
       }
       const uniforms: Record<string, WebGLUniformLocation | null> = {}
-      for (const name of [
-        "layoutPx",
-        "t",
-        "pixel",
-        "narrow",
-        "cursor",
-        "pull",
-        "waves",
-        "halo",
-        "daylight",
-      ]) {
+      for (const name of UNIFORM_NAMES) {
         uniforms[name] = gl!.getUniformLocation(id, name)
       }
       return { id, uniforms }
@@ -582,14 +636,14 @@ export function CableHero() {
     }
 
     function resize() {
-      if (!ready || !canvas || !hero || !contentEl) return
+      if (!ready || !canvas || !hero) return
       const w = canvas.clientWidth
       const h = canvas.clientHeight
       if (!w || !h) return
       const resolution = Math.min(
         window.devicePixelRatio || 1,
-        2,
-        Math.sqrt(4400000 / (w * h))
+        1.5,
+        Math.sqrt(1800000 / (w * h))
       )
       const compact = w < 700
       if (!meshes || mode !== compact) {
@@ -607,13 +661,17 @@ export function CableHero() {
           stars: upload(data.sparks, 12),
         }
       }
-      canvas.width = Math.round(w * resolution)
-      canvas.height = Math.round(h * resolution)
+      const nextWidth = Math.round(w * resolution)
+      const nextHeight = Math.round(h * resolution)
+      if (canvas.width !== nextWidth || canvas.height !== nextHeight) {
+        canvas.width = nextWidth
+        canvas.height = nextHeight
+        gl!.viewport(0, 0, nextWidth, nextHeight)
+      }
       const top = compact ? 55 : 66
       const span = Math.max(180, Math.min(h * 0.66, w * 0.79))
       const middle = Math.max(top + span * 0.36, h * 0.37)
       view.set([w, h, middle, span])
-      gl!.viewport(0, 0, canvas.width, canvas.height)
       requestDraw()
     }
 
@@ -651,7 +709,8 @@ export function CableHero() {
     function render(now: number) {
       frame = 0
       if (disposed || !visible || !ready || document.hidden || !meshes) return
-      if (previous && now - previous < 15) {
+      // Cap >75Hz monitors near 60fps without ever dropping 60Hz frames (14.5-16.7ms jitter)
+      if (previous && now - previous < 12) {
         requestDraw()
         return
       }
@@ -683,7 +742,7 @@ export function CableHero() {
       gl!.enable(gl!.DEPTH_TEST)
       gl!.disable(gl!.BLEND)
       gl!.clear(gl!.COLOR_BUFFER_BIT | gl!.DEPTH_BUFFER_BIT)
-      const daylight = !document.documentElement.classList.contains("dark")
+      const daylight = isDaylight
       paint("cable", daylight)
       gl!.depthMask(false)
       gl!.enable(gl!.BLEND)
@@ -697,16 +756,77 @@ export function CableHero() {
     }
 
     function init() {
+      if (disposed) return
+      if (compileRaf) {
+        cancelAnimationFrame(compileRaf)
+        compileRaf = 0
+      }
       try {
-        programs = {
-          cable: createProgram(CABLE_VS, CABLE_FS),
-          network: createProgram(LINK_VS, LINK_FS),
-          stars: createProgram(SPARK_VS, SPARK_FS),
+        // Kick off all 3 shader compiles/links together so ANGLE compiles them in parallel
+        const pending = {
+          cable: startProgramLink(CABLE_VS, CABLE_FS),
+          network: startProgramLink(LINK_VS, LINK_FS),
+          stars: startProgramLink(SPARK_VS, SPARK_FS),
         }
-        gl!.blendFunc(gl!.ONE, gl!.ONE)
+
+        const finishInit = () => {
+          compileRaf = 0
+          if (disposed) return
+          if (parallelExt) {
+            const done =
+              gl!.getProgramParameter(
+                pending.cable,
+                parallelExt.COMPLETION_STATUS_KHR
+              ) &&
+              gl!.getProgramParameter(
+                pending.network,
+                parallelExt.COMPLETION_STATUS_KHR
+              ) &&
+              gl!.getProgramParameter(
+                pending.stars,
+                parallelExt.COMPLETION_STATUS_KHR
+              )
+            if (!done) {
+              compileRaf = requestAnimationFrame(finishInit)
+              return
+            }
+          }
+          try {
+            programs = {
+              cable: finalizeProgram(pending.cable),
+              network: finalizeProgram(pending.network),
+              stars: finalizeProgram(pending.stars),
+            }
+            gl!.blendFunc(gl!.ONE, gl!.ONE)
+            ready = true
+            resize()
+          } catch {
+            ready = false
+            canvas!.classList.remove("live")
+          }
+        }
+
+        // Reset stale meshes (e.g. after WebGL context restore)
         meshes = null
-        ready = true
-        resize()
+        mode = null
+
+        if (parallelExt) {
+          // Build & upload geometry while GPU shaders compile on background threads
+          const w = canvas!.clientWidth
+          if (w) {
+            const compact = w < 700
+            mode = compact
+            const data = buildGeometry(compact)
+            meshes = {
+              cable: upload(data.beads, 4),
+              network: upload(data.lines, 12),
+              stars: upload(data.sparks, 12),
+            }
+          }
+          compileRaf = requestAnimationFrame(finishInit)
+        } else {
+          finishInit()
+        }
       } catch {
         ready = false
         canvas!.classList.remove("live")
@@ -802,6 +922,7 @@ export function CableHero() {
     window.addEventListener("resize", resize)
 
     const themeObserver = new MutationObserver(() => {
+      isDaylight = !document.documentElement.classList.contains("dark")
       previous = 0
       requestDraw()
     })
@@ -819,12 +940,17 @@ export function CableHero() {
 
     const resizeObserver = new ResizeObserver(resize)
     resizeObserver.observe(hero)
-    resizeObserver.observe(contentEl)
 
-    init()
+    // Defer WebGL initialization until after the first paint so initial load never blocks
+    initRaf = requestAnimationFrame(() => {
+      initRaf = 0
+      init()
+    })
 
     return () => {
       disposed = true
+      if (initRaf) cancelAnimationFrame(initRaf)
+      if (compileRaf) cancelAnimationFrame(compileRaf)
       if (frame) cancelAnimationFrame(frame)
       canvas.removeEventListener("pointermove", move)
       canvas.removeEventListener("pointerenter", move)

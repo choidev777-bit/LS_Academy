@@ -110,31 +110,51 @@ export function ParticleWave({ className }: ParticleWaveProps) {
     })
     ro.observe(canvas)
 
+    const start = performance.now()
+    const loop = (now: number) => {
+      rafId = 0
+      if (!visible || document.hidden) return
+      draw((now - start) / 1000)
+      rafId = window.requestAnimationFrame(loop)
+    }
+
+    const startLoop = () => {
+      if (reducedMotion || rafId || !visible || document.hidden) return
+      rafId = window.requestAnimationFrame(loop)
+    }
+
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId)
+        rafId = 0
+      }
+    }
+
     const io = new IntersectionObserver(
       (entries) => {
-        visible = entries[0]?.isIntersecting ?? true
+        visible = entries[0]?.isIntersecting ?? false
+        if (visible) startLoop()
+        else stopLoop()
       },
       { threshold: 0.05 }
     )
     io.observe(canvas)
 
+    const onVisibility = () => {
+      if (document.hidden) stopLoop()
+      else startLoop()
+    }
+    document.addEventListener("visibilitychange", onVisibility)
+
     if (reducedMotion) {
       draw(1.2)
-    } else {
-      const start = performance.now()
-      const loop = (now: number) => {
-        if (visible) {
-          draw((now - start) / 1000)
-        }
-        rafId = window.requestAnimationFrame(loop)
-      }
-      rafId = window.requestAnimationFrame(loop)
     }
 
     return () => {
-      window.cancelAnimationFrame(rafId)
+      stopLoop()
       ro.disconnect()
       io.disconnect()
+      document.removeEventListener("visibilitychange", onVisibility)
     }
   }, [])
 

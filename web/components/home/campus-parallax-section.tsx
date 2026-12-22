@@ -47,9 +47,12 @@ export function CampusParallaxSection() {
     split: 50,
   })
 
+  const wakeRef = React.useRef<() => void>(() => {})
+
   React.useEffect(() => {
     targetRef.current.split =
       hoveredSide === "left" ? 62 : hoveredSide === "right" ? 38 : 50
+    wakeRef.current()
   }, [hoveredSide])
 
   React.useEffect(() => {
@@ -72,22 +75,34 @@ export function CampusParallaxSection() {
       el.style.setProperty("--py", "0")
       el.style.setProperty("--scroll", "0")
       applySplit(50)
+      wakeRef.current = () => {}
       return
     }
 
     let rafId = 0
-    let active = true
+    let disposed = false
+    let visible = false
+
+    const scheduleTick = () => {
+      if (disposed || !visible || rafId || document.hidden) return
+      rafId = window.requestAnimationFrame(tick)
+    }
+
+    wakeRef.current = scheduleTick
 
     const updateScroll = () => {
+      if (!visible) return
       const rect = el.getBoundingClientRect()
       const vh = window.innerHeight || 1
       const center = rect.top + rect.height * 0.5
       const normalized = (center - vh * 0.5) / (vh * 0.65)
       targetRef.current.scroll = Math.max(-1, Math.min(1, normalized))
+      scheduleTick()
     }
 
     const tick = () => {
-      if (!active) return
+      rafId = 0
+      if (disposed || !visible || document.hidden) return
       const cur = currentRef.current
       const tgt = targetRef.current
       cur.px += (tgt.px - cur.px) * 0.09
@@ -95,24 +110,64 @@ export function CampusParallaxSection() {
       cur.scroll += (tgt.scroll - cur.scroll) * 0.11
       cur.split += (tgt.split - cur.split) * 0.1
 
+      const settled =
+        Math.abs(tgt.px - cur.px) < 0.0005 &&
+        Math.abs(tgt.py - cur.py) < 0.0005 &&
+        Math.abs(tgt.scroll - cur.scroll) < 0.0005 &&
+        Math.abs(tgt.split - cur.split) < 0.005
+
+      if (settled) {
+        cur.px = tgt.px
+        cur.py = tgt.py
+        cur.scroll = tgt.scroll
+        cur.split = tgt.split
+      }
+
       el.style.setProperty("--px", cur.px.toFixed(4))
       el.style.setProperty("--py", cur.py.toFixed(4))
       el.style.setProperty("--scroll", cur.scroll.toFixed(4))
       applySplit(cur.split)
 
-      rafId = window.requestAnimationFrame(tick)
+      if (!settled) {
+        rafId = window.requestAnimationFrame(tick)
+      }
     }
 
-    updateScroll()
+    const io = new IntersectionObserver(
+      (entries) => {
+        visible = entries[0]?.isIntersecting ?? false
+        if (visible) {
+          updateScroll()
+        } else if (rafId) {
+          window.cancelAnimationFrame(rafId)
+          rafId = 0
+        }
+      },
+      { rootMargin: "250px 0px" }
+    )
+    io.observe(el)
+
+    const onVisibility = () => {
+      if (document.hidden && rafId) {
+        window.cancelAnimationFrame(rafId)
+        rafId = 0
+      } else if (visible) {
+        scheduleTick()
+      }
+    }
+
     window.addEventListener("scroll", updateScroll, { passive: true })
     window.addEventListener("resize", updateScroll, { passive: true })
-    rafId = window.requestAnimationFrame(tick)
+    document.addEventListener("visibilitychange", onVisibility)
 
     return () => {
-      active = false
-      window.cancelAnimationFrame(rafId)
+      disposed = true
+      wakeRef.current = () => {}
+      if (rafId) window.cancelAnimationFrame(rafId)
+      io.disconnect()
       window.removeEventListener("scroll", updateScroll)
       window.removeEventListener("resize", updateScroll)
+      document.removeEventListener("visibilitychange", onVisibility)
     }
   }, [reduced])
 
@@ -128,6 +183,7 @@ export function CampusParallaxSection() {
       if (!reduced) {
         targetRef.current.px = Math.max(-1, Math.min(1, rx * 2 - 1))
         targetRef.current.py = Math.max(-1, Math.min(1, ry * 2 - 1))
+        wakeRef.current()
       }
 
       // Determine which side of the current diagonal line the cursor is on
@@ -142,6 +198,7 @@ export function CampusParallaxSection() {
     targetRef.current.px = 0
     targetRef.current.py = 0
     setHoveredSide(null)
+    wakeRef.current()
   }, [])
 
   const seongsu = CAMPUS_SCENES[0]
@@ -187,6 +244,8 @@ export function CampusParallaxSection() {
             src={seongsu.layers.bg}
             alt=""
             aria-hidden="true"
+            loading="lazy"
+            decoding="async"
             draggable={false}
             className="pointer-events-none absolute inset-0 size-full object-cover object-[38%_center] will-change-transform"
             style={{
@@ -199,6 +258,8 @@ export function CampusParallaxSection() {
             src={seongsu.layers.fg}
             alt=""
             aria-hidden="true"
+            loading="lazy"
+            decoding="async"
             draggable={false}
             className="pointer-events-none absolute inset-0 z-10 size-full object-cover object-[38%_center] will-change-transform"
             style={{
@@ -231,6 +292,8 @@ export function CampusParallaxSection() {
             src={miraewon.layers.bg}
             alt=""
             aria-hidden="true"
+            loading="lazy"
+            decoding="async"
             draggable={false}
             className="pointer-events-none absolute inset-0 size-full object-cover object-[42%_center] will-change-transform"
             style={{
@@ -243,6 +306,8 @@ export function CampusParallaxSection() {
             src={miraewon.layers.mid}
             alt=""
             aria-hidden="true"
+            loading="lazy"
+            decoding="async"
             draggable={false}
             className="pointer-events-none absolute inset-0 z-10 size-full object-cover object-[42%_center] will-change-transform"
             style={{
@@ -255,6 +320,8 @@ export function CampusParallaxSection() {
             src={miraewon.layers.fg}
             alt=""
             aria-hidden="true"
+            loading="lazy"
+            decoding="async"
             draggable={false}
             className="pointer-events-none absolute inset-0 z-20 size-full object-cover object-[42%_center] will-change-transform"
             style={{
@@ -384,6 +451,8 @@ export function CampusParallaxSection() {
               src={scene.layers.bg}
               alt=""
               aria-hidden="true"
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 size-full object-cover"
             />
             {scene.layers.mid && (
@@ -391,6 +460,8 @@ export function CampusParallaxSection() {
                 src={scene.layers.mid}
                 alt=""
                 aria-hidden="true"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 size-full object-cover"
               />
             )}
@@ -398,6 +469,8 @@ export function CampusParallaxSection() {
               src={scene.layers.fg}
               alt=""
               aria-hidden="true"
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 size-full object-cover"
             />
             <div
