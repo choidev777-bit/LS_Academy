@@ -4,8 +4,8 @@ import * as React from "react"
 import Link from "next/link"
 import {
   ArrowRightIcon,
-  AwardIcon,
   BookOpenIcon,
+  ClipboardCheckIcon,
   LayersIcon,
   MapPinIcon,
   MessageSquareTextIcon,
@@ -21,7 +21,7 @@ const COACHING_SUMMARY =
 const SUPPORT_TRACK = [
   { icon: PresentationIcon, label: "현직자 강의" },
   { icon: UsersIcon, label: "현직자 프로젝트 멘토링" },
-  { icon: AwardIcon, label: "프로젝트 현직자 평가" },
+  { icon: ClipboardCheckIcon, label: "현직자 프로젝트 평가" },
 ] as const
 
 interface RoadmapRowProps {
