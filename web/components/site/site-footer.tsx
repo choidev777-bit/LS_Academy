@@ -19,10 +19,10 @@ export function SiteFooter() {
                 className="inline-flex w-fit items-center gap-2.5 outline-none"
               >
                 <LsaLogo className="h-6 w-auto" />
-                <span className="flex items-baseline gap-1.5 font-heading text-lg font-medium tracking-[-0.02em] sm:text-xl">
-                  <span>ACE</span>
-                  <span className="text-sm font-normal text-muted-foreground sm:text-[15px]">
-                    아카데미
+                <span className="flex items-baseline gap-1.5 font-sans text-[22px] leading-none tracking-[-0.025em] sm:text-[25px]">
+                  <span className="font-extrabold text-foreground">ACE</span>
+                  <span className="text-[20px] font-bold tracking-[-0.02em] text-foreground/95 sm:text-[23px]">
+                    Academy
                   </span>
                 </span>
               </Link>
@@ -30,14 +30,14 @@ export function SiteFooter() {
 
             {/* Site Links */}
             <div className="flex flex-col gap-4">
-              <h2 className="font-sans text-[15px] font-semibold text-foreground">
+              <h2 className="font-sans text-[19px] font-semibold text-foreground">
                 메뉴
               </h2>
               <ul className="flex flex-col gap-2.5">
                 <li>
                   <Link
                     href="/"
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="text-[17px] text-muted-foreground transition-colors hover:text-foreground"
                   >
                     홈
                   </Link>
@@ -46,7 +46,7 @@ export function SiteFooter() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      className="text-[17px] text-muted-foreground transition-colors hover:text-foreground"
                     >
                       {item.label}
                     </Link>
@@ -57,16 +57,16 @@ export function SiteFooter() {
 
             {/* Participating Organizations */}
             <div className="flex flex-col gap-4">
-              <h2 className="font-sans text-[15px] font-semibold text-foreground">
+              <h2 className="font-sans text-[19px] font-semibold text-foreground">
                 참여 기관
               </h2>
               <ul className="flex flex-col gap-2.5">
                 {PARTICIPATING_ORGS.map((org) => (
                   <li
                     key={org.name}
-                    className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm"
+                    className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 text-[17px]"
                   >
-                    <span className="font-sans text-xs font-medium text-brand-soft">
+                    <span className="font-sans text-[15px] font-medium text-brand-soft">
                       {org.role}
                     </span>
                     <span className="font-medium text-foreground">

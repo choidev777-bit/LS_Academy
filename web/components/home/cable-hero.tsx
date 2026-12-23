@@ -984,26 +984,26 @@ export function CableHero() {
   const hasApplicationUrl = Boolean(RECRUITMENT_LINKS.applicationUrl)
 
   return (
-    <section ref={heroRef} aria-label="LS ACE 아카데미 소개" className="ls-hero">
+    <section ref={heroRef} aria-label="LS ACE Academy 소개" className="ls-hero">
       <canvas ref={canvasRef} aria-hidden="true" />
       <div className="ls-hero-frame">
         <div ref={contentRef} className="ls-hero-content">
-          <div className="inline-flex items-center gap-3 rounded-full border border-[#6F8BFF]/55 bg-[#081A4B]/80 px-5 py-2.5 font-sans text-[15px] leading-none font-semibold tracking-[-0.015em] text-white shadow-[0_0_32px_rgba(44,76,253,0.45),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-md select-none sm:gap-3.5 sm:px-6 sm:py-3 sm:text-[17px]">
+          <div className="inline-flex items-center gap-3 rounded-full border border-[#6F8BFF]/55 bg-[#081A4B]/80 px-5 py-2.5 font-sans text-[17px] leading-none font-semibold tracking-[-0.015em] text-white shadow-[0_0_32px_rgba(44,76,253,0.45),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-md select-none sm:gap-3.5 sm:px-6 sm:py-3 sm:text-[20px]">
             <span className="relative flex size-2.5 shrink-0" aria-hidden="true">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#60A5FA] opacity-75" />
               <span className="relative inline-flex size-2.5 rounded-full bg-[#60A5FA]" />
             </span>
             <span>{COHORT_SUMMARY.cohort} 모집</span>
             <span aria-hidden="true" className="h-3.5 w-px bg-white/30" />
-            <span className="font-mono text-[15px] font-bold tracking-tight text-[#B8D4FF] tabular-nums sm:text-[17px]">
+            <span className="font-mono text-[17px] font-bold tracking-tight text-[#B8D4FF] tabular-nums sm:text-[20px]">
               {COHORT_SUMMARY.recruitmentPeriod}
             </span>
           </div>
 
           <div className="mt-6 flex flex-col items-center gap-3.5 sm:mt-7 sm:gap-4">
-            <h1 className="ls-hero-title">LS ACE 아카데미</h1>
+            <h1 className="ls-hero-title">LS ACE Academy</h1>
             <p className="ls-hero-subtitle">
-              제조업의 AI 전환을 이끌 AX 인재 양성 과정
+              제조 데이터 분석부터 AI Agent 개발까지
             </p>
           </div>
 
@@ -1021,7 +1021,7 @@ export function CableHero() {
                 onClick={(e) => {
                   e.preventDefault()
                   window.alert(
-                    "1기 지원서(Google Forms) 링크가 곧 공개될 예정입니다."
+                    "1기 지원서(Google Forms) 링크가 곧 공개될 예정입니다"
                   )
                 }}
               />

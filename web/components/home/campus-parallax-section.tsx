@@ -72,7 +72,7 @@ export function CampusParallaxSection() {
 
   React.useEffect(() => {
     targetRef.current.split =
-      hoveredSide === "left" ? 62 : hoveredSide === "right" ? 38 : 50
+      hoveredSide === "left" ? 62 : hoveredSide === "right" ? 41 : 50
     wakeRef.current()
   }, [hoveredSide])
 
@@ -83,8 +83,11 @@ export function CampusParallaxSection() {
     const applySplit = (splitCenter: number) => {
       const topX = splitCenter + SLANT
       const bottomX = splitCenter - SLANT
+      // Pan Seongsu layers smoothly left as the diagonal shifts left so no trainee's face is clipped
+      const seongsuPan = Math.min(0, splitCenter - 50) * 0.85
       el.style.setProperty("--split-top", `${topX.toFixed(3)}%`)
       el.style.setProperty("--split-bottom", `${bottomX.toFixed(3)}%`)
+      el.style.setProperty("--seongsu-pan", `${seongsuPan.toFixed(3)}%`)
       if (seamRef.current) {
         seamRef.current.setAttribute("x1", topX.toFixed(3))
         seamRef.current.setAttribute("x2", bottomX.toFixed(3))
@@ -245,6 +248,7 @@ export function CampusParallaxSection() {
             "--scroll": 0,
             "--split-top": "55%",
             "--split-bottom": "45%",
+            "--seongsu-pan": "0%",
           } as React.CSSProperties
         }
       >
@@ -273,7 +277,7 @@ export function CampusParallaxSection() {
               className="pointer-events-none absolute inset-0 size-full object-cover object-[38%_center] will-change-transform"
               style={{
                 transform:
-                  "translate3d(calc(var(--px) * -9px), calc(var(--py) * -5px + var(--scroll) * -14px), 0) scale(1.09)",
+                  "translate3d(calc(var(--px) * -9px + var(--seongsu-pan)), calc(var(--py) * -5px + var(--scroll) * -14px), 0) scale(1.09)",
               }}
             />
           )}
@@ -289,7 +293,7 @@ export function CampusParallaxSection() {
               className="pointer-events-none absolute inset-0 z-10 size-full object-cover object-[38%_center] will-change-transform"
               style={{
                 transform:
-                  "translate3d(calc(var(--px) * 11px), calc(var(--py) * 5px + var(--scroll) * 8px), 0) scale(1.07)",
+                  "translate3d(calc(var(--px) * 11px + var(--seongsu-pan)), calc(var(--py) * 5px + var(--scroll) * 8px), 0) scale(1.07)",
               }}
             />
           )}
@@ -391,7 +395,7 @@ export function CampusParallaxSection() {
         <div className="pointer-events-none absolute inset-x-0 top-0 z-40 mx-auto flex max-w-[1710px] flex-col items-center px-[var(--edge)] pt-9 text-center xl:pt-11">
           <h2
             id="campus-journey-heading"
-            className="font-sans text-[clamp(26px,2.8vw,42px)] leading-[1.15] font-semibold tracking-[-0.025em] text-white drop-shadow-[0_4px_20px_rgba(3,10,28,0.65)]"
+            className="font-sans text-[clamp(34px,3.6vw,54px)] leading-[1.15] font-semibold tracking-[-0.025em] text-white drop-shadow-[0_4px_20px_rgba(3,10,28,0.65)]"
           >
             정규교과는 성수에서, 팀 프로젝트는{" "}
             <span className="font-bold">LS</span>미래원에서
@@ -403,22 +407,22 @@ export function CampusParallaxSection() {
           {/* Left: Seongsu Campus Info */}
           <div
             className={cn(
-              "flex max-w-[500px] flex-col items-start gap-3 text-left transition-all duration-500",
+              "flex max-w-[540px] flex-col items-start gap-3 text-left transition-all duration-500",
               hoveredSide === "right" ? "opacity-65" : "opacity-100"
             )}
           >
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="rounded-[4px] border border-white/25 bg-[#2C4CFD]/85 px-2.5 py-0.5 font-sans text-[13px] font-semibold text-white tabular-nums">
+              <span className="rounded-[4px] border border-white/25 bg-[#2C4CFD]/85 px-3 py-1 font-sans text-base font-semibold text-white tabular-nums">
                 {seongsu.hours}
               </span>
-              <span className="font-sans text-sm font-medium text-[#CFE1FF]">
+              <span className="font-sans text-lg font-medium text-[#CFE1FF]">
                 {seongsu.title}
               </span>
             </div>
-            <h3 className="font-sans text-[clamp(36px,3.8vw,56px)] leading-[1.06] font-bold tracking-[-0.03em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+            <h3 className="font-sans text-[clamp(44px,4.6vw,68px)] leading-[1.06] font-bold tracking-[-0.03em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
               {seongsu.displayWord}
             </h3>
-            <p className="font-sans text-sm font-medium text-[#9FC7FF]">
+            <p className="font-sans text-lg font-medium text-[#9FC7FF]">
               {seongsu.venue}
             </p>
             <p className="type-body whitespace-pre-line text-white/90">
@@ -429,22 +433,22 @@ export function CampusParallaxSection() {
           {/* Right: LS Miraewon Info */}
           <div
             className={cn(
-              "ml-auto flex max-w-[500px] flex-col items-end gap-3 text-right transition-all duration-500",
+              "ml-auto flex max-w-[540px] flex-col items-end gap-3 text-right transition-all duration-500",
               hoveredSide === "left" ? "opacity-65" : "opacity-100"
             )}
           >
             <div className="flex flex-wrap items-center justify-end gap-2.5">
-              <span className="font-sans text-sm font-medium text-[#CFE1FF]">
+              <span className="font-sans text-lg font-medium text-[#CFE1FF]">
                 {miraewon.title}
               </span>
-              <span className="rounded-[4px] border border-white/25 bg-[#2C4CFD]/85 px-2.5 py-0.5 font-sans text-[13px] font-semibold text-white tabular-nums">
+              <span className="rounded-[4px] border border-white/25 bg-[#2C4CFD]/85 px-3 py-1 font-sans text-base font-semibold text-white tabular-nums">
                 {miraewon.hours}
               </span>
             </div>
-            <h3 className="font-sans text-[clamp(36px,3.8vw,56px)] leading-[1.06] font-bold tracking-[-0.03em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+            <h3 className="font-sans text-[clamp(44px,4.6vw,68px)] leading-[1.06] font-bold tracking-[-0.03em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
               <span className="font-extrabold">LS</span>미래원
             </h3>
-            <p className="font-sans text-sm font-medium text-[#9FC7FF]">
+            <p className="font-sans text-lg font-medium text-[#9FC7FF]">
               {miraewon.venue}
             </p>
             <p className="type-body whitespace-pre-line text-white/90">
@@ -457,7 +461,7 @@ export function CampusParallaxSection() {
         <div className="absolute bottom-14 left-1/2 z-40 -translate-x-1/2 xl:bottom-16">
           <Link
             href="/program"
-            className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-[#050C1F]/70 px-5 py-2.5 font-sans text-sm font-medium text-white backdrop-blur-md transition-colors hover:border-white/60 hover:bg-[#2C4CFD]"
+            className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-[#050C1F]/70 px-6 py-3 font-sans text-[17px] font-medium text-white backdrop-blur-md transition-colors hover:border-white/60 hover:bg-[#2C4CFD]"
           >
             교육 장소·일정 보기
             <ArrowUpRightIcon className="size-4" aria-hidden="true" />
@@ -468,7 +472,7 @@ export function CampusParallaxSection() {
       {/* Mobile / Tablet Stacked Full-Bleed Fallback (< 1024px) */}
       <div className="flex flex-col lg:hidden">
         <div className="border-b border-white/10 bg-[#050A17] px-[var(--edge)] py-10">
-          <h2 className="font-sans text-2xl leading-snug font-semibold tracking-[-0.02em] text-white sm:text-3xl">
+          <h2 className="font-sans text-[26px] leading-snug font-semibold tracking-[-0.02em] text-white sm:text-4xl">
             정규교과는 성수에서, 팀 프로젝트는{" "}
             <span className="font-bold">LS</span>미래원에서
           </h2>
@@ -514,15 +518,15 @@ export function CampusParallaxSection() {
               className="absolute inset-0 bg-gradient-to-t from-[#040B1C]/92 via-[#040B1C]/40 to-[#040B1C]/20"
             />
             <div className="relative z-10 flex flex-col gap-2.5 px-[var(--edge)] pt-7 pb-10">
-              <div className="flex items-center gap-2">
-                <span className="rounded-[4px] bg-[#2C4CFD] px-2.5 py-0.5 font-sans text-[13px] font-semibold text-white tabular-nums">
+              <div className="flex items-center gap-2.5">
+                <span className="rounded-[4px] bg-[#2C4CFD] px-3 py-0.5 font-sans text-[14.5px] font-semibold text-white tabular-nums">
                   {scene.hours}
                 </span>
-                <span className="font-sans text-sm font-medium text-[#CFE1FF]">
+                <span className="font-sans text-[15.5px] font-medium text-[#CFE1FF]">
                   {scene.title}
                 </span>
               </div>
-              <h3 className="font-sans text-4xl font-bold tracking-[-0.025em] text-white">
+              <h3 className="font-sans text-[40px] font-bold tracking-[-0.025em] text-white">
                 {scene.id === "miraewon" ? (
                   <>
                     <span className="font-extrabold">LS</span>미래원
@@ -531,7 +535,7 @@ export function CampusParallaxSection() {
                   scene.displayWord
                 )}
               </h3>
-              <p className="font-sans text-sm font-medium text-[#9FC7FF]">
+              <p className="font-sans text-[15.5px] font-medium text-[#9FC7FF]">
                 {scene.venue}
               </p>
               <p className="type-body sm:whitespace-pre-line text-white/90">
@@ -544,10 +548,10 @@ export function CampusParallaxSection() {
         <div className="flex justify-center bg-[#050A17] px-[var(--edge)] py-6">
           <Link
             href="/program"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-medium text-white"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-medium text-white"
           >
             교육 장소·일정 자세히 보기
-            <ArrowUpRightIcon className="size-3.5" aria-hidden="true" />
+            <ArrowUpRightIcon className="size-4" aria-hidden="true" />
           </Link>
         </div>
       </div>

@@ -60,20 +60,20 @@ export function SiteNav() {
       <Link
         href="/"
         className="nav-brand inline-flex items-center gap-2.5 justify-self-start outline-none"
-        aria-label="LS ACE 아카데미 홈"
+        aria-label="LS ACE Academy 홈"
       >
-        <LsaLogo className="h-[22px] w-auto sm:h-6" />
-        <span className="flex items-baseline gap-1.5 font-heading text-lg font-medium tracking-[-0.02em] sm:text-xl">
-          <span>ACE</span>
-          <span className="text-sm font-normal text-muted-foreground sm:text-[15px]">
-            아카데미
+        <LsaLogo className="h-[26px] w-auto sm:h-7 lg:h-[30px]" />
+        <span className="flex items-baseline gap-1.5 font-sans text-[22px] leading-none tracking-[-0.025em] sm:text-[26px]">
+          <span className="font-extrabold text-foreground">ACE</span>
+          <span className="text-[20px] font-bold tracking-[-0.02em] text-foreground/95 sm:text-[24px]">
+            Academy
           </span>
         </span>
       </Link>
 
       <nav
         aria-label="페이지 이동"
-        className="nav-links hidden items-center gap-1 lg:flex"
+        className="nav-links hidden items-center gap-3 lg:flex xl:gap-5"
       >
         {NAV_ITEMS.map((item) => {
           const active = pathname === item.href
@@ -83,10 +83,10 @@ export function SiteNav() {
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "rounded-md px-3.5 py-2 text-sm font-medium tracking-[-0.015em] whitespace-nowrap transition-colors",
+                "rounded-md px-4 py-2.5 text-[19px] font-semibold tracking-[-0.015em] whitespace-nowrap transition-colors xl:text-[20px]",
                 active
                   ? "text-foreground"
-                  : "text-muted-foreground hover:text-foreground"
+                  : "text-foreground/80 hover:text-foreground"
               )}
             >
               {item.label}
@@ -127,10 +127,10 @@ export function SiteNav() {
               <SheetHeader className="border-b border-border px-5 py-4">
                 <SheetTitle className="flex items-center gap-2">
                   <LsaLogo className="h-5 w-auto" />
-                  <span>ACE 아카데미</span>
+                  <span className="font-sans font-bold">ACE Academy</span>
                 </SheetTitle>
                 <SheetDescription className="sr-only">
-                  LS ACE 아카데미 메뉴
+                  LS ACE Academy 메뉴
                 </SheetDescription>
               </SheetHeader>
 
@@ -142,7 +142,7 @@ export function SiteNav() {
                   href="/"
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "border-b border-border py-4 text-base font-medium transition-colors",
+                    "border-b border-border py-4 text-[18.5px] font-medium transition-colors",
                     pathname === "/"
                       ? "text-primary"
                       : "text-foreground hover:text-primary"
@@ -158,7 +158,7 @@ export function SiteNav() {
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
                       className={cn(
-                        "border-b border-border py-4 text-base font-medium transition-colors last:border-b-0",
+                        "border-b border-border py-4 text-[18.5px] font-medium transition-colors last:border-b-0",
                         active
                           ? "text-primary"
                           : "text-foreground hover:text-primary"

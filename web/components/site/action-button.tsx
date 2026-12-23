@@ -25,8 +25,8 @@ export function ActionButton({
   const classes = cn(
     "inline-flex items-center justify-center rounded-[6px] font-sans font-semibold tracking-[-0.015em] whitespace-nowrap transition-all duration-200 select-none outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98]",
     compact
-      ? "h-10 px-4 text-sm"
-      : "h-12 min-w-[144px] px-6 text-[15px] sm:px-7",
+      ? "h-11 px-5 text-base"
+      : "h-[54px] min-w-[162px] px-7 text-[18px] sm:px-8",
     variant === "primary"
       ? "border border-white/20 bg-primary text-white shadow-[0_10px_28px_-8px_rgba(44,76,253,0.65),inset_0_1px_0_rgba(255,255,255,0.22)] hover:bg-[#3A59FF] hover:shadow-[0_12px_32px_-6px_rgba(44,76,253,0.75),inset_0_1px_0_rgba(255,255,255,0.28)]"
       : "border border-[#194CC1]/25 bg-white/85 text-[#101F41] backdrop-blur-md shadow-[0_4px_14px_rgba(16,31,65,0.06)] hover:border-[#194CC1]/50 hover:bg-white dark:border-white/25 dark:bg-white/[0.08] dark:text-white dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] dark:hover:border-white/45 dark:hover:bg-white/[0.15]",

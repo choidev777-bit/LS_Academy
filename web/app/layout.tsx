@@ -8,11 +8,11 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 
 export const metadata: Metadata = {
   title: {
-    default: "LS ACE 아카데미 — 제조 AI 실무 인재 양성 (K-디지털 트레이닝)",
-    template: "%s | LS ACE 아카데미",
+    default: "LS ACE Academy — 제조 AI 실무 인재 양성 (K-디지털 트레이닝)",
+    template: "%s | LS ACE Academy",
   },
   description:
-    "㈜LS가 주도하는 K-디지털 트레이닝 과정. 제조업의 업무와 데이터를 이해하고, 분석 결과를 업무 자동화와 공정 개선에 적용할 수 있는 AI 실무 인재를 양성합니다.",
+    "㈜LS가 주도하는 K-디지털 트레이닝 과정 제조업의 업무와 데이터를 이해하고 분석 결과를 업무 자동화와 공정 개선에 적용할 수 있는 AI 실무 인재를 양성합니다",
 }
 
 export const viewport: Viewport = {
@@ -82,7 +82,6 @@ export default function RootLayout({
           <TooltipProvider>
             <SiteNav />
             <main className="relative">
-              <div aria-hidden="true" className="rails" />
               {children}
             </main>
             <SiteFooter />

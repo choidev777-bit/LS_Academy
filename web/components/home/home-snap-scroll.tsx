@@ -18,7 +18,7 @@ const SNAP_SECTIONS: readonly SnapSection[] = [
   { id: "site-footer", label: "안내", showDot: false },
 ] as const
 
-const COMPACT_NAV_OFFSET = 48
+const COMPACT_NAV_OFFSET = 64
 const ANIMATION_MS = 680
 const COOLDOWN_MS = 220
 
@@ -84,6 +84,19 @@ export function HomeSnapScroll() {
   )
 
   React.useEffect(() => {
+    const desktopMq = window.matchMedia(
+      "(min-width: 1024px) and (hover: hover) and (pointer: fine)"
+    )
+    const isMobileDevice = () =>
+      /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      !desktopMq.matches ||
+      window.innerWidth < 1024
+
+    // Never attach snap-scroll listeners on mobile/tablet devices
+    if (isMobileDevice()) {
+      return
+    }
+
     const computeActive = () => {
       // Lock active dot through the entire glide + post-landing cooldown so async scroll events never flicker it back
       if (
@@ -113,14 +126,13 @@ export function HomeSnapScroll() {
     window.addEventListener("resize", computeActive, { passive: true })
 
     const handleWheel = (e: WheelEvent) => {
-      // Respect reduced motion, zoom gestures, touch/coarse pointers, open dialogs
+      // Desktop-only: completely disabled on mobile/tablet, coarse pointers, reduced motion, zoom gestures, or open dialogs
       if (
+        isMobileDevice() ||
         e.ctrlKey ||
         e.metaKey ||
         Math.abs(e.deltaY) < 4 ||
         Math.abs(e.deltaX) > Math.abs(e.deltaY) ||
-        !window.matchMedia("(pointer: fine)").matches ||
-        window.innerWidth < 1024 ||
         window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ) {
         return

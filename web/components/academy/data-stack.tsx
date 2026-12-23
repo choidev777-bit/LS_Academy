@@ -33,48 +33,48 @@ function LayerCallout({
   return (
     <g>
       <path
-        d="M609 4 H648"
+        d="M609 4 H638"
         stroke={highlight ? "#9fe3ff" : "#5a9dff"}
-        strokeWidth={highlight ? "1.4" : "1.1"}
+        strokeWidth={highlight ? "1.6" : "1.2"}
         strokeDasharray={highlight ? undefined : "2 3"}
-        opacity={highlight ? ".95" : ".75"}
+        opacity={highlight ? ".95" : ".8"}
       />
       <circle
         cx="609"
         cy="4"
-        r={highlight ? "3.4" : "2.6"}
+        r={highlight ? "3.8" : "3"}
         fill={highlight ? "#d2f5ff" : "#8cdbff"}
       />
       <rect
-        x="652"
-        y="-11"
-        width="226"
-        height="30"
-        rx="6"
-        fill={highlight ? "#1546e8" : "#061233"}
-        fillOpacity={highlight ? ".88" : ".84"}
-        stroke={highlight ? "#8ce0ff" : "#3a74ff"}
-        strokeOpacity={highlight ? ".9" : ".55"}
-        strokeWidth={highlight ? "1.2" : "1"}
+        x="642"
+        y="-16"
+        width="318"
+        height="40"
+        rx="7"
+        fill={highlight ? "#1c4df0" : "#07163d"}
+        fillOpacity={highlight ? ".94" : ".92"}
+        stroke={highlight ? "#9ce4ff" : "#4b82ff"}
+        strokeOpacity={highlight ? ".95" : ".7"}
+        strokeWidth={highlight ? "1.5" : "1.2"}
       />
       <text
-        x="666"
-        y="8"
-        fill={highlight ? "#dff7ff" : "#7dcaff"}
-        fontSize="11"
-        fontWeight="600"
+        x="658"
+        y="10.5"
+        fill={highlight ? "#e6f8ff" : "#8cd4ff"}
+        fontSize="17"
+        fontWeight="700"
         fontFamily="var(--font-mono), monospace"
       >
         {code}
       </text>
       <text
-        x="714"
-        y="8.5"
-        fill={highlight ? "#ffffff" : "#e6f0ff"}
-        fontSize="13"
+        x="718"
+        y="12"
+        fill="#ffffff"
+        fontSize="23"
         fontWeight={highlight ? "700" : "600"}
         fontFamily="var(--font-sans), sans-serif"
-        letterSpacing="-0.02em"
+        letterSpacing="-0.03em"
       >
         {label}
       </text>
@@ -84,7 +84,7 @@ function LayerCallout({
 
 export function DataStack() {
   return (
-    <svg className={styles.art} viewBox="0 0 920 560" aria-hidden="true">
+    <svg className={styles.art} viewBox="55 45 920 495" aria-hidden="true">
       <defs>
         <linearGradient id="edge">
           <stop stopColor="#154cff" />
