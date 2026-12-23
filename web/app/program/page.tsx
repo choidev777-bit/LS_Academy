@@ -60,17 +60,17 @@ export default function ProgramPage() {
       </Hero>
 
       <div className={styles.frame}>
-        <dl className="grid divide-y divide-border border-y border-border bg-card px-[var(--pad)] sm:grid-cols-[1.6fr_0.85fr_1.2fr] sm:divide-x sm:divide-y-0 sm:px-0">
+        <dl className="grid divide-y divide-border border-y border-border bg-card px-[var(--pad)] lg:grid-cols-[1.6fr_0.85fr_1.2fr] lg:divide-x lg:divide-y-0 lg:px-0">
           {facts.map(({ icon: Icon, label, value }) => (
             <div
               key={label}
-              className="flex flex-wrap items-center justify-between gap-2 py-5 sm:block sm:px-[var(--pad)] sm:py-9"
+              className="flex flex-col gap-1.5 py-4 sm:py-5 lg:block lg:px-[var(--pad)] lg:py-9"
             >
-              <dt className="flex items-center gap-2 text-[17px] text-ink-secondary sm:text-[19px]">
-                <Icon size={20} aria-hidden />
+              <dt className="flex items-center gap-2 text-[15px] text-ink-secondary sm:text-[17px] lg:text-[19px]">
+                <Icon size={18} className="shrink-0 sm:size-5" aria-hidden />
                 {label}
               </dt>
-              <dd className="font-heading text-2xl font-semibold tracking-tight tabular-nums sm:mt-3 lg:text-[clamp(26px,2.4vw,42px)]">
+              <dd className="font-heading text-[20px] font-semibold tracking-tight whitespace-nowrap tabular-nums sm:text-2xl lg:mt-3 lg:text-[clamp(24px,2.2vw,42px)]">
                 {value}
               </dd>
             </div>
@@ -79,13 +79,13 @@ export default function ProgramPage() {
       </div>
 
       <Section id="places" kicker="01" title="교육 장소">
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-5 lg:grid-cols-2">
           {PROGRAM_CAMPUSES.map((campus) => {
             const isMiraewon = campus.id === "miraewon"
             return (
               <article
                 key={campus.id}
-                className={`relative flex flex-col justify-between overflow-hidden rounded-2xl border p-7 sm:p-9 lg:p-10 ${
+                className={`relative flex flex-col justify-between overflow-hidden rounded-2xl border p-5 sm:p-8 lg:p-10 ${
                   isMiraewon
                     ? "border-[#4D7BFF]/55 bg-gradient-to-br from-[#0F3388]/70 via-[#091A45]/90 to-card shadow-[0_0_42px_-16px_rgba(44,76,253,0.55)]"
                     : "border-border bg-card"
@@ -106,18 +106,18 @@ export default function ProgramPage() {
                 />
 
                 {/* Top Header: Campus Name & Address (left) + Role Pill (right) */}
-                <div className="relative flex flex-wrap items-start justify-between gap-4">
-                  <div className="flex flex-col gap-2.5">
-                    <h3 className="font-sans text-[34px] leading-[1.15] font-bold tracking-[-0.035em] text-foreground sm:text-[42px]">
+                <div className="relative flex flex-wrap items-start justify-between gap-3 sm:gap-4">
+                  <div className="flex flex-col gap-2 sm:gap-2.5">
+                    <h3 className="font-sans text-[28px] leading-[1.15] font-bold tracking-[-0.035em] text-foreground sm:text-[36px] lg:text-[42px]">
                       {campus.name}
                     </h3>
                     <p
-                      className={`inline-flex items-center gap-1.5 text-[17px] sm:text-[18px] ${
+                      className={`inline-flex items-start gap-1.5 text-[15px] leading-snug sm:text-[17px] lg:text-[18px] ${
                         isMiraewon ? "text-[#C8DCFF]" : "text-muted-foreground"
                       }`}
                     >
                       <MapPin
-                        className="size-4.5 shrink-0 text-[#87A8FF]"
+                        className="mt-0.5 size-4 shrink-0 text-[#87A8FF] sm:mt-1 sm:size-4.5"
                         aria-hidden="true"
                       />
                       <span>{campus.venue}</span>
@@ -125,7 +125,7 @@ export default function ProgramPage() {
                   </div>
 
                   <span
-                    className={`inline-flex shrink-0 items-center rounded-full border px-4 py-1.5 text-[15px] font-semibold tracking-[-0.01em] ${
+                    className={`inline-flex shrink-0 items-center rounded-full border px-3.5 py-1 text-[13.5px] font-semibold tracking-[-0.01em] sm:px-4 sm:py-1.5 sm:text-[15px] ${
                       isMiraewon
                         ? "border-[#7AA6FF]/60 bg-[#2C4CFD] text-white shadow-[0_4px_16px_rgba(44,76,253,0.45)]"
                         : "border-primary/45 bg-primary/18 text-[#B5D2FF]"
@@ -136,18 +136,18 @@ export default function ProgramPage() {
                 </div>
 
                 {/* Bottom 2-Column Recessed Stat Tiles */}
-                <dl className="relative mt-8 grid grid-cols-2 gap-3">
+                <dl className="relative mt-6 grid grid-cols-2 gap-2.5 sm:mt-8 sm:gap-3">
                   {campus.rows.map((row) => (
                     <div
                       key={row.label}
-                      className={`flex flex-col gap-1.5 rounded-xl border px-5 py-4 sm:px-6 sm:py-5 ${
+                      className={`flex flex-col gap-1 rounded-xl border px-3.5 py-3.5 sm:gap-1.5 sm:px-5 sm:py-4 lg:px-6 lg:py-5 ${
                         isMiraewon
                           ? "border-[#5E86FF]/35 bg-[#050E24]/70"
                           : "border-border/80 bg-background/65"
                       }`}
                     >
                       <dt
-                        className={`text-base font-medium sm:text-[17px] ${
+                        className={`text-[13.5px] font-medium whitespace-nowrap sm:text-base lg:text-[17px] ${
                           isMiraewon
                             ? "text-[#BDD4FF]"
                             : "text-muted-foreground"
@@ -155,7 +155,7 @@ export default function ProgramPage() {
                       >
                         {row.label}
                       </dt>
-                      <dd className="font-heading text-[26px] font-bold tracking-[-0.025em] text-foreground tabular-nums sm:text-[32px]">
+                      <dd className="font-heading text-[21px] font-bold tracking-[-0.025em] whitespace-nowrap text-foreground tabular-nums sm:text-[26px] lg:text-[32px]">
                         {row.value}
                       </dd>
                     </div>
@@ -172,12 +172,12 @@ export default function ProgramPage() {
           {PROGRAM_OPERATION_ITEMS.map((item) => (
             <li
               key={item.title}
-              className="flex flex-col gap-3 bg-card p-7 sm:p-9 lg:p-10"
+              className="flex flex-col gap-2.5 bg-card p-5 sm:gap-3 sm:p-8 lg:p-10"
             >
-              <h3 className="text-2xl font-semibold tracking-[-0.025em] text-foreground sm:text-[28px]">
+              <h3 className="text-xl font-semibold tracking-[-0.025em] text-foreground sm:text-2xl lg:text-[28px]">
                 {item.title}
               </h3>
-              <p className="type-body whitespace-pre-line text-muted-foreground sm:text-[20px]">
+              <p className="type-body text-muted-foreground sm:whitespace-pre-line lg:text-[20px]">
                 {item.description}
               </p>
             </li>
@@ -186,7 +186,7 @@ export default function ProgramPage() {
       </Section>
 
       <Section id="selection" kicker="03" title="지원 대상과 모집 절차">
-        <p className="mb-10 max-w-3xl text-[19px] leading-relaxed text-ink-secondary sm:text-[22px]">
+        <p className="mb-7 max-w-4xl text-[16px] leading-relaxed text-ink-secondary sm:mb-10 sm:text-[22px]">
           전공과 관계없이 지원할 수 있습니다
           <br />
           국민내일배움카드 사용 가능 여부는 최종 선발 때 확인합니다
@@ -200,20 +200,20 @@ export default function ProgramPage() {
             return (
               <li
                 key={step.code}
-                className={`relative flex min-h-[136px] flex-col justify-between rounded-xl border p-6 sm:p-7 xl:min-h-[164px] xl:px-5 xl:py-7 ${
+                className={`relative flex min-h-[88px] flex-col justify-center gap-1.5 rounded-xl border px-5 py-4 sm:min-h-[136px] sm:justify-between sm:gap-0 sm:p-7 xl:min-h-[164px] xl:px-5 xl:py-7 ${
                   isLast
                     ? "border-primary/60 bg-gradient-to-b from-primary/20 to-card shadow-[0_0_28px_-12px_rgba(44,76,253,0.65)]"
                     : "border-border bg-card"
                 }`}
               >
                 <span
-                  className={`font-mono text-[15px] font-bold tracking-[0.06em] uppercase tabular-nums ${
+                  className={`font-sans text-[13px] font-bold tracking-[0.06em] uppercase tabular-nums sm:text-[15px] ${
                     isLast ? "text-[#CFE4FF]" : "text-[#9FC7FF]"
                   }`}
                 >
                   STEP {step.code}
                 </span>
-                <h3 className="mt-4 font-sans text-2xl leading-snug font-bold tracking-[-0.03em] break-keep text-foreground xl:text-[20px] xl:whitespace-nowrap 2xl:text-[24px]">
+                <h3 className="font-sans text-xl leading-snug font-bold tracking-[-0.03em] break-keep text-foreground sm:mt-4 sm:text-2xl xl:text-[20px] xl:whitespace-nowrap 2xl:text-[24px]">
                   {step.title}
                 </h3>
 

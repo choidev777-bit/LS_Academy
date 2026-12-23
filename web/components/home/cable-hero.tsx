@@ -988,36 +988,38 @@ export function CableHero() {
       <canvas ref={canvasRef} aria-hidden="true" />
       <div className="ls-hero-frame">
         <div ref={contentRef} className="ls-hero-content">
-          <div className="inline-flex items-center gap-3 rounded-full border border-[#6F8BFF]/55 bg-[#081A4B]/80 px-5 py-2.5 font-sans text-[17px] leading-none font-semibold tracking-[-0.015em] text-white shadow-[0_0_32px_rgba(44,76,253,0.45),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-md select-none sm:gap-3.5 sm:px-6 sm:py-3 sm:text-[20px]">
-            <span className="relative flex size-2.5 shrink-0" aria-hidden="true">
+          <div className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-[#6F8BFF]/55 bg-[#081A4B]/80 px-4 py-2 font-sans text-[14.5px] leading-none font-semibold tracking-[-0.015em] text-white shadow-[0_0_32px_rgba(44,76,253,0.45),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-md select-none sm:gap-3.5 sm:px-6 sm:py-3 sm:text-[20px]">
+            <span className="relative flex size-2 shrink-0 sm:size-2.5" aria-hidden="true">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#60A5FA] opacity-75" />
-              <span className="relative inline-flex size-2.5 rounded-full bg-[#60A5FA]" />
+              <span className="relative inline-flex size-2 rounded-full bg-[#60A5FA] sm:size-2.5" />
             </span>
-            <span>{COHORT_SUMMARY.cohort} 모집</span>
-            <span aria-hidden="true" className="h-3.5 w-px bg-white/30" />
-            <span className="font-mono text-[17px] font-bold tracking-tight text-[#B8D4FF] tabular-nums sm:text-[20px]">
+            <span className="whitespace-nowrap">{COHORT_SUMMARY.cohort} 모집</span>
+            <span aria-hidden="true" className="h-3 w-px shrink-0 bg-white/30 sm:h-3.5" />
+            <span className="font-sans text-[14.5px] font-bold tracking-tight whitespace-nowrap text-[#B8D4FF] tabular-nums sm:text-[20px]">
               {COHORT_SUMMARY.recruitmentPeriod}
             </span>
           </div>
 
-          <div className="mt-6 flex flex-col items-center gap-3.5 sm:mt-7 sm:gap-4">
+          <div className="mt-5 flex flex-col items-center gap-3 sm:mt-7 sm:gap-4">
             <h1 className="ls-hero-title">LS ACE Academy</h1>
             <p className="ls-hero-subtitle">
               제조 데이터 분석부터 AI Agent 개발까지
             </p>
           </div>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5 sm:mt-10 sm:gap-4">
+          <div className="mt-8 grid w-full max-w-[320px] grid-cols-2 gap-2.5 sm:mt-10 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
             {hasApplicationUrl ? (
               <ActionButton
                 label="지원하기"
                 href={RECRUITMENT_LINKS.applicationUrl}
                 external
+                className="w-full sm:w-auto"
               />
             ) : (
               <ActionButton
                 label="지원하기"
                 href="#apply"
+                className="w-full sm:w-auto"
                 onClick={(e) => {
                   e.preventDefault()
                   window.alert(
@@ -1030,6 +1032,7 @@ export function CableHero() {
               label="과정안내"
               href="/program"
               variant="secondary"
+              className="w-full sm:w-auto"
             />
           </div>
         </div>

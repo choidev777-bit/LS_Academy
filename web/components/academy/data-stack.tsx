@@ -63,7 +63,7 @@ function LayerCallout({
         fill={highlight ? "#e6f8ff" : "#8cd4ff"}
         fontSize="17"
         fontWeight="700"
-        fontFamily="var(--font-mono), monospace"
+        fontFamily="var(--font-sans), sans-serif"
       >
         {code}
       </text>

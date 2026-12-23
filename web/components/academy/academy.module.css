@@ -9,6 +9,7 @@
 .hero {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
   display: flex;
   align-items: center;
   min-height: clamp(380px, 34vw, 540px);
@@ -127,11 +128,35 @@
     background: linear-gradient(0deg, var(--background), transparent 28%);
   }
 }
+@media (max-width: 639px) {
+  .intro {
+    padding-block: 32px 20px;
+  }
+  .label {
+    font-size: 15px;
+  }
+  .overline {
+    font-size: 22px;
+    gap: 10px;
+  }
+  .intro h1 {
+    font-size: clamp(30px, 8.2vw, 42px);
+    margin: 12px 0 12px;
+  }
+  .intro p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .section {
+    padding-block: 36px;
+  }
+  .section h2 {
+    font-size: clamp(25px, 6.8vw, 31px);
+    margin: 10px 0 24px;
+  }
+}
 @media (max-width: 480px) {
   .intro p {
     text-wrap: balance;
-  }
-  .section h2 {
-    font-size: 31px;
   }
 }

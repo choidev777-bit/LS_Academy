@@ -232,7 +232,7 @@ export function CampusParallaxSection() {
     <section
       ref={sectionRef}
       id="campus-journey"
-      aria-labelledby="campus-journey-heading"
+      aria-label="교육 장소 안내"
       className="relative w-full overflow-hidden border-t border-border bg-[#050A17] text-white"
     >
       {/* Desktop Full-Bleed Diagonal Split Parallax Stage */}
@@ -407,7 +407,7 @@ export function CampusParallaxSection() {
           {/* Left: Seongsu Campus Info */}
           <div
             className={cn(
-              "flex max-w-[540px] flex-col items-start gap-3 text-left transition-all duration-500",
+              "flex max-w-[600px] flex-col items-start gap-3 text-left transition-all duration-500",
               hoveredSide === "right" ? "opacity-65" : "opacity-100"
             )}
           >
@@ -433,7 +433,7 @@ export function CampusParallaxSection() {
           {/* Right: LS Miraewon Info */}
           <div
             className={cn(
-              "ml-auto flex max-w-[540px] flex-col items-end gap-3 text-right transition-all duration-500",
+              "ml-auto flex max-w-[600px] flex-col items-end gap-3 text-right transition-all duration-500",
               hoveredSide === "left" ? "opacity-65" : "opacity-100"
             )}
           >
@@ -471,84 +471,90 @@ export function CampusParallaxSection() {
 
       {/* Mobile / Tablet Stacked Full-Bleed Fallback (< 1024px) */}
       <div className="flex flex-col lg:hidden">
-        <div className="border-b border-white/10 bg-[#050A17] px-[var(--edge)] py-10">
-          <h2 className="font-sans text-[26px] leading-snug font-semibold tracking-[-0.02em] text-white sm:text-4xl">
+        <div className="border-b border-white/10 bg-[#050A17] px-[var(--edge)] py-8 sm:py-10">
+          <h2 className="font-sans text-[24px] leading-snug font-semibold tracking-[-0.02em] break-keep text-white sm:text-4xl">
             정규교과는 성수에서, 팀 프로젝트는{" "}
             <span className="font-bold">LS</span>미래원에서
           </h2>
         </div>
 
-        {[seongsu, miraewon].map((scene) => (
-          <article
-            key={scene.id}
-            className="relative flex min-h-[380px] flex-col justify-end overflow-hidden border-b border-white/10 sm:min-h-[440px]"
-          >
-            {loadImages && (
-              <img
-                src={scene.layers.bg}
-                alt=""
+        {[seongsu, miraewon].map((scene) => {
+          const objectPos =
+            scene.id === "seongsu"
+              ? "object-[38%_center]"
+              : "object-[42%_center]"
+          return (
+            <article
+              key={scene.id}
+              className="relative flex min-h-[360px] flex-col justify-end overflow-hidden border-b border-white/10 sm:min-h-[440px]"
+            >
+              {loadImages && (
+                <img
+                  src={scene.layers.bg}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
+                  className={cn("absolute inset-0 size-full object-cover", objectPos)}
+                />
+              )}
+              {loadImages && scene.layers.mid && (
+                <img
+                  src={scene.layers.mid}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
+                  className={cn("absolute inset-0 size-full object-cover", objectPos)}
+                />
+              )}
+              {loadImages && (
+                <img
+                  src={scene.layers.fg}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
+                  className={cn("absolute inset-0 size-full object-cover", objectPos)}
+                />
+              )}
+              <div
                 aria-hidden="true"
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 size-full object-cover"
+                className="absolute inset-0 bg-gradient-to-t from-[#040B1C]/92 via-[#040B1C]/45 to-[#040B1C]/20"
               />
-            )}
-            {loadImages && scene.layers.mid && (
-              <img
-                src={scene.layers.mid}
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 size-full object-cover"
-              />
-            )}
-            {loadImages && (
-              <img
-                src={scene.layers.fg}
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 size-full object-cover"
-              />
-            )}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#040B1C]/92 via-[#040B1C]/40 to-[#040B1C]/20"
-            />
-            <div className="relative z-10 flex flex-col gap-2.5 px-[var(--edge)] pt-7 pb-10">
-              <div className="flex items-center gap-2.5">
-                <span className="rounded-[4px] bg-[#2C4CFD] px-3 py-0.5 font-sans text-[14.5px] font-semibold text-white tabular-nums">
-                  {scene.hours}
-                </span>
-                <span className="font-sans text-[15.5px] font-medium text-[#CFE1FF]">
-                  {scene.title}
-                </span>
+              <div className="relative z-10 flex flex-col gap-2 px-[var(--edge)] pt-7 pb-8 sm:gap-2.5 sm:pb-10">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                  <span className="rounded-[4px] bg-[#2C4CFD] px-2.5 py-0.5 font-sans text-[13.5px] font-semibold whitespace-nowrap text-white tabular-nums sm:px-3 sm:text-[14.5px]">
+                    {scene.hours}
+                  </span>
+                  <span className="font-sans text-[14.5px] font-medium text-[#CFE1FF] sm:text-[15.5px]">
+                    {scene.title}
+                  </span>
+                </div>
+                <h3 className="font-sans text-[32px] leading-tight font-bold tracking-[-0.025em] text-white sm:text-[40px]">
+                  {scene.id === "miraewon" ? (
+                    <>
+                      <span className="font-extrabold">LS</span>미래원
+                    </>
+                  ) : (
+                    scene.displayWord
+                  )}
+                </h3>
+                <p className="font-sans text-[14.5px] font-medium text-[#9FC7FF] sm:text-[15.5px]">
+                  {scene.venue}
+                </p>
+                <p className="type-body text-white/90 sm:whitespace-pre-line">
+                  {scene.summary}
+                </p>
               </div>
-              <h3 className="font-sans text-[40px] font-bold tracking-[-0.025em] text-white">
-                {scene.id === "miraewon" ? (
-                  <>
-                    <span className="font-extrabold">LS</span>미래원
-                  </>
-                ) : (
-                  scene.displayWord
-                )}
-              </h3>
-              <p className="font-sans text-[15.5px] font-medium text-[#9FC7FF]">
-                {scene.venue}
-              </p>
-              <p className="type-body sm:whitespace-pre-line text-white/90">
-                {scene.summary}
-              </p>
-            </div>
-          </article>
-        ))}
+            </article>
+          )
+        })}
 
         <div className="flex justify-center bg-[#050A17] px-[var(--edge)] py-6">
           <Link
             href="/program"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-medium text-white"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-5 py-3 text-[15px] font-medium text-white transition-colors hover:border-white/50 hover:bg-white/15"
           >
             교육 장소·일정 자세히 보기
             <ArrowUpRightIcon className="size-4" aria-hidden="true" />

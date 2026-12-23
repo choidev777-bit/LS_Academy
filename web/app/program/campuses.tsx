@@ -27,16 +27,20 @@ export function Campuses() {
             unoptimized
             priority
             alt=""
-            className="object-cover brightness-75 motion-safe:animate-in motion-safe:duration-500 motion-safe:fade-in"
+            className={`object-cover ${
+              scene.id === "seongsu"
+                ? "object-[38%_center]"
+                : "object-[42%_center]"
+            } brightness-75 motion-safe:animate-in motion-safe:duration-500 motion-safe:fade-in`}
           />
         ))}
         <div className="absolute inset-0 bg-linear-to-t from-black/95 via-transparent to-brand-deep/10" />
       </div>
-      <div className="absolute inset-x-[var(--pad)] bottom-5 flex flex-wrap items-center justify-end gap-3 sm:bottom-8">
+      <div className="absolute inset-x-[var(--pad)] bottom-4 flex flex-wrap items-center justify-end gap-3 sm:bottom-8">
         <p
           aria-live="polite"
           aria-atomic="true"
-          className="mr-auto flex items-center gap-1.5 text-base font-semibold text-white min-[901px]:mr-4"
+          className="mr-auto flex items-center gap-1.5 text-[15px] font-semibold text-white sm:text-base min-[901px]:mr-4"
         >
           <MapPin aria-hidden size={16} />
           {index === 1 ? "LS미래원" : "서울 성수 캠퍼스"}
@@ -44,7 +48,7 @@ export function Campuses() {
         <div className="flex gap-2">
           <Button
             variant="secondary"
-            size="icon"
+            size="icon-lg"
             aria-label="이전 교육 장소"
             onClick={() => move(-1)}
           >
@@ -52,7 +56,7 @@ export function Campuses() {
           </Button>
           <Button
             variant="secondary"
-            size="icon"
+            size="icon-lg"
             aria-label="다음 교육 장소"
             onClick={() => move(1)}
           >

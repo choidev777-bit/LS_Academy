@@ -9,6 +9,12 @@
     #000 100%
   );
 }
+@media (max-width: 900px) {
+  .art {
+    overflow: hidden;
+    mask-image: none;
+  }
+}
 .glow {
   filter: blur(5px);
 }

@@ -45,7 +45,12 @@ export function SiteNav() {
     getIsCompact,
     () => false
   )
-  const [mobileOpen, setMobileOpen] = React.useState(false)
+  const [openPath, setOpenPath] = React.useState<string | null>(null)
+  const mobileOpen = openPath === pathname
+  const setMobileOpen = React.useCallback(
+    (open: boolean) => setOpenPath(open ? pathname : null),
+    [pathname]
+  )
 
   // const isLight = mounted && resolvedTheme === "light"
   // const toggleTheme = () => setTheme(isLight ? "dark" : "light")
@@ -59,13 +64,13 @@ export function SiteNav() {
     >
       <Link
         href="/"
-        className="nav-brand inline-flex items-center gap-2.5 justify-self-start outline-none"
+        className="nav-brand inline-flex items-center gap-2 justify-self-start outline-none sm:gap-2.5"
         aria-label="LS ACE Academy 홈"
       >
-        <LsaLogo className="h-[26px] w-auto sm:h-7 lg:h-[30px]" />
-        <span className="flex items-baseline gap-1.5 font-sans text-[22px] leading-none tracking-[-0.025em] sm:text-[26px]">
+        <LsaLogo className="h-[22px] w-auto min-[375px]:h-[26px] sm:h-7 lg:h-[30px]" />
+        <span className="flex items-baseline gap-1 font-sans text-[19px] leading-none tracking-[-0.025em] min-[375px]:gap-1.5 min-[375px]:text-[22px] sm:text-[26px]">
           <span className="font-extrabold text-foreground">ACE</span>
-          <span className="text-[20px] font-bold tracking-[-0.02em] text-foreground/95 sm:text-[24px]">
+          <span className="text-[17px] font-bold tracking-[-0.02em] text-foreground/95 min-[375px]:text-[20px] sm:text-[24px]">
             Academy
           </span>
         </span>
@@ -116,7 +121,7 @@ export function SiteNav() {
                 <Button
                   type="button"
                   variant="outline"
-                  size="icon"
+                  size="icon-lg"
                   aria-label="메뉴 열기"
                 />
               }

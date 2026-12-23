@@ -49,12 +49,12 @@ export function HoursProportionBar() {
               {seg.widthPercent >= 15 ? (
                 <>
                   <span className="truncate">{seg.label}</span>
-                  <span className="hidden font-mono tabular-nums sm:inline">
+                  <span className="hidden font-sans tabular-nums sm:inline">
                     {seg.hours}시간
                   </span>
                 </>
               ) : (
-                <span className="mx-auto font-mono text-[11px] tabular-nums">
+                <span className="mx-auto font-sans text-[11px] tabular-nums">
                   {seg.hours}
                 </span>
               )}
@@ -67,7 +67,7 @@ export function HoursProportionBar() {
         <span className="font-medium text-ink-secondary tabular-nums">
           {active.detail}
         </span>
-        <span className="font-mono text-subtle-foreground tabular-nums">
+        <span className="font-sans text-subtle-foreground tabular-nums">
           정규 364 · 프로젝트 176 · 코칭 16
         </span>
       </div>

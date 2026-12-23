@@ -10,8 +10,8 @@ export function SiteFooter() {
       className="ls-footer-surface relative overflow-hidden border-t border-border text-foreground"
     >
       <div className="mx-auto max-w-[1710px] px-[var(--rail)]">
-        <div className="px-[var(--pad)] py-12 lg:py-14">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-12">
+        <div className="px-[var(--pad)] pt-10 pb-[max(3rem,env(safe-area-inset-bottom))] sm:py-12 lg:py-14">
+          <div className="grid gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-12">
             {/* Brand */}
             <div className="flex flex-col">
               <Link
@@ -29,15 +29,15 @@ export function SiteFooter() {
             </div>
 
             {/* Site Links */}
-            <div className="flex flex-col gap-4">
-              <h2 className="font-sans text-[19px] font-semibold text-foreground">
+            <div className="flex flex-col gap-3 sm:gap-4">
+              <h2 className="font-sans text-[17px] font-semibold text-foreground sm:text-[19px]">
                 메뉴
               </h2>
-              <ul className="flex flex-col gap-2.5">
+              <ul className="flex flex-col gap-1 sm:gap-2.5">
                 <li>
                   <Link
                     href="/"
-                    className="text-[17px] text-muted-foreground transition-colors hover:text-foreground"
+                    className="inline-block py-1 text-[16px] text-muted-foreground transition-colors hover:text-foreground sm:py-0 sm:text-[17px]"
                   >
                     홈
                   </Link>
@@ -46,7 +46,7 @@ export function SiteFooter() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="text-[17px] text-muted-foreground transition-colors hover:text-foreground"
+                      className="inline-block py-1 text-[16px] text-muted-foreground transition-colors hover:text-foreground sm:py-0 sm:text-[17px]"
                     >
                       {item.label}
                     </Link>
@@ -56,20 +56,20 @@ export function SiteFooter() {
             </div>
 
             {/* Participating Organizations */}
-            <div className="flex flex-col gap-4">
-              <h2 className="font-sans text-[19px] font-semibold text-foreground">
+            <div className="flex flex-col gap-3 sm:gap-4">
+              <h2 className="font-sans text-[17px] font-semibold text-foreground sm:text-[19px]">
                 참여 기관
               </h2>
-              <ul className="flex flex-col gap-2.5">
+              <ul className="flex flex-col gap-3 sm:gap-2.5">
                 {PARTICIPATING_ORGS.map((org) => (
                   <li
                     key={org.name}
-                    className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 text-[17px]"
+                    className="flex flex-col gap-0.5 text-[15.5px] sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2.5 sm:text-[17px]"
                   >
-                    <span className="font-sans text-[15px] font-medium text-brand-soft">
+                    <span className="font-sans text-[13.5px] font-medium text-brand-soft sm:text-[15px]">
                       {org.role}
                     </span>
-                    <span className="font-medium text-foreground">
+                    <span className="font-medium break-keep text-foreground">
                       {org.name}
                     </span>
                   </li>

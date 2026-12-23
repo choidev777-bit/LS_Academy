@@ -43,7 +43,7 @@ export function SubpageHeader({
               )}
             >
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="font-mono text-xs font-medium text-brand-soft">
+                <span className="font-sans text-xs font-medium text-brand-soft">
                   {eyebrow}
                 </span>
                 {badge}

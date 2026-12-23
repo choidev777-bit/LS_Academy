@@ -40,17 +40,17 @@ const mentoringStages = [
   {
     code: "01",
     title: "기획",
-    text: "현장 사용자가 반복하는 업무를 분석해\n해결할 문제와 목표를 현직자와 함께 정의합니다",
+    text: "현장의 반복 업무를 분석해\n문제와 목표를 함께 정의합니다",
   },
   {
     code: "02",
     title: "중간 점검",
-    text: "구현 중인 기능을 점검하고\n현장 데이터의 제약과 서비스 사용성을 검토합니다",
+    text: "구현 중인 기능을 점검하고\n데이터와 사용성을 검토합니다",
   },
   {
     code: "03",
     title: "현직자 평가",
-    text: "최종 결과물을 시연하고\n모델 성능과 업무 개선 효과를 평가받습니다",
+    text: "최종 결과물을 직접 시연하고\n성능·개선 효과를 평가받습니다",
   },
 ] as const
 
@@ -69,8 +69,8 @@ export default function BenefitsPage() {
         }
         description={
           <>
-            장학·채용 혜택과 LS 현직자 교육부터
-            <br />
+            장학·채용 혜택과 LS 현직자 교육부터{" "}
+            <br className="hidden sm:block" />
             공채 면접 특강과 취업 멘토링까지 함께 지원합니다
           </>
         }
@@ -83,7 +83,7 @@ export default function BenefitsPage() {
           {BENEFIT_HIGHLIGHTS.map((item, index) => (
             <li
               key={item.title}
-              className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-7 sm:p-8"
+              className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-5 sm:p-7 lg:p-8"
             >
               <div
                 aria-hidden="true"
@@ -97,15 +97,15 @@ export default function BenefitsPage() {
                   index === 0 ? "bg-primary/15" : "bg-[#9FC7FF]/8"
                 }`}
               />
-              <div className="relative flex flex-col gap-4">
-                <span className="inline-flex w-fit items-center rounded-full border border-primary/35 bg-primary/12 px-3.5 py-1 text-[14.5px] font-semibold text-[#9FC7FF]">
+              <div className="relative flex flex-col gap-3 sm:gap-4">
+                <span className="inline-flex w-fit items-center rounded-full border border-primary/35 bg-primary/12 px-3 py-0.5 text-[13.5px] font-semibold text-[#9FC7FF] sm:px-3.5 sm:py-1 sm:text-[14.5px]">
                   {item.category}
                 </span>
-                <h3 className="font-sans text-[30px] leading-tight font-bold tracking-[-0.03em] break-keep text-foreground sm:text-[34px] xl:text-[36px]">
+                <h3 className="font-sans text-[25px] leading-tight font-bold tracking-[-0.03em] break-keep text-foreground sm:text-[30px] xl:text-[36px]">
                   {item.title}
                 </h3>
               </div>
-              <p className="type-body relative mt-5 whitespace-pre-line text-muted-foreground">
+              <p className="relative mt-3.5 text-[15px] leading-[1.6] break-keep text-muted-foreground sm:mt-5 sm:text-[17.5px] sm:whitespace-pre-line xl:text-[18.5px]">
                 {item.description}
               </p>
             </li>
@@ -120,23 +120,26 @@ export default function BenefitsPage() {
             const Icon = BENEFIT_ICONS[idx]
             return (
               <React.Fragment key={item.code}>
-                <Item className="gap-5 rounded-none px-2 py-6 sm:px-4 sm:py-7">
+                <Item className="flex-nowrap items-start gap-3.5 rounded-none px-0 py-5 sm:items-center sm:gap-5 sm:px-4 sm:py-7">
                   <ItemMedia
                     variant="icon"
-                    className="size-12 rounded-xl border border-[#5E86FF]/45 bg-[#122048]/85 text-[#DCEBFF]"
+                    className="size-10 rounded-lg border border-[#5E86FF]/45 bg-[#122048]/85 text-[#DCEBFF] sm:size-12 sm:rounded-xl"
                   >
-                    <Icon className="size-6" />
+                    <Icon className="size-5 sm:size-6" />
                   </ItemMedia>
-                  <ItemContent className="gap-1.5">
-                    <ItemTitle className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-                      {item.title}
+                  <ItemContent className="min-w-0 gap-1 sm:gap-1.5">
+                    <ItemTitle className="line-clamp-none flex-wrap text-[18px] font-bold tracking-tight break-keep text-foreground sm:text-2xl">
+                      <span className="mr-2 font-sans text-xs font-bold text-[#87A8FF] tabular-nums sm:hidden">
+                        {item.code}
+                      </span>
+                      <span>{item.title}</span>
                     </ItemTitle>
-                    <ItemDescription className="line-clamp-none text-[17px] leading-relaxed text-muted-foreground sm:text-[18.5px]">
+                    <ItemDescription className="line-clamp-none text-[15px] leading-relaxed break-keep text-muted-foreground sm:text-[18.5px]">
                       {item.description.replace(/\n/g, " ")}
                     </ItemDescription>
                   </ItemContent>
-                  <ItemActions>
-                    <span className="font-mono text-base font-bold text-[#87A8FF] tabular-nums">
+                  <ItemActions className="hidden sm:flex">
+                    <span className="font-sans text-base font-bold text-[#87A8FF] tabular-nums">
                       {item.code}
                     </span>
                   </ItemActions>
@@ -148,9 +151,9 @@ export default function BenefitsPage() {
         </ItemGroup>
 
         {/* 팀 프로젝트 멘토링 하위 블록 */}
-        <div className="mt-12 pt-2">
-          <div className="mb-6 flex flex-col gap-2">
-            <h3 className="text-[26px] font-bold tracking-[-0.025em] text-foreground sm:text-[32px]">
+        <div className="mt-10 pt-2 sm:mt-12">
+          <div className="mb-5 flex flex-col gap-2 sm:mb-6">
+            <h3 className="text-[22px] font-bold tracking-[-0.025em] text-foreground sm:text-[32px]">
               {mentoring.title}
             </h3>
             <p className="type-lead text-muted-foreground">
@@ -161,17 +164,17 @@ export default function BenefitsPage() {
             {mentoringStages.map((stage) => (
               <li
                 key={stage.code}
-                className="flex flex-col gap-3 bg-card p-7 sm:p-8"
+                className="flex flex-col gap-2.5 bg-card p-5 sm:gap-3 sm:p-8"
               >
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex items-center rounded-md border border-[#5E86FF]/45 bg-[#122048]/85 px-2.5 py-0.5 font-mono text-[15px] font-bold tracking-[0.04em] text-[#DCEBFF] tabular-nums">
+                <div className="flex items-center gap-2.5 sm:gap-3">
+                  <span className="inline-flex items-center rounded-md border border-[#5E86FF]/45 bg-[#122048]/85 px-2.5 py-0.5 font-sans text-[13.5px] font-bold tracking-[0.04em] text-[#DCEBFF] tabular-nums sm:text-[15px]">
                     {stage.code}
                   </span>
-                  <h4 className="text-[22px] font-semibold tracking-tight text-foreground sm:text-2xl">
+                  <h4 className="text-[19px] font-semibold tracking-tight text-foreground sm:text-2xl">
                     {stage.title}
                   </h4>
                 </div>
-                <p className="type-body whitespace-pre-line text-muted-foreground">
+                <p className="type-body text-muted-foreground sm:whitespace-pre-line">
                   {stage.text}
                 </p>
               </li>
@@ -186,7 +189,7 @@ export default function BenefitsPage() {
           {POST_GRAD_SUPPORT_ITEMS.map((item, index) => (
             <article
               key={item.title}
-              className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-7 sm:p-9 lg:p-10"
+              className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-5 sm:p-9 lg:p-10"
             >
               <div
                 aria-hidden="true"
@@ -200,15 +203,15 @@ export default function BenefitsPage() {
                   index === 0 ? "bg-primary/15" : "bg-[#9FC7FF]/10"
                 }`}
               />
-              <div className="relative flex flex-col gap-4">
-                <span className="inline-flex w-fit items-center rounded-full border border-primary/35 bg-primary/12 px-3.5 py-1 text-[15px] font-semibold text-[#9FC7FF]">
+              <div className="relative flex flex-col gap-3 sm:gap-4">
+                <span className="inline-flex w-fit items-center rounded-full border border-primary/35 bg-primary/12 px-3 py-0.5 text-[13.5px] font-semibold text-[#9FC7FF] sm:px-3.5 sm:py-1 sm:text-[15px]">
                   {item.category}
                 </span>
-                <h3 className="font-sans text-[26px] leading-snug font-bold tracking-[-0.03em] break-keep text-foreground sm:text-[34px]">
+                <h3 className="font-sans text-[22px] leading-snug font-bold tracking-[-0.03em] break-keep text-foreground sm:text-[34px]">
                   {item.title}
                 </h3>
               </div>
-              <p className="type-body relative mt-5 whitespace-pre-line text-muted-foreground sm:text-[20px]">
+              <p className="type-body relative mt-3.5 text-muted-foreground sm:mt-5 sm:whitespace-pre-line sm:text-[20px]">
                 {item.description}
               </p>
             </article>
@@ -223,23 +226,26 @@ export default function BenefitsPage() {
             const Icon = CAREER_ICONS[idx]
             return (
               <React.Fragment key={item.code}>
-                <Item className="gap-5 rounded-none px-2 py-6 sm:px-4 sm:py-7">
+                <Item className="flex-nowrap items-start gap-3.5 rounded-none px-0 py-5 sm:items-center sm:gap-5 sm:px-4 sm:py-7">
                   <ItemMedia
                     variant="icon"
-                    className="size-12 rounded-xl border border-[#5E86FF]/45 bg-[#122048]/85 text-[#DCEBFF]"
+                    className="size-10 rounded-lg border border-[#5E86FF]/45 bg-[#122048]/85 text-[#DCEBFF] sm:size-12 sm:rounded-xl"
                   >
-                    <Icon className="size-6" />
+                    <Icon className="size-5 sm:size-6" />
                   </ItemMedia>
-                  <ItemContent className="gap-1.5">
-                    <ItemTitle className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-                      {item.title}
+                  <ItemContent className="min-w-0 gap-1 sm:gap-1.5">
+                    <ItemTitle className="line-clamp-none flex-wrap text-[18px] font-bold tracking-tight break-keep text-foreground sm:text-2xl">
+                      <span className="mr-2 font-sans text-xs font-bold text-[#87A8FF] tabular-nums sm:hidden">
+                        {item.code}
+                      </span>
+                      <span>{item.title}</span>
                     </ItemTitle>
-                    <ItemDescription className="line-clamp-none text-[17px] leading-relaxed text-muted-foreground sm:text-[18.5px]">
+                    <ItemDescription className="line-clamp-none text-[15px] leading-relaxed break-keep text-muted-foreground sm:text-[18.5px]">
                       {item.description.replace(/\n/g, " ")}
                     </ItemDescription>
                   </ItemContent>
-                  <ItemActions>
-                    <span className="font-mono text-base font-bold text-[#87A8FF] tabular-nums">
+                  <ItemActions className="hidden sm:flex">
+                    <span className="font-sans text-base font-bold text-[#87A8FF] tabular-nums">
                       {item.code}
                     </span>
                   </ItemActions>

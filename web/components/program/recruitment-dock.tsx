@@ -26,13 +26,13 @@ export function RecruitmentDock() {
       <dl className="grid grid-cols-2 gap-3 border-b border-border pb-4">
         <div className="flex flex-col gap-1">
           <dt className="text-xs text-subtle-foreground">정원</dt>
-          <dd className="font-mono text-base font-semibold text-foreground tabular-nums">
+          <dd className="font-sans text-base font-semibold text-foreground tabular-nums">
             {COHORT_SUMMARY.capacity}
           </dd>
         </div>
         <div className="flex flex-col gap-1">
           <dt className="text-xs text-subtle-foreground">개강</dt>
-          <dd className="font-mono text-base font-semibold text-foreground tabular-nums">
+          <dd className="font-sans text-base font-semibold text-foreground tabular-nums">
             27.02.10
           </dd>
         </div>

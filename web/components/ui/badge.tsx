@@ -10,10 +10,10 @@ const badgeVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
         brand:
-          "h-6 rounded-sm bg-brand-deep px-2 py-1 font-mono text-xs uppercase tracking-[0.04em] text-white",
-        open: "border-status-open/30 bg-status-open/15 font-mono text-status-open",
+          "h-6 rounded-sm bg-brand-deep px-2 py-1 font-sans text-xs uppercase tracking-[0.04em] text-white",
+        open: "border-status-open/30 bg-status-open/15 font-sans text-status-open",
         notice:
-          "border-status-notice/30 bg-status-notice/15 font-mono text-status-notice",
+          "border-status-notice/30 bg-status-notice/15 font-sans text-status-notice",
         secondary:
           "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
         destructive:

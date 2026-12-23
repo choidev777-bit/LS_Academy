@@ -11,7 +11,6 @@ import {
 import {
   CURRICULUM_REGULAR_SUBJECTS,
   CURRICULUM_TEAM_PROJECTS,
-  CURRICULUM_BREAKDOWN,
   COHORT_SUMMARY,
 } from "@/lib/site-data"
 import {
@@ -46,8 +45,14 @@ const subjects = [
   { hours: 24, icon: PanelsTopLeft },
   { hours: 80, icon: Server },
 ]
-const hours = [...CURRICULUM_BREAKDOWN, { label: "발대식·수료식", hours: 4 }]
-const hues = ["bg-primary", "bg-chart-3", "bg-chart-4", "bg-foreground"]
+const hours = [
+  { label: "발대식", hours: 2, hue: "bg-foreground" },
+  { label: "정규교과", hours: 364, hue: "bg-primary" },
+  { label: "1차 프로젝트", hours: 88, hue: "bg-chart-3" },
+  { label: "코칭·멘토링", hours: 16, hue: "bg-[#00D294]" },
+  { label: "2차 프로젝트", hours: 88, hue: "bg-[#6F9BFF]" },
+  { label: "수료식", hours: 2, hue: "bg-foreground" },
+] as const
 
 export default function CurriculumPage() {
   return (
@@ -63,42 +68,43 @@ export default function CurriculumPage() {
         }
         description={
           <>
-            6개 과목에서 익힌 기술로 LS 현장의 문제를 해결하는
-            <br className="hidden xl:block" /> 두 차례의 팀 프로젝트에
-            도전합니다
+            6개 핵심 과목에서 익힌 기술로
+            <br className="hidden sm:block" /> LS 현장의 문제를 해결합니다
           </>
         }
         visual={<DataStack />}
       />
       <div className={styles.frame}>
-        <div className="grid gap-7 border-y border-border bg-card px-[var(--pad)] py-8 lg:grid-cols-[1fr_3fr] lg:items-center lg:py-10">
-          <div className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-1">
-            <p className="text-lg text-muted-foreground">총 훈련 시간</p>
-            <strong className="font-heading text-5xl font-semibold tracking-tight sm:text-[60px]">
+        <div className="grid gap-6 border-y border-border bg-card px-[var(--pad)] py-6 sm:gap-7 sm:py-8 lg:grid-cols-[1fr_3fr] lg:items-center lg:py-10">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 lg:flex-col lg:items-start lg:gap-1">
+            <p className="text-base text-muted-foreground sm:text-lg">
+              총 훈련 시간
+            </p>
+            <strong className="font-heading text-4xl font-semibold tracking-tight whitespace-nowrap tabular-nums sm:text-5xl lg:text-[60px]">
               {COHORT_SUMMARY.totalHours}
             </strong>
           </div>
           <div>
             <div
               aria-hidden
-              className="mb-5 flex h-3 gap-1 overflow-hidden rounded-xs"
+              className="mb-5 flex h-3.5 gap-1 overflow-hidden rounded-xs"
             >
-              {hours.map((item, i) => (
+              {hours.map((item) => (
                 <div
                   key={item.label}
-                  className={hues[i]}
+                  className={`min-w-[6px] rounded-[2px] ${item.hue}`}
                   style={{ flex: item.hours }}
                 />
               ))}
             </div>
-            <dl className="grid grid-cols-2 gap-5 sm:grid-cols-4">
-              {hours.map((item, i) => (
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-3 sm:gap-y-5 lg:grid-cols-6">
+              {hours.map((item) => (
                 <div key={item.label}>
-                  <dt className="flex items-center gap-2 text-[17px] text-muted-foreground">
-                    <span className={"size-2.5 rounded-full " + hues[i]} />
+                  <dt className="flex items-center gap-2 text-[14.5px] whitespace-nowrap text-muted-foreground sm:text-[15.5px] xl:text-[16.5px]">
+                    <span className={`size-2.5 shrink-0 rounded-full ${item.hue}`} />
                     {item.label}
                   </dt>
-                  <dd className="mt-1 pl-4 text-[26px] font-semibold tracking-tight">
+                  <dd className="mt-1 pl-4 text-[20px] font-semibold tracking-tight whitespace-nowrap tabular-nums sm:text-2xl xl:text-[25px]">
                     {item.hours}시간
                   </dd>
                 </div>
@@ -108,13 +114,15 @@ export default function CurriculumPage() {
         </div>
       </div>
       <Section id="subjects" kicker="01" title="정규교과">
-        <div className="grid gap-7 lg:grid-cols-[1fr_2.3fr]">
+        <div className="grid gap-6 sm:gap-7 lg:grid-cols-[1fr_2.3fr]">
           <div>
-            <p className="mb-3 flex items-center gap-2 text-[19px] text-ink-secondary">
-              <MapPin size={20} aria-hidden />
+            <p className="mb-2 flex items-center gap-2 text-[16px] text-ink-secondary sm:mb-3 sm:text-[19px]">
+              <MapPin size={18} className="shrink-0 sm:size-5" aria-hidden />
               서울 성수 캠퍼스
             </p>
-            <p className="text-[19px] text-muted-foreground">6개 과목 · 364시간</p>
+            <p className="text-[16px] text-muted-foreground sm:text-[19px]">
+              6개 과목 · 364시간
+            </p>
           </div>
           <Accordion
             defaultValue={["01"]}
@@ -125,26 +133,26 @@ export default function CurriculumPage() {
               const { icon: Icon, hours } = subjects[i]
               return (
                 <AccordionItem key={subject.code} value={subject.code}>
-                  <AccordionTrigger className="items-center gap-3 py-5 sm:gap-5 sm:py-6">
-                    <span className="inline-flex h-8 w-10 shrink-0 items-center justify-center rounded-md border border-[#5E86FF]/45 bg-[#122048]/85 font-mono text-[15px] font-bold text-[#DCEBFF] tabular-nums">
+                  <AccordionTrigger className="items-start gap-2.5 py-4 sm:items-center sm:gap-5 sm:py-6">
+                    <span className="mt-0.5 inline-flex h-7 w-9 shrink-0 items-center justify-center rounded-md border border-[#5E86FF]/45 bg-[#122048]/85 font-sans text-[13px] font-bold text-[#DCEBFF] tabular-nums sm:mt-0 sm:h-8 sm:w-10 sm:text-[15px]">
                       {subject.code}
                     </span>
                     <Icon
                       aria-hidden
-                      className="hidden size-6 text-ink-secondary sm:block"
+                      className="hidden size-6 shrink-0 text-ink-secondary sm:block"
                     />
-                    <span className="flex-1 text-xl font-semibold tracking-tight sm:text-[25px]">
+                    <span className="min-w-0 flex-1 text-[17px] leading-snug font-semibold tracking-tight break-keep sm:text-[25px]">
                       {subject.title}
                     </span>
-                    <span className="text-[17px] font-normal text-muted-foreground">
+                    <span className="mt-0.5 shrink-0 text-[14px] font-normal whitespace-nowrap text-muted-foreground tabular-nums sm:mt-0 sm:text-[17px]">
                       {hours}시간
                     </span>
                   </AccordionTrigger>
-                  <AccordionContent className="pb-8 sm:pl-20">
-                    <p className="type-body whitespace-pre-line">
+                  <AccordionContent className="pb-6 sm:pb-8 sm:pl-20">
+                    <p className="type-body sm:whitespace-pre-line">
                       {subject.summary}
                     </p>
-                    <ul className="flex list-disc flex-col gap-2 pl-4 text-[17.5px] leading-relaxed text-muted-foreground marker:text-brand-soft">
+                    <ul className="flex list-disc flex-col gap-2 pl-4 text-[14.5px] leading-relaxed text-muted-foreground marker:text-brand-soft sm:text-[17.5px]">
                       {subject.topics.map((t) => (
                         <li key={t}>{t}</li>
                       ))}
@@ -157,52 +165,86 @@ export default function CurriculumPage() {
         </div>
       </Section>
       <Section id="projects" kicker="02" title="두 번의 팀 프로젝트">
-        <p className="mb-8 flex items-center gap-2 text-[19px] text-ink-secondary">
-          <MapPin size={20} aria-hidden />
+        <p className="mb-6 flex items-center gap-2 text-[16px] text-ink-secondary sm:mb-8 sm:text-[19px]">
+          <MapPin size={18} className="shrink-0 sm:size-5" aria-hidden />
           LS미래원 (경기 안성) · 총 176시간
         </p>
-        <Table className="border-y border-border">
-          <TableHeader>
-            <TableRow className="hover:bg-transparent">
-              <TableHead className="py-5 pr-5 text-[17px] font-semibold text-[#87A8FF] sm:text-[18px]">
-                구분
-              </TableHead>
-              <TableHead className="py-5 pr-6 text-[17px] font-semibold text-[#87A8FF] sm:text-[18px]">
-                시간
-              </TableHead>
-              <TableHead className="py-5 pr-6 text-[17px] font-semibold text-[#87A8FF] sm:text-[18px]">
-                프로젝트명
-              </TableHead>
-              <TableHead className="py-5 pr-6 text-[17px] font-semibold text-[#87A8FF] sm:text-[18px]">
-                주제 영역
-              </TableHead>
-              <TableHead className="py-5 text-[17px] font-semibold text-[#87A8FF] sm:text-[18px]">
-                핵심 목표
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {CURRICULUM_TEAM_PROJECTS.map((item) => (
-              <TableRow key={item.order}>
-                <TableCell className="py-8 pr-5 font-mono text-xl font-bold text-[#DCEBFF] sm:text-[22px]">
-                  {item.order}
-                </TableCell>
-                <TableCell className="py-8 pr-6 font-mono text-xl font-semibold text-foreground tabular-nums sm:text-[22px]">
-                  88시간
-                </TableCell>
-                <TableCell className="py-8 pr-6 text-xl font-bold text-foreground sm:text-[23px]">
-                  {item.title}
-                </TableCell>
-                <TableCell className="py-8 pr-6 text-xl font-semibold text-ink-secondary sm:text-[21px]">
+
+        {/* Mobile & Tablet Stacked Cards (< 1024px) */}
+        <ol className="grid gap-4 lg:hidden">
+          {CURRICULUM_TEAM_PROJECTS.map((item) => (
+            <li
+              key={item.order}
+              className="flex flex-col gap-3.5 rounded-xl border border-border bg-card p-5 sm:p-7"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <span className="inline-flex h-7 items-center rounded-md border border-[#5E86FF]/45 bg-[#122048]/85 px-2.5 font-sans text-sm font-bold text-[#DCEBFF]">
+                    {item.order}
+                  </span>
+                  <span className="font-sans text-base font-semibold text-foreground tabular-nums sm:text-lg">
+                    88시간
+                  </span>
+                </div>
+                <span className="inline-flex items-center rounded-full border border-primary/35 bg-primary/12 px-3 py-0.5 text-sm font-semibold text-[#9FC7FF]">
                   {item.track}
-                </TableCell>
-                <TableCell className="py-8 text-xl leading-[1.6] font-medium whitespace-pre-line text-foreground/95 sm:text-[22px]">
-                  {item.summary}
-                </TableCell>
+                </span>
+              </div>
+              <h3 className="text-[19px] leading-snug font-bold tracking-tight break-keep text-foreground sm:text-2xl">
+                {item.title}
+              </h3>
+              <p className="type-body text-foreground/90 sm:whitespace-pre-line">
+                {item.summary}
+              </p>
+            </li>
+          ))}
+        </ol>
+
+        {/* Desktop Table (>= 1024px) */}
+        <div className="hidden lg:block">
+          <Table className="border-y border-border">
+            <TableHeader>
+              <TableRow className="hover:bg-transparent">
+                <TableHead className="py-5 pr-5 text-[17px] font-semibold text-[#87A8FF] xl:text-[18px]">
+                  구분
+                </TableHead>
+                <TableHead className="py-5 pr-6 text-[17px] font-semibold text-[#87A8FF] xl:text-[18px]">
+                  시간
+                </TableHead>
+                <TableHead className="py-5 pr-6 text-[17px] font-semibold text-[#87A8FF] xl:text-[18px]">
+                  프로젝트명
+                </TableHead>
+                <TableHead className="py-5 pr-6 text-[17px] font-semibold text-[#87A8FF] xl:text-[18px]">
+                  주제 영역
+                </TableHead>
+                <TableHead className="py-5 text-[17px] font-semibold text-[#87A8FF] xl:text-[18px]">
+                  핵심 목표
+                </TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {CURRICULUM_TEAM_PROJECTS.map((item) => (
+                <TableRow key={item.order}>
+                  <TableCell className="py-8 pr-5 font-sans text-xl font-bold text-[#DCEBFF] xl:text-[22px]">
+                    {item.order}
+                  </TableCell>
+                  <TableCell className="py-8 pr-6 font-sans text-xl font-semibold text-foreground tabular-nums xl:text-[22px]">
+                    88시간
+                  </TableCell>
+                  <TableCell className="py-8 pr-6 text-xl font-bold whitespace-normal break-keep text-foreground xl:text-[23px] 2xl:whitespace-nowrap">
+                    {item.title}
+                  </TableCell>
+                  <TableCell className="py-8 pr-6 text-lg font-semibold whitespace-normal break-keep text-ink-secondary xl:text-[21px] 2xl:whitespace-nowrap">
+                    {item.track}
+                  </TableCell>
+                  <TableCell className="py-8 text-lg leading-[1.6] font-medium whitespace-normal break-keep text-foreground/95 xl:whitespace-pre-line xl:text-[22px]">
+                    {item.summary}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       </Section>
     </>
   )

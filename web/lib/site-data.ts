@@ -16,21 +16,21 @@ export const PARTICIPATING_ORGS = [
     role: "선도기업",
     name: "㈜LS",
     description:
-      "교육과정 설계와 운영을 총괄합니다\n계열사 현업부서가 프로젝트 과제를 제안하고 LS 현직자가 일부 강의와 프로젝트 지도에 참여합니다",
+      "교육과정 설계와 운영을 총괄하며\n현업 과제 제안과 현직자 멘토링을 지원합니다",
   },
   {
     code: "02 · OPERATION SUPPORT",
     role: "운영지원기관",
     name: "대한상공회의소",
     description:
-      "훈련 행정과 모집 안내를 지원하고 취업지원 프로그램과 채용 연계를 돕습니다",
+      "훈련 행정과 모집 안내를 지원하고\n취업지원 프로그램과 채용 연계를 운영합니다",
   },
   {
     code: "03 · TRAINING PARTNER",
     role: "파트너기관",
     name: "한국데이터정보사회연구소(KIDIS)",
     description:
-      "훈련생 안내·교육장과 실습 장비 관리·수업과 프로젝트 운영을 지원합니다",
+      "훈련생 안내와 교육장·장비를 관리하며\n수업과 프로젝트 운영 전반을 지원합니다",
   },
 ] as const
 
@@ -67,14 +67,14 @@ export const ROADMAP_PROJECTS = [
     track: "직무 단위 AX 프로젝트",
     title: "제조 AI 서비스 개발 프로젝트(1차)",
     summary:
-      "현장 사용자의 반복 업무를 분석해 LLM·RAG·Agent와\n서비스 UI를 연동한 업무 지원 AI를 구현·검증합니다",
+      "현장 사용자의 반복 업무를 분석해\n직무 특화 AI 서비스를 구현·검증합니다",
   },
   {
     code: "2차",
     track: "전사적 AX 프로젝트",
     title: "제조 AI 서비스 개발 프로젝트(2차)",
     summary:
-      "LS 현업 과제로 AI 모델·Agent·폐쇄망 sLLM을\n통합 배포하고 현업 지표 개선 효과를 검증합니다",
+      "LS 계열사 현업 과제로 AI 서비스를 배포하고\n현업 지표 개선 효과를 최종 검증합니다",
   },
 ] as const
 
@@ -85,7 +85,7 @@ export const CORE_SUBJECTS = [
     track: "제조 도메인",
     title: "제조업의 이해",
     summary:
-      "전선·전력기기·에너지·산업 자동화 등 제조업의\n핵심 업무 흐름과 현장 데이터 구조를 이해합니다",
+      "전선·전력기기·에너지 등 제조업의\n업무 흐름과 데이터 구조를 이해합니다",
   },
   {
     code: "02",
@@ -93,7 +93,7 @@ export const CORE_SUBJECTS = [
     track: "데이터 엔지니어링",
     title: "Python 기반 제조데이터 엔지니어링",
     summary:
-      "Python과 SQL로 제조 데이터를 정제·처리하고\nAPI 수집으로 재현 가능한 파이프라인을 구축합니다",
+      "Python과 SQL로 제조 데이터를 처리하고\n재현 가능한 파이프라인을 구축합니다",
   },
   {
     code: "03",
@@ -101,7 +101,7 @@ export const CORE_SUBJECTS = [
     track: "분석 · 모델링",
     title: "제조업 특화 모델링",
     summary:
-      "공정·품질·설비 데이터를 분석해 불량을 예측하고\n센서 시계열·제품 이미지로 이상 탐지를 실습합니다",
+      "공정·품질·설비 데이터로 불량을 예측하고\n센서·이미지로 이상 탐지를 실습합니다",
   },
   {
     code: "04",
@@ -109,7 +109,7 @@ export const CORE_SUBJECTS = [
     track: "생성형 AI",
     title: "LLM·AI Agent 설계 및 구현",
     summary:
-      "프롬프트·컨텍스트·하네스 등 AI 엔지니어링을 익히고\nLLM·RAG 질의응답과 AI 에이전트 자동화를 구현합니다",
+      "프롬프트·컨텍스트 등 AI 기술을 익히고\nLLM·RAG·Agent 자동화를 구현합니다",
   },
   {
     code: "05",
@@ -117,7 +117,7 @@ export const CORE_SUBJECTS = [
     track: "서비스 인터페이스",
     title: "AI 서비스 UI/UX 설계 및 구현",
     summary:
-      "제조 현장 사용자와 업무 흐름을 분석해 화면을 설계하고\n대시보드에 AI 모델과 에이전트를 연동합니다",
+      "현장 업무 흐름에 맞춰 화면을 설계하고\n대시보드에 AI 모델·에이전트를 연동합니다",
   },
   {
     code: "06",
@@ -125,7 +125,7 @@ export const CORE_SUBJECTS = [
     track: "AI 인프라 · 운영",
     title: "AI 인프라 구축 및 운영",
     summary:
-      "제조 현장을 모사한 환경에 AI 서비스를 배포하고\n운영 모니터링과 권한 관리까지 실습합니다",
+      "제조 모사 환경에 AI 서비스를 배포하고\n운영 모니터링과 권한 관리를 실습합니다",
   },
 ] as const
 
@@ -191,7 +191,7 @@ export const CAMPUS_SCENES: readonly CampusSceneData[] = [
     hours: "364시간",
     venue: "서울 성수 · 스페이스에이드 성수지점",
     summary:
-      "개인 실습용 노트북·모니터가 제공되는 오프라인 환경에서\n6개 핵심 과목과 현직자 코칭을 전일제로 이수합니다",
+      "개인 노트북·모니터가 제공되는 환경에서\n6개 핵심 과목과 코칭을 전일제로 이수합니다",
     layers: {
       bg: "/assets/campus/seongsu-v3-bg.webp",
       fg: "/assets/campus/seongsu-v3-fg.webp",
@@ -206,7 +206,7 @@ export const CAMPUS_SCENES: readonly CampusSceneData[] = [
     hours: "176시간",
     venue: "경기 안성 · LS그룹 연수원",
     summary:
-      "제조 현업 과제를 팀 단위로 설계·구현해 모사 환경에 배포하고\nLS 현직자 피드백으로 완성도를 높입니다",
+      "제조 현업 과제를 팀 단위로 설계·구현하고\nLS 현직자 피드백으로 완성도를 높입니다",
     layers: {
       bg: "/assets/campus/miraewon-v2-bg.webp",
       mid: "/assets/campus/miraewon-v2-mid.webp",
@@ -262,7 +262,7 @@ export const CURRICULUM_REGULAR_SUBJECTS = [
     code: "01",
     title: "제조업의 이해",
     summary:
-      "전선·전력기기·에너지·산업 자동화 등 LS그룹의 주요 제조 사업을 중심으로 제조업의 밸류체인과 공정·품질·설비 데이터 구조를 이해하고 AI 기반 제조 전환(AX) 사례를 살펴봅니다",
+      "전선·전력기기·에너지 등 LS그룹의 주요 제조 사업을 중심으로\n제조업 밸류체인과 공정·품질·설비 데이터 구조를 이해합니다",
     topics: [
       "LS그룹 및 주요 제조 산업 밸류체인 이해",
       "공정·품질·설비 현장 데이터 구조와 핵심 용어 이해",
@@ -273,7 +273,7 @@ export const CURRICULUM_REGULAR_SUBJECTS = [
     code: "02",
     title: "Python 기반 제조데이터 엔지니어링",
     summary:
-      "Python 핵심 문법과 NumPy·Pandas·SQL을 바탕으로 분산된 제조 데이터를 수집·정제·연동하고 데이터 정합성 점검과 ETL 파이프라인 자동화까지 단계적으로 학습합니다",
+      "Python과 SQL로 분산된 제조 데이터를 수집·정제하고\n데이터 정합성 점검과 ETL 파이프라인 자동화를 학습합니다",
     topics: [
       "Python 핵심 문법 및 객체지향 프로그래밍 (예습 자료 연계 압축 운영)",
       "NumPy·Pandas 기반 제조 데이터 처리 및 탐색적 분석",
@@ -286,7 +286,7 @@ export const CURRICULUM_REGULAR_SUBJECTS = [
     code: "03",
     title: "제조업 특화 모델링",
     summary:
-      "공정·품질·설비 데이터를 전처리해 통계·머신러닝 기반의 양품·불량 예측과 이상탐지를 수행합니다\n설비 센서 시계열 분석부터 사전학습 모델을 활용한 제품 불량검출과 성능평가까지 다룹니다",
+      "공정·품질·설비 데이터로 양품·불량 예측과 이상탐지를 수행하고\n설비 센서 시계열과 제품 이미지 불량검출을 실습합니다",
     topics: [
       "공정·품질·설비 데이터 전처리·품질 점검 및 통계 기반 이상탐지",
       "머신러닝 기반 양품·불량 예측 및 이상탐지 모델링",
@@ -299,7 +299,7 @@ export const CURRICULUM_REGULAR_SUBJECTS = [
     code: "04",
     title: "제조 특화 LLM·AI Agent 설계 및 구현",
     summary:
-      "LLM 원리와 API·Function Calling을 바탕으로 프롬프트·컨텍스트·하네스·루프·그래프 등 AI 에이전트 엔지니어링 전반을 학습합니다\nRAG 기반 제조 문서 질의응답부터 MCP 외부 도구 연동과 제조 업무 워크플로 자동화·에이전트 성능평가까지 실습합니다",
+      "LLM 원리와 프롬프트·컨텍스트·에이전트 엔지니어링을 익히고\nRAG 문서 질의응답과 MCP 기반 업무 자동화를 구현합니다",
     topics: [
       "LLM 이해 및 API·Function Calling 연동",
       "AI 에이전트 엔지니어링 (프롬프트·컨텍스트·하네스·루프·그래프 엔지니어링)",
@@ -312,7 +312,7 @@ export const CURRICULUM_REGULAR_SUBJECTS = [
     code: "05",
     title: "AI 서비스 UI/UX 설계 및 구현",
     summary:
-      "제조 현장 사용자의 업무 프로세스를 분석해 서비스 구조와 화면·대시보드를 설계합니다\n바이브코딩 기반으로 인터페이스를 구현하고 AI 모델·에이전트를 연동해 배포까지 진행합니다",
+      "제조 현장 사용자의 업무 프로세스를 분석해 대시보드를 설계하고\n바이브코딩으로 화면을 구현해 AI 모델·에이전트를 연동합니다",
     topics: [
       "제조 현장 사용자 및 업무 프로세스 분석",
       "서비스 기획 및 화면·대시보드 UI/UX 설계",
@@ -324,7 +324,7 @@ export const CURRICULUM_REGULAR_SUBJECTS = [
     code: "06",
     title: "제조 특화 AI 인프라 구축 및 운영",
     summary:
-      "제조기업의 IT·OT망 구조와 GPU 서버 환경을 이해하고 폐쇄망 모사 환경에서 sLLM 설치와 사내 AI 서비스 연동을 실습합니다\n접근권한·보안 관리와 성능·비용·보안성 평가 및 모델 배포·운영 모니터링까지 다룹니다",
+      "제조 IT·OT망과 폐쇄망 모사 환경에 sLLM을 설치하고\n접근권한·보안 관리와 운영 모니터링까지 실습합니다",
     topics: [
       "제조기업 AI 인프라 및 IT·OT망 구조 이해",
       "GPU 서버 활용·sLLM 설치 및 폐쇄망 모사 환경 사내 AI 서비스 연결",
@@ -474,11 +474,11 @@ export const PROGRAM_OPERATION_ITEMS = [
   },
   {
     title: "실습 환경",
-    description: "훈련 기간 동안\n개인별 노트북과 모니터 제공",
+    description: "훈련 기간 동안\n개인별 노트북·모니터 제공",
   },
   {
     title: "예습 자료 제공",
-    description: "Python 기초·기초 통계·제조업 용어\n개강 전 자율 학습용 자료 제공",
+    description: "Python·통계·제조업 기초\n개강 전 자율 학습 자료 제공",
   },
 ] as const
 
@@ -505,7 +505,7 @@ export const BENEFIT_HIGHLIGHTS = [
   {
     category: "훈련장학금",
     title: "매월 30만원",
-    description: "훈련 기간 동안\n매월 30만원 장학금 지원",
+    description: "훈련 기간 동안\n매월 30만원 지급",
   },
   {
     category: "생활",
@@ -524,7 +524,7 @@ export const POST_GRAD_SUPPORT_ITEMS = [
     category: "학습 공간",
     title: "스페이스에이드 성수지점 지속 사용",
     description:
-      "수료 후에도 스페이스에이드 성수지점 교육장을\n취업 준비 공간으로 계속 사용할 수 있습니다",
+      "수료 후에도 스페이스에이드 성수지점을\n취업 준비 공간으로 계속 사용합니다",
   },
 ] as const
 
