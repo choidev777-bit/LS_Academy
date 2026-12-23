@@ -18,7 +18,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { LsaLogo } from "@/components/site/brand-mark"
+import { LsLogo } from "@/components/site/brand-mark"
 
 // const emptySubscribe = () => () => {}
 
@@ -67,7 +67,7 @@ export function SiteNav() {
         className="nav-brand inline-flex items-center gap-2 justify-self-start outline-none sm:gap-2.5"
         aria-label="LS ACE Academy 홈"
       >
-        <LsaLogo className="h-[22px] w-auto min-[375px]:h-[26px] sm:h-7 lg:h-[30px]" />
+        <LsLogo className="h-[22px] w-auto min-[375px]:h-[26px] sm:h-7 lg:h-[30px]" />
         <span className="flex items-baseline gap-1 font-sans text-[19px] leading-none tracking-[-0.025em] min-[375px]:gap-1.5 min-[375px]:text-[22px] sm:text-[26px]">
           <span className="font-extrabold text-foreground">ACE</span>
           <span className="text-[17px] font-bold tracking-[-0.02em] text-foreground/95 min-[375px]:text-[20px] sm:text-[24px]">
@@ -131,7 +131,7 @@ export function SiteNav() {
             <SheetContent side="right" className="w-[78vw] max-w-xs gap-0 p-0">
               <SheetHeader className="border-b border-border px-5 py-4">
                 <SheetTitle className="flex items-center gap-2">
-                  <LsaLogo className="h-5 w-auto" />
+                  <LsLogo className="h-5 w-auto" />
                   <span className="font-sans font-bold">ACE Academy</span>
                 </SheetTitle>
                 <SheetDescription className="sr-only">

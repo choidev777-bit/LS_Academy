@@ -1,7 +1,7 @@
 import Link from "next/link"
 
 import { NAV_ITEMS, PARTICIPATING_ORGS } from "@/lib/site-data"
-import { LsaLogo } from "@/components/site/brand-mark"
+import { LsLogo } from "@/components/site/brand-mark"
 
 export function SiteFooter() {
   return (
@@ -18,7 +18,7 @@ export function SiteFooter() {
                 href="/"
                 className="inline-flex w-fit items-center gap-2.5 outline-none"
               >
-                <LsaLogo className="h-6 w-auto" />
+                <LsLogo className="h-6 w-auto" />
                 <span className="flex items-baseline gap-1.5 font-sans text-[22px] leading-none tracking-[-0.025em] sm:text-[25px]">
                   <span className="font-extrabold text-foreground">ACE</span>
                   <span className="text-[20px] font-bold tracking-[-0.02em] text-foreground/95 sm:text-[23px]">

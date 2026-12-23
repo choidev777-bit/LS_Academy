@@ -188,8 +188,6 @@ export default function ProgramPage() {
       <Section id="selection" kicker="03" title="지원 대상과 모집 절차">
         <p className="mb-7 max-w-4xl text-[16px] leading-relaxed text-ink-secondary sm:mb-10 sm:text-[22px]">
           전공과 관계없이 지원할 수 있습니다
-          <br />
-          국민내일배움카드 사용 가능 여부는 최종 선발 때 확인합니다
         </p>
 
         <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6 xl:grid-cols-6 xl:gap-5">

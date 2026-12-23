@@ -1,5 +1,5 @@
 import { PARTICIPATING_ORGS } from "@/lib/site-data"
-import { LsaLogo } from "@/components/site/brand-mark"
+import { LsLogo } from "@/components/site/brand-mark"
 
 export function LsRoleSection() {
   return (
@@ -38,7 +38,7 @@ export function LsRoleSection() {
           </div>
 
           <div className="flex items-center justify-center py-2 sm:py-4 lg:py-0 lg:pr-4">
-            <LsaLogo className="h-16 w-auto sm:h-24 lg:h-28" />
+            <LsLogo className="h-16 w-auto sm:h-24 lg:h-28" />
           </div>
         </div>
 
