@@ -23,18 +23,23 @@ export function LsRoleSection() {
           <div className="flex flex-col items-start gap-4 sm:gap-6">
             <h2
               id="ls-role-heading"
-              className="font-heading text-[26px] leading-[1.22] font-semibold tracking-[-0.025em] break-keep text-foreground sm:text-[40px] sm:leading-[1.2] xl:text-[48px]"
+              className="font-heading text-[24px] leading-[1.24] font-semibold tracking-[-0.025em] break-keep text-foreground sm:text-[32px] sm:leading-[1.2] lg:text-[clamp(26px,2.35vw,40px)] lg:whitespace-nowrap"
             >
-              제조 현장의 데이터와 직무 수요를
-              <br className="hidden sm:block" /> 교육과정 설계에 반영했습니다
+              LS그룹의 제조 현장 경험과 실무 수요를 반영한 AI 교육과정
             </h2>
-            <p className="font-sans text-[15.5px] leading-[1.68] tracking-[-0.015em] break-keep text-ink-secondary sm:text-[19px] sm:leading-[1.7] xl:text-[20px]">
-              LS그룹은 전선·전력기기·에너지·산업 자동화·소재 등 제조 분야에서
-              사업을 운영하고 있습니다
-              <br className="hidden sm:block" />{" "}
-              설비·품질·에너지 데이터 활용 경험과 계열사 현업부서의 직무 수요를
-              교육과정에 반영했습니다
-            </p>
+            <div className="flex flex-col gap-3 font-sans text-[15.5px] leading-[1.68] tracking-[-0.015em] break-keep text-ink-secondary sm:gap-4 sm:text-[18.5px] sm:leading-[1.7] xl:text-[20px]">
+              <p>
+                LS그룹은 전선·전력기기·에너지·자동화·소재 분야에서
+                <br className="hidden sm:block" /> 제조 경쟁력과 기술 역량을
+                축적해 왔습니다
+              </p>
+              <p>
+                설비·품질·에너지 데이터 활용 사례와 계열사 현업부서의 직무
+                수요를 교육과정에 담아
+                <br className="hidden sm:block" /> 현장의 문제를 AI와 데이터로
+                해결하는 실무형 인재를 양성합니다
+              </p>
+            </div>
           </div>
 
           <div className="flex items-center justify-center py-2 sm:py-4 lg:py-0 lg:pr-4">

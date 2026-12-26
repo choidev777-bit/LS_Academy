@@ -49,7 +49,7 @@ const hours = [
   { label: "발대식", hours: 2, hue: "bg-foreground" },
   { label: "정규교과", hours: 364, hue: "bg-primary" },
   { label: "1차 프로젝트", hours: 88, hue: "bg-chart-3" },
-  { label: "코칭·멘토링", hours: 16, hue: "bg-[#00D294]" },
+  { label: "취업 코칭", hours: 16, hue: "bg-[#00D294]" },
   { label: "2차 프로젝트", hours: 88, hue: "bg-[#6F9BFF]" },
   { label: "수료식", hours: 2, hue: "bg-foreground" },
 ] as const
@@ -61,15 +61,16 @@ export default function CurriculumPage() {
         label="커리큘럼"
         title={
           <>
-            제조 데이터 분석에서
+            제조 데이터 분석부터
             <br />
             AI 서비스 구현까지
           </>
         }
         description={
           <>
-            6개 핵심 과목에서 익힌 기술로
-            <br className="hidden sm:block" /> LS 현장의 문제를 해결합니다
+            6개 핵심 교과로 AI·데이터 실무 역량을 쌓고
+            <br className="hidden sm:block" /> LS 현장 연계 프로젝트로 문제
+            해결력을 키웁니다
           </>
         }
         visual={<DataStack />}
@@ -167,7 +168,7 @@ export default function CurriculumPage() {
       <Section id="projects" kicker="02" title="두 번의 팀 프로젝트">
         <p className="mb-6 flex items-center gap-2 text-[16px] text-ink-secondary sm:mb-8 sm:text-[19px]">
           <MapPin size={18} className="shrink-0 sm:size-5" aria-hidden />
-          LS미래원 (경기 안성) · 총 176시간
+          LS미래원(경기 안성) · 총 176시간
         </p>
 
         {/* Mobile & Tablet Stacked Cards (< 1024px) */}

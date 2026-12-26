@@ -43,7 +43,7 @@ export function Campuses() {
           className="mr-auto flex items-center gap-1.5 text-[15px] font-semibold text-white sm:text-base min-[901px]:mr-4"
         >
           <MapPin aria-hidden size={16} />
-          {index === 1 ? "LS미래원" : "서울 성수 캠퍼스"}
+          {index === 1 ? "경기 안성 캠퍼스 · LS미래원" : "서울 성수 캠퍼스"}
         </p>
         <div className="flex gap-2">
           <Button

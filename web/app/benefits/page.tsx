@@ -30,7 +30,7 @@ import {
 export const metadata: Metadata = {
   title: "교육혜택",
   description:
-    "LS ACE Academy 서류 가산점·장학금·LS미래원 숙식·LS 현직자 교육·공채 면접 특강 및 취업 멘토링 안내",
+    "LS ACE Academy 서류 전형 가산점·장학금·LS미래원 숙식·LS 현직자 교육·공채 면접 특강 및 취업 멘토링 안내",
 }
 
 const BENEFIT_ICONS = [BookOpen, Coffee, Mic] as const
@@ -39,18 +39,18 @@ const CAREER_ICONS = [FileText, MessagesSquare, MirrorRound, Handshake] as const
 const mentoringStages = [
   {
     code: "01",
-    title: "기획",
-    text: "현장의 반복 업무를 분석해\n문제와 목표를 함께 정의합니다",
+    title: "프로젝트 기획",
+    text: "제조 현장의 업무 프로세스와 요구사항을 분석하고\n멘토와 함께 문제 정의 및 프로젝트 방향을 설정합니다",
   },
   {
     code: "02",
-    title: "중간 점검",
-    text: "구현 중인 기능을 점검하고\n데이터와 사용성을 검토합니다",
+    title: "중간 점검 및 고도화",
+    text: "AI 서비스의 구현 과정과 기술적 문제를 점검하고\n멘토의 피드백을 반영해 기능과 사용성을 개선합니다",
   },
   {
     code: "03",
-    title: "현직자 평가",
-    text: "최종 결과물을 직접 시연하고\n성능·개선 효과를 평가받습니다",
+    title: "최종 발표 및 평가",
+    text: "완성한 AI 서비스를 직접 발표하고 시연하며\n서비스 완성도와 업무 개선 효과를 평가받습니다",
   },
 ] as const
 
@@ -62,16 +62,16 @@ export default function BenefitsPage() {
         label="교육혜택"
         title={
           <>
-            교육부터 취업까지
+            실무 역량 강화부터
             <br />
-            LS와 함께합니다
+            취업 지원까지
           </>
         }
         description={
           <>
-            장학·채용 혜택과 LS 현직자 교육부터{" "}
-            <br className="hidden sm:block" />
-            공채 면접 특강과 취업 멘토링까지 함께 지원합니다
+            LS 현직자의 강의와 멘토링으로 실무 역량을 높이고
+            <br className="hidden sm:block" /> 장학·채용 혜택과 공채 면접
+            특강으로 취업 경쟁력을 키웁니다
           </>
         }
         visual={<Photo name="mentor" />}
@@ -101,7 +101,7 @@ export default function BenefitsPage() {
                 <span className="inline-flex w-fit items-center rounded-full border border-primary/35 bg-primary/12 px-3 py-0.5 text-[13.5px] font-semibold text-[#9FC7FF] sm:px-3.5 sm:py-1 sm:text-[14.5px]">
                   {item.category}
                 </span>
-                <h3 className="font-sans text-[25px] leading-tight font-bold tracking-[-0.03em] break-keep text-foreground sm:text-[30px] xl:text-[36px]">
+                <h3 className="font-sans text-[24px] leading-tight font-bold tracking-[-0.03em] break-keep text-foreground sm:text-[28px] lg:text-[26px] xl:text-[30px] 2xl:text-[34px]">
                   {item.title}
                 </h3>
               </div>
@@ -134,8 +134,8 @@ export default function BenefitsPage() {
                       </span>
                       <span>{item.title}</span>
                     </ItemTitle>
-                    <ItemDescription className="line-clamp-none text-[15px] leading-relaxed break-keep text-muted-foreground sm:text-[18.5px]">
-                      {item.description.replace(/\n/g, " ")}
+                    <ItemDescription className="line-clamp-none text-[15px] leading-relaxed break-keep text-muted-foreground sm:text-[18.5px] sm:whitespace-pre-line">
+                      {item.description}
                     </ItemDescription>
                   </ItemContent>
                   <ItemActions className="hidden sm:flex">
@@ -156,7 +156,7 @@ export default function BenefitsPage() {
             <h3 className="text-[22px] font-bold tracking-[-0.025em] text-foreground sm:text-[32px]">
               {mentoring.title}
             </h3>
-            <p className="type-lead text-muted-foreground">
+            <p className="type-lead break-keep text-muted-foreground sm:whitespace-pre-line">
               {mentoring.description}
             </p>
           </div>
@@ -183,8 +183,8 @@ export default function BenefitsPage() {
         </div>
       </Section>
 
-      {/* 03 · 수료 후 취업 지원 */}
-      <Section id="post-grad" kicker="03" title="수료 후 취업 지원">
+      {/* 03 · 수료 후에도 이어지는 취업 지원 */}
+      <Section id="post-grad" kicker="03" title="수료 후에도 이어지는 취업 지원">
         <div className="grid gap-5 md:grid-cols-2">
           {POST_GRAD_SUPPORT_ITEMS.map((item, index) => (
             <article
@@ -221,6 +221,11 @@ export default function BenefitsPage() {
 
       {/* 04 · 취업 멘토링 프로그램 (4단계 · @shadcn/item 리스트) */}
       <Section id="career-prep" kicker="04" title="취업 멘토링 프로그램">
+        <p className="mb-7 max-w-4xl text-[16px] leading-relaxed break-keep text-ink-secondary sm:mb-10 sm:text-[22px]">
+          지원 서류 작성부터 실전 면접까지
+          <br />
+          취업 경쟁력 강화를 위한 단계별 맞춤형 코칭
+        </p>
         <ItemGroup className="gap-0 border-y border-border">
           {CAREER_PREP_ITEMS.map((item, idx) => {
             const Icon = CAREER_ICONS[idx]
@@ -240,8 +245,8 @@ export default function BenefitsPage() {
                       </span>
                       <span>{item.title}</span>
                     </ItemTitle>
-                    <ItemDescription className="line-clamp-none text-[15px] leading-relaxed break-keep text-muted-foreground sm:text-[18.5px]">
-                      {item.description.replace(/\n/g, " ")}
+                    <ItemDescription className="line-clamp-none text-[15px] leading-relaxed break-keep text-muted-foreground sm:text-[18.5px] sm:whitespace-pre-line">
+                      {item.description}
                     </ItemDescription>
                   </ItemContent>
                   <ItemActions className="hidden sm:flex">

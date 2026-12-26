@@ -44,7 +44,7 @@ function RoadmapRow({ badge, title, summary }: RoadmapRowProps) {
         <span className="mt-0.5 ml-0.5 flex w-7 shrink-0 items-center font-sans text-[13px] font-semibold text-[#2C4CFD] tabular-nums sm:ml-2 sm:w-8 sm:text-[15px] lg:mt-0 dark:text-[#87A8FF]">
           {badge}
         </span>
-        <div className="grid min-w-0 flex-1 grid-cols-1 items-center gap-x-6 gap-y-1 lg:grid-cols-[285px_1fr] xl:grid-cols-[300px_1fr]">
+        <div className="grid min-w-0 flex-1 grid-cols-1 items-center gap-x-6 gap-y-1 lg:grid-cols-[310px_1fr] xl:grid-cols-[345px_1fr]">
           <span className="font-sans text-[16.5px] font-semibold tracking-[-0.015em] break-keep text-foreground transition-colors group-hover:text-[#2C4CFD] group-focus-visible:text-[#2C4CFD] sm:text-[20px] dark:group-hover:text-[#7BA0FF] dark:group-focus-visible:text-[#7BA0FF]">
             {title}
           </span>
@@ -163,7 +163,7 @@ export function CurriculumRoadmap() {
                     aria-hidden="true"
                   />
                 }
-                title="코칭 및 멘토링"
+                title="취업 코칭"
                 summary={COACHING_SUMMARY}
               />
               <RoadmapRow

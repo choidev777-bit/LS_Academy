@@ -68,7 +68,7 @@ export function HoursProportionBar() {
           {active.detail}
         </span>
         <span className="font-sans text-subtle-foreground tabular-nums">
-          정규 364 · 프로젝트 176 · 코칭 16
+          정규 364 · 프로젝트 176 · 취업 코칭 16
         </span>
       </div>
     </div>

@@ -3,6 +3,7 @@ import {
   ArrowDown,
   ArrowRight,
   CalendarDays,
+  CheckCircle2,
   Clock3,
   MapPin,
   Users,
@@ -11,6 +12,7 @@ import {
   COHORT_SUMMARY,
   CURRENT_RECRUITMENT_STATUS,
   PROGRAM_CAMPUSES,
+  PROGRAM_ELIGIBILITY_ITEMS,
   PROGRAM_OPERATION_ITEMS,
   RECRUITMENT_LINKS,
   RECRUITMENT_STATES,
@@ -185,12 +187,42 @@ export default function ProgramPage() {
         </ul>
       </Section>
 
-      <Section id="selection" kicker="03" title="지원 대상과 모집 절차">
-        <p className="mb-7 max-w-4xl text-[16px] leading-relaxed text-ink-secondary sm:mb-10 sm:text-[22px]">
-          전공과 관계없이 지원할 수 있습니다
+      <Section id="selection" kicker="03" title="교육생 모집 안내">
+        <p className="mb-8 max-w-4xl text-[16px] leading-relaxed break-keep text-ink-secondary sm:mb-10 sm:text-[22px]">
+          제조 AI 분야 취업 희망자
+          <br />
+          전공과 관계없이 지원 가능
         </p>
 
-        <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6 xl:grid-cols-6 xl:gap-5">
+        {/* 지원 대상 */}
+        <div className="mb-10 flex flex-col gap-4 sm:mb-12 sm:gap-5">
+          <h3 className="text-[20px] font-bold tracking-[-0.025em] text-foreground sm:text-[26px]">
+            지원 대상
+          </h3>
+          <ul className="grid gap-px border border-border bg-border md:grid-cols-3">
+            {PROGRAM_ELIGIBILITY_ITEMS.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-3 bg-card p-5 sm:items-center sm:gap-3.5 sm:p-6 lg:p-7"
+              >
+                <CheckCircle2
+                  className="mt-0.5 size-5 shrink-0 text-[#87A8FF] sm:mt-0 sm:size-5.5"
+                  aria-hidden="true"
+                />
+                <span className="text-[16px] leading-snug font-medium break-keep text-foreground sm:text-[18px] lg:text-[19px]">
+                  {item}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* 모집 절차 */}
+        <div className="flex flex-col gap-4 sm:gap-5">
+          <h3 className="text-[20px] font-bold tracking-[-0.025em] text-foreground sm:text-[26px]">
+            모집 절차
+          </h3>
+          <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6 xl:grid-cols-6 xl:gap-5">
           {SELECTION_STEPS.map((step, index) => {
             const isLast = index === SELECTION_STEPS.length - 1
             const showSmRightArrow = !isLast && index % 2 === 0
@@ -257,7 +289,8 @@ export default function ProgramPage() {
               </li>
             )
           })}
-        </ol>
+          </ol>
+        </div>
       </Section>
     </>
   )

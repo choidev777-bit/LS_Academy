@@ -397,8 +397,7 @@ export function CampusParallaxSection() {
             id="campus-journey-heading"
             className="font-sans text-[clamp(34px,3.6vw,54px)] leading-[1.15] font-semibold tracking-[-0.025em] text-white drop-shadow-[0_4px_20px_rgba(3,10,28,0.65)]"
           >
-            정규교과는 성수에서, 팀 프로젝트는{" "}
-            <span className="font-bold">LS</span>미래원에서
+            정규교과는 성수에서, 팀 프로젝트는 LS미래원에서
           </h2>
         </div>
 
@@ -419,7 +418,7 @@ export function CampusParallaxSection() {
                 {seongsu.title}
               </span>
             </div>
-            <h3 className="font-sans text-[clamp(44px,4.6vw,68px)] leading-[1.06] font-bold tracking-[-0.03em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+            <h3 className="font-sans text-[clamp(34px,3.8vw,58px)] leading-[1.08] font-bold tracking-[-0.03em] break-keep text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
               {seongsu.displayWord}
             </h3>
             <p className="font-sans text-lg font-medium text-[#9FC7FF]">
@@ -445,8 +444,8 @@ export function CampusParallaxSection() {
                 {miraewon.hours}
               </span>
             </div>
-            <h3 className="font-sans text-[clamp(44px,4.6vw,68px)] leading-[1.06] font-bold tracking-[-0.03em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
-              <span className="font-extrabold">LS</span>미래원
+            <h3 className="font-sans text-[clamp(34px,3.8vw,58px)] leading-[1.08] font-bold tracking-[-0.03em] break-keep text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+              {miraewon.displayWord}
             </h3>
             <p className="font-sans text-lg font-medium text-[#9FC7FF]">
               {miraewon.venue}
@@ -473,8 +472,7 @@ export function CampusParallaxSection() {
       <div className="flex flex-col lg:hidden">
         <div className="border-b border-white/10 bg-[#050A17] px-[var(--edge)] py-8 sm:py-10">
           <h2 className="font-sans text-[24px] leading-snug font-semibold tracking-[-0.02em] break-keep text-white sm:text-4xl">
-            정규교과는 성수에서, 팀 프로젝트는{" "}
-            <span className="font-bold">LS</span>미래원에서
+            정규교과는 성수에서, 팀 프로젝트는 LS미래원에서
           </h2>
         </div>
 
@@ -531,14 +529,8 @@ export function CampusParallaxSection() {
                     {scene.title}
                   </span>
                 </div>
-                <h3 className="font-sans text-[32px] leading-tight font-bold tracking-[-0.025em] text-white sm:text-[40px]">
-                  {scene.id === "miraewon" ? (
-                    <>
-                      <span className="font-extrabold">LS</span>미래원
-                    </>
-                  ) : (
-                    scene.displayWord
-                  )}
+                <h3 className="font-sans text-[30px] leading-tight font-bold tracking-[-0.025em] break-keep text-white sm:text-[38px]">
+                  {scene.displayWord}
                 </h3>
                 <p className="font-sans text-[14.5px] font-medium text-[#9FC7FF] sm:text-[15.5px]">
                   {scene.venue}
