@@ -7,12 +7,37 @@ import { SiteFooter } from "@/components/site/site-footer"
 import { TooltipProvider } from "@/components/ui/tooltip"
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://lsace.com"),
   title: {
     default: "LS ACE Academy",
     template: "%s | LS ACE Academy",
   },
   description:
-    "㈜LS가 주도하는 K-디지털 트레이닝 과정 제조업의 업무와 데이터를 이해하고 분석 결과를 업무 자동화와 공정 개선에 적용할 수 있는 AI 실무 인재를 양성합니다",
+    "㈜LS K-디지털 트레이닝 · 제조 데이터 분석부터 AI Agent 개발까지",
+  openGraph: {
+    type: "website",
+    locale: "ko_KR",
+    url: "https://lsace.com",
+    siteName: "LS ACE Academy",
+    title: "LS ACE Academy",
+    description:
+      "㈜LS K-디지털 트레이닝 · 제조 데이터 분석부터 AI Agent 개발까지",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "LS ACE Academy — 제조 데이터 분석부터 AI Agent 개발까지",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "LS ACE Academy",
+    description:
+      "㈜LS K-디지털 트레이닝 · 제조 데이터 분석부터 AI Agent 개발까지",
+    images: ["/og-image.jpg"],
+  },
 }
 
 export const viewport: Viewport = {
