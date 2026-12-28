@@ -33,7 +33,7 @@ export function RecruitmentDock() {
         <div className="flex flex-col gap-1">
           <dt className="text-xs text-subtle-foreground">개강</dt>
           <dd className="font-sans text-base font-semibold text-foreground tabular-nums">
-            27.02.10
+            27.02.11
           </dd>
         </div>
       </dl>
