@@ -159,7 +159,7 @@ export const TRAINING_FEED_EVENTS = [
 
 export const COHORT_SUMMARY = {
   cohort: "1기",
-  recruitmentPeriod: "12/28 - 1/21",
+  recruitmentPeriod: "1/4 - 1/21",
   capacity: "40명",
   startDate: "2027년 2월 10일",
   period: "2027.02.10 ~ 2027.05.28",
@@ -375,11 +375,12 @@ export const CURRICULUM_TEAM_PROJECTS = [
 
 export type RecruitmentStatus = "prep" | "open" | "closed" | "result"
 
-export const CURRENT_RECRUITMENT_STATUS: RecruitmentStatus = "prep"
+export const CURRENT_RECRUITMENT_STATUS: RecruitmentStatus = "open"
 
 export const RECRUITMENT_LINKS = {
-  /** 1기 지원서 Google Forms URL (링크 확정 시 여기에 입력) */
-  applicationUrl: "",
+  /** 1기 지원서 Google Forms URL */
+  applicationUrl:
+    "https://docs.google.com/forms/d/e/1FAIpQLSfinoWtjNPKZ1T0Porl64NH2DvtxRfCGY52Y6P2KNNoZfN52A/viewform?usp=header",
   resultNoticeUrl: "",
   inquiryUrl: "",
 } as const

@@ -8,7 +8,7 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 
 export const metadata: Metadata = {
   title: {
-    default: "LS ACE Academy — 제조 AI 실무 인재 양성 (K-디지털 트레이닝)",
+    default: "LS ACE Academy",
     template: "%s | LS ACE Academy",
   },
   description:

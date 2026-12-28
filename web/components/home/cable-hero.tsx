@@ -981,8 +981,6 @@ export function CableHero() {
     }
   }, [])
 
-  const hasApplicationUrl = Boolean(RECRUITMENT_LINKS.applicationUrl)
-
   return (
     <section ref={heroRef} aria-label="LS ACE Academy 소개" className="ls-hero">
       <canvas ref={canvasRef} aria-hidden="true" />
@@ -1008,26 +1006,12 @@ export function CableHero() {
           </div>
 
           <div className="mt-8 grid w-full max-w-[320px] grid-cols-2 gap-2.5 sm:mt-10 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
-            {hasApplicationUrl ? (
-              <ActionButton
-                label="지원하기"
-                href={RECRUITMENT_LINKS.applicationUrl}
-                external
-                className="w-full sm:w-auto"
-              />
-            ) : (
-              <ActionButton
-                label="지원하기"
-                href="#apply"
-                className="w-full sm:w-auto"
-                onClick={(e) => {
-                  e.preventDefault()
-                  window.alert(
-                    "1기 지원서(Google Forms) 링크가 곧 공개될 예정입니다"
-                  )
-                }}
-              />
-            )}
+            <ActionButton
+              label="지원하기"
+              href={RECRUITMENT_LINKS.applicationUrl}
+              external
+              className="w-full sm:w-auto"
+            />
             <ActionButton
               label="과정안내"
               href="/program"
