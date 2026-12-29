@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import {
   MapPin,
   Factory,
@@ -9,6 +8,7 @@ import {
   Server,
 } from "lucide-react"
 import {
+  COMPANY_INFO,
   CURRICULUM_REGULAR_SUBJECTS,
   CURRICULUM_TEAM_PROJECTS,
   COHORT_SUMMARY,
@@ -29,13 +29,15 @@ import {
 } from "@/components/ui/table"
 import { Hero, Section } from "@/components/academy/layout"
 import { DataStack } from "@/components/academy/data-stack"
+import { JsonLd } from "@/components/seo/json-ld"
+import { pageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo"
 import styles from "@/components/academy/academy.module.css"
 
-export const metadata: Metadata = {
-  title: "커리큘럼",
-  description:
-    "LS ACE Academy 제조 AI 정규교과 6개 과목 및 1·2차 팀 프로젝트 안내",
-}
+export const metadata = pageMetadata(
+  "/curriculum",
+  "제조 데이터 분석과 AI 에이전트 교육 커리큘럼",
+  `LS ACE Academy의 ${COHORT_SUMMARY.totalHours} 제조 AI 교육 과정입니다. 6개 정규 과목과 두 차례의 팀 프로젝트에서 제조 데이터 분석, AI 에이전트 개발, 서비스 배포를 실습합니다.`
+)
 
 const subjects = [
   { hours: 4, icon: Factory },
@@ -57,6 +59,15 @@ const hours = [
 export default function CurriculumPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@type": "Course",
+          name: SITE_NAME,
+          url: `${SITE_URL}/curriculum`,
+          description: metadata.description,
+          provider: { "@type": "Organization", name: COMPANY_INFO.name },
+        }}
+      />
       <Hero
         label="커리큘럼"
         title={
@@ -68,9 +79,8 @@ export default function CurriculumPage() {
         }
         description={
           <>
-            6개 핵심{"\u00A0"}교과로 AI·데이터 실무{"\u00A0"}역량을{"\u00A0"}쌓고
-            <br className="hidden sm:block" /> LS{"\u00A0"}현장{"\u00A0"}연계
-            프로젝트로 문제{"\u00A0"}해결력을{"\u00A0"}키웁니다
+            제조 데이터를 분석하고 AI 에이전트를 개발해
+            <br className="hidden sm:block" /> LS 현장의 문제를 해결합니다
           </>
         }
         visual={<DataStack />}
@@ -138,6 +148,7 @@ export default function CurriculumPage() {
           </div>
           <Accordion
             defaultValue={["01"]}
+            keepMounted
             multiple
             className="border-y border-border"
           >

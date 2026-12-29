@@ -79,7 +79,7 @@ export function CurriculumRoadmap() {
             >
               {"///"}
             </span>
-            <span>커리큘럼 로드맵</span>
+            <span>LS ACE Academy 커리큘럼</span>
           </div>
 
           <h2

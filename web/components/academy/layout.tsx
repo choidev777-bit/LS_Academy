@@ -1,5 +1,7 @@
 import type { ReactNode } from "react"
 import Image from "next/image"
+import { JsonLd } from "@/components/seo/json-ld"
+import { SITE_NAME, SITE_URL } from "@/lib/seo"
 import styles from "./academy.module.css"
 
 export function Hero({
@@ -17,6 +19,20 @@ export function Hero({
 }) {
   return (
     <div className="pt-[var(--nav-h)]">
+      <JsonLd
+        data={{
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: SITE_NAME,
+              item: `${SITE_URL}/`,
+            },
+            { "@type": "ListItem", position: 2, name: label },
+          ],
+        }}
+      />
       <header className={styles.hero}>
         {visual && <div className={styles.visual}>{visual}</div>}
         <div className={styles.intro}>

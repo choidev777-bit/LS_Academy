@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import {
   CalendarDays,
   CheckCircle2,
@@ -22,11 +22,11 @@ import styles from "@/components/academy/academy.module.css"
 import { Campuses } from "./campuses"
 import { SelectionSteps } from "./selection-steps"
 
-export const metadata: Metadata = {
-  title: "과정안내",
-  description:
-    "LS ACE Academy 1기 모집 일정 · 교육 장소(서울 성수 캠퍼스·경기 안성 캠퍼스 LS미래원) · 모집 절차 안내",
-}
+export const metadata = pageMetadata(
+  "/program",
+  "K-디지털 트레이닝 모집·과정 안내",
+  "LS ACE Academy 1기 모집 일정과 지원 자격, 선발 절차를 확인하세요. 서울 성수와 경기 안성 LS미래원에서 진행하는 K-디지털 트레이닝 과정입니다."
+)
 
 const facts = [
   { icon: CalendarDays, label: "교육 기간", value: COHORT_SUMMARY.period },

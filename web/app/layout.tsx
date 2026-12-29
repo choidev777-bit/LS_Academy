@@ -5,39 +5,11 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { SiteNav } from "@/components/site/site-nav"
 import { SiteFooter } from "@/components/site/site-footer"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import { SITE_NAME, SITE_URL } from "@/lib/seo"
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://lsace.com"),
-  title: {
-    default: "LS ACE Academy",
-    template: "%s | LS ACE Academy",
-  },
-  description:
-    "㈜LS K-디지털 트레이닝 · 제조 데이터 분석부터 AI Agent 개발까지",
-  openGraph: {
-    type: "website",
-    locale: "ko_KR",
-    url: "https://lsace.com",
-    siteName: "LS ACE Academy",
-    title: "LS ACE Academy",
-    description:
-      "㈜LS K-디지털 트레이닝 · 제조 데이터 분석부터 AI Agent 개발까지",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "LS ACE Academy — 제조 데이터 분석부터 AI Agent 개발까지",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "LS ACE Academy",
-    description:
-      "㈜LS K-디지털 트레이닝 · 제조 데이터 분석부터 AI Agent 개발까지",
-    images: ["/og-image.jpg"],
-  },
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
 }
 
 export const viewport: Viewport = {

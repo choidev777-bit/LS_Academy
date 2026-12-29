@@ -31,16 +31,13 @@ export function LsRoleSection() {
             </h2>
             <div className="flex flex-col gap-3 font-sans text-[15.5px] leading-[1.68] tracking-[-0.015em] break-keep text-ink-secondary sm:gap-4 sm:text-[18.5px] sm:leading-[1.7] xl:text-[20px]">
               <p>
-                LS그룹은 전선·전력기기·에너지·자동화·소재{"\u00A0"}등
-                <br className="hidden sm:block" /> 다양한 산업{"\u00A0"}분야에서
-                기술{"\u00A0"}역량과 현장{"\u00A0"}경험을 축적해{"\u00A0"}왔습니다
+                LS ACE Academy는 LS그룹이 주도하는
+                <br className="hidden sm:block" /> 제조 AI 실무교육 과정입니다
               </p>
               <p>
-                계열사의 데이터{"\u00A0"}활용 사례와 현업부서가 요구하는
-                직무{"\u00A0"}역량을 교육과정에{"\u00A0"}담아
-                <br className="hidden sm:block" /> 현업의{"\u00A0"}문제를
-                해결하고 AI{"\u00A0"}전환을 이끌어갈 실무형{"\u00A0"}인재를
-                양성합니다
+                전선·전력기기·에너지 등 LS 계열사의 데이터 활용 사례를 배우고
+                <br className="hidden sm:block" /> 현직자와 함께 제조 현장의 문제를
+                해결하는 AI 서비스를 개발합니다
               </p>
             </div>
           </div>

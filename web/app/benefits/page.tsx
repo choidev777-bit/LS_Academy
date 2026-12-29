@@ -1,5 +1,5 @@
 import * as React from "react"
-import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import {
   BookOpen,
   Coffee,
@@ -28,11 +28,11 @@ import {
   ItemTitle,
 } from "@/components/ui/item"
 
-export const metadata: Metadata = {
-  title: "교육혜택",
-  description:
-    "LS ACE Academy 서류 전형 가산점·장학금·LS미래원 숙식·LS그룹 현직자 교육·면접 특강 및 취업 멘토링 안내",
-}
+export const metadata = pageMetadata(
+  "/benefits",
+  "교육 혜택·장학금·취업 지원",
+  "LS ACE Academy의 장학금과 LS미래원 숙식 지원, LS그룹 현직자 멘토링, 우수 훈련생 대상 채용 서류 전형 가산점 혜택을 확인하세요."
+)
 
 const BENEFIT_ICONS = [BookOpen, Coffee, Mic] as const
 const CAREER_ICONS = [FileText, MessagesSquare, MirrorRound, Handshake] as const
