@@ -517,9 +517,9 @@ export interface SelectionStep {
 export const SELECTION_STEPS: readonly SelectionStep[] = [
   { code: "01", title: "온라인 지원", startDate: "2026-12-30", meta: null },
   { code: "02", title: "서류 심사", startDate: null, meta: null },
-  { code: "03", title: "기초역량 진단", startDate: null, meta: null },
-  { code: "04", title: "비대면 면접", startDate: null, meta: null },
-  { code: "05", title: "최종 선발", startDate: null, meta: null },
+  { code: "03", title: "비대면 면접", startDate: null, meta: null },
+  { code: "04", title: "최종 선발", startDate: null, meta: null },
+  { code: "05", title: "기초역량 진단", startDate: null, meta: null },
   { code: "06", title: "개강", startDate: "2027-02-11", meta: null },
 ] as const
 
