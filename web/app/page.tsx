@@ -14,6 +14,7 @@ export const metadata = {
     "LS ACE Academy는 LS그룹이 주도하는 K-디지털 트레이닝 과정입니다. 제조 데이터 분석부터 AI 에이전트 개발까지 배우는 AI 실무교육의 커리큘럼과 모집 일정을 확인하세요."
   ),
   verification: {
+    google: "k15vHNbiVWaiYp77KW-BBjQq3JS5wUou--V6YANtmCg",
     other: {
       "naver-site-verification": "a487fdc45c0956aaabb170b07132b723edd69783",
     },
