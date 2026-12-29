@@ -31,7 +31,7 @@ import {
 export const metadata: Metadata = {
   title: "교육혜택",
   description:
-    "LS ACE Academy 서류 전형 가산점·장학금·LS미래원 숙식·LS그룹 현직자 교육·공채 면접 특강 및 취업 멘토링 안내",
+    "LS ACE Academy 서류 전형 가산점·장학금·LS미래원 숙식·LS그룹 현직자 교육·면접 특강 및 취업 멘토링 안내",
 }
 
 const BENEFIT_ICONS = [BookOpen, Coffee, Mic] as const
@@ -71,7 +71,7 @@ export default function BenefitsPage() {
         description={
           <>
             LS그룹{"\u00A0"}현직자의 강의와 멘토링으로 실무{"\u00A0"}역량을 높이고
-            <br /> 장학·채용 혜택과 공채{"\u00A0"}면접{"\u00A0"}특강으로
+            <br /> 장학·채용 혜택과 면접{"\u00A0"}특강으로
             취업{"\u00A0"}경쟁력을 키웁니다
           </>
         }

@@ -144,7 +144,7 @@ export const TRAINING_PIPELINE_STEPS = [
   },
   {
     label: "현직자 멘토링 · 취업 지원",
-    meta: "취업 코칭 16시간 · 공채 면접 특강",
+    meta: "취업 코칭 16시간 · 면접 특강",
   },
 ] as const
 
@@ -510,7 +510,8 @@ export const SELECTION_STEPS: readonly SelectionStep[] = [
 export const BENEFIT_FEATURED_RECRUITMENT = {
   category: "채용",
   title: "서류\u00A0전형 가산점",
-  subtitle: "우수\u00A0훈련생 대상, LS그룹 5개\u00A0계열사 지원\u00A0시\u00A0적용",
+  subtitle:
+    "우수\u00A0훈련생\u2060(상위\u00A020%) 대상, LS그룹 5개\u00A0계열사 지원\u00A0시\u00A0적용",
   companies: [
     "LS전선",
     "LS ELECTRIC",
@@ -542,10 +543,10 @@ export const BENEFIT_HIGHLIGHTS = [
 
 export const POST_GRAD_SUPPORT_ITEMS = [
   {
-    category: "공채 대비",
-    title: "LS그룹 공채\u00A0면접\u00A0특강",
+    category: "면접 대비",
+    title: "LS그룹 면접\u00A0특강",
     description:
-      "LS그룹 공채\u00A0일정에 맞춘 면접\u00A0특강을 통해\n채용\u00A0전형에 대한 이해와 실전\u00A0면접\u00A0역량을 높입니다",
+      "LS그룹 채용\u00A0일정에 맞춘 면접\u00A0특강을 통해\n채용\u00A0전형에 대한 이해와 실전\u00A0면접\u00A0역량을 높입니다",
   },
   {
     category: "학습 공간 지원",
