@@ -40,10 +40,12 @@ export function Campuses() {
         <p
           aria-live="polite"
           aria-atomic="true"
-          className="mr-auto flex items-center gap-1.5 text-[15px] font-semibold text-white sm:text-base min-[901px]:mr-4"
+          className="mr-auto flex items-center gap-1.5 text-[15px] font-semibold break-keep text-white sm:text-base min-[901px]:mr-4"
         >
-          <MapPin aria-hidden size={16} />
-          {index === 1 ? "경기 안성 캠퍼스 · LS미래원" : "서울 성수 캠퍼스"}
+          <MapPin aria-hidden size={16} className="shrink-0" />
+          {index === 1
+            ? "경기 안성 캠퍼스 · LS미래원(LS그룹 연수원)"
+            : "서울 성수 캠퍼스 · 스페이스에이드 성수지점"}
         </p>
         <div className="flex gap-2">
           <Button

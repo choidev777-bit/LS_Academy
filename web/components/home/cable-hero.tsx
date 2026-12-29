@@ -1000,9 +1000,12 @@ export function CableHero() {
 
           <div className="mt-5 flex flex-col items-center gap-3 sm:mt-7 sm:gap-4">
             <h1 className="ls-hero-title">LS ACE Academy</h1>
-            <p className="ls-hero-subtitle">
-              제조 데이터 분석부터 AI Agent 개발까지
-            </p>
+            <div className="flex flex-col items-center gap-1.5 sm:gap-2">
+              <p className="ls-hero-subtitle">
+                LS그룹이 주도하는 실무 중심 AI 인재 양성 과정
+              </p>
+              <p className="ls-hero-lead">데이터 분석부터 AI Agent 개발까지</p>
+            </div>
           </div>
 
           <div className="mt-8 grid w-full max-w-[320px] grid-cols-2 gap-2.5 sm:mt-10 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">

@@ -392,12 +392,12 @@ export function CampusParallaxSection() {
         </svg>
 
         {/* TOP CENTER EDITORIAL HEADER OVERLAY */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-40 mx-auto flex max-w-[1710px] flex-col items-center px-[var(--edge)] pt-9 text-center xl:pt-11">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-40 mx-auto flex max-w-[1710px] flex-col items-center px-[var(--edge)] pt-14 text-center xl:pt-16">
           <h2
             id="campus-journey-heading"
             className="font-sans text-[clamp(34px,3.6vw,54px)] leading-[1.15] font-semibold tracking-[-0.025em] text-white drop-shadow-[0_4px_20px_rgba(3,10,28,0.65)]"
           >
-            정규교과는 성수에서, 팀 프로젝트는 LS미래원에서
+            AI 전문 교육부터 LS 현업 프로젝트까지
           </h2>
         </div>
 
@@ -472,7 +472,7 @@ export function CampusParallaxSection() {
       <div className="flex flex-col lg:hidden">
         <div className="border-b border-white/10 bg-[#050A17] px-[var(--edge)] py-8 sm:py-10">
           <h2 className="font-sans text-[24px] leading-snug font-semibold tracking-[-0.02em] break-keep text-white sm:text-4xl">
-            정규교과는 성수에서, 팀 프로젝트는 LS미래원에서
+            AI 전문 교육부터 LS 현업 프로젝트까지
           </h2>
         </div>
 

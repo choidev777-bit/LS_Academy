@@ -10,6 +10,7 @@ import {
   MirrorRound,
 } from "lucide-react"
 import {
+  BENEFIT_FEATURED_RECRUITMENT,
   BENEFIT_HIGHLIGHTS,
   BENEFITS_PROGRAMS,
   CAREER_PREP_ITEMS,
@@ -30,7 +31,7 @@ import {
 export const metadata: Metadata = {
   title: "교육혜택",
   description:
-    "LS ACE Academy 서류 전형 가산점·장학금·LS미래원 숙식·LS 현직자 교육·공채 면접 특강 및 취업 멘토링 안내",
+    "LS ACE Academy 서류 전형 가산점·장학금·LS미래원 숙식·LS그룹 현직자 교육·공채 면접 특강 및 취업 멘토링 안내",
 }
 
 const BENEFIT_ICONS = [BookOpen, Coffee, Mic] as const
@@ -40,17 +41,17 @@ const mentoringStages = [
   {
     code: "01",
     title: "프로젝트 기획",
-    text: "제조 현장의 업무 프로세스와 요구사항을 분석하고\n멘토와 함께 문제 정의 및 프로젝트 방향을 설정합니다",
+    text: "기업의 업무 프로세스와 현업 요구사항을 분석하고\n멘토와 함께 해결해야 할 문제와 프로젝트 방향을 설정합니다",
   },
   {
     code: "02",
     title: "중간 점검 및 고도화",
-    text: "AI 서비스의 구현 과정과 기술적 문제를 점검하고\n멘토의 피드백을 반영해 기능과 사용성을 개선합니다",
+    text: "AI 서비스 구현 과정에서 발생하는 기술적 문제를 점검하고\n멘토의 피드백을 반영해 서비스 기능과 사용성을 개선합니다",
   },
   {
     code: "03",
     title: "최종 발표 및 평가",
-    text: "완성한 AI 서비스를 직접 발표하고 시연하며\n서비스 완성도와 업무 개선 효과를 평가받습니다",
+    text: "완성한 AI 서비스를 직접 발표하고 시연하며\n현직자로부터 서비스 완성도와 업무 개선 효과를 평가받습니다",
   },
 ] as const
 
@@ -79,42 +80,85 @@ export default function BenefitsPage() {
 
       {/* 01 · 핵심 교육 혜택 */}
       <Section id="highlights" kicker="01" title="교육 혜택">
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {BENEFIT_HIGHLIGHTS.map((item, index) => (
-            <li
-              key={item.title}
-              className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-5 sm:p-7 lg:p-8"
-            >
-              <div
-                aria-hidden="true"
-                className={`pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent ${
-                  index === 0 ? "via-primary/80" : "via-[#9FC7FF]/55"
-                } to-transparent`}
-              />
-              <div
-                aria-hidden="true"
-                className={`pointer-events-none absolute -top-20 -right-20 size-44 rounded-full blur-3xl ${
-                  index === 0 ? "bg-primary/15" : "bg-[#9FC7FF]/8"
-                }`}
-              />
-              <div className="relative flex flex-col gap-3 sm:gap-4">
-                <span className="inline-flex w-fit items-center rounded-full border border-primary/35 bg-primary/12 px-3 py-0.5 text-[13.5px] font-semibold text-[#9FC7FF] sm:px-3.5 sm:py-1 sm:text-[14.5px]">
-                  {item.category}
+        <div className="flex flex-col gap-4 sm:gap-5">
+          {/* 상단 강조 카드: 서류 전형 가산점 */}
+          <article className="relative overflow-hidden rounded-2xl border border-primary/45 bg-gradient-to-br from-primary/14 via-card to-card p-6 shadow-[0_0_40px_-18px_rgba(44,76,253,0.45)] sm:p-8 lg:p-10">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/85 to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-primary/18 blur-3xl"
+            />
+
+            <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+              <div className="flex flex-col gap-3 sm:gap-4">
+                <span className="inline-flex w-fit items-center rounded-full border border-primary/45 bg-primary/15 px-3.5 py-1 text-[13.5px] font-semibold text-primary sm:text-[15px] dark:text-[#B5D2FF]">
+                  {BENEFIT_FEATURED_RECRUITMENT.category}
                 </span>
-                <h3 className="font-sans text-[24px] leading-tight font-bold tracking-[-0.03em] break-keep text-foreground sm:text-[28px] lg:text-[26px] xl:text-[30px] 2xl:text-[34px]">
-                  {item.title}
+                <h3 className="font-sans text-[26px] leading-tight font-bold tracking-[-0.03em] break-keep text-foreground sm:text-[34px] lg:text-[38px]">
+                  {BENEFIT_FEATURED_RECRUITMENT.title}
                 </h3>
+                <p className="text-[16px] leading-relaxed font-medium break-keep text-ink-secondary sm:text-[19px] lg:text-[21px]">
+                  {BENEFIT_FEATURED_RECRUITMENT.subtitle}
+                </p>
               </div>
-              <p className="relative mt-3.5 text-[15px] leading-[1.6] break-keep text-muted-foreground sm:mt-5 sm:text-[17.5px] sm:whitespace-pre-line xl:text-[18.5px]">
-                {item.description}
-              </p>
-            </li>
-          ))}
-        </ul>
+
+              <ul
+                aria-label="서류전형 가산점 적용 LS그룹 계열사"
+                className="flex flex-wrap gap-2 sm:gap-2.5 lg:max-w-[540px] lg:justify-end"
+              >
+                {BENEFIT_FEATURED_RECRUITMENT.companies.map((company) => (
+                  <li
+                    key={company}
+                    className="inline-flex items-center rounded-lg border border-primary/35 bg-background/75 px-3.5 py-2 font-sans text-[15px] font-semibold tracking-[-0.015em] text-foreground sm:px-4 sm:py-2.5 sm:text-[17px] dark:border-[#5E86FF]/40 dark:bg-[#0B1736]/80 dark:text-[#E6F0FF]"
+                  >
+                    {company}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <p className="relative mt-5 border-t border-border/70 pt-4 text-[13.5px] leading-relaxed break-keep text-muted-foreground sm:mt-6 sm:pt-5 sm:text-[15px]">
+              {BENEFIT_FEATURED_RECRUITMENT.note}
+            </p>
+          </article>
+
+          {/* 하단 3칸 교육 혜택 카드 */}
+          <ul className="grid gap-4 md:grid-cols-3 md:gap-5">
+            {BENEFIT_HIGHLIGHTS.map((item) => (
+              <li
+                key={item.title}
+                className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-5 sm:p-7 lg:p-8"
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#9FC7FF]/55 to-transparent"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-20 -right-20 size-44 rounded-full bg-[#9FC7FF]/8 blur-3xl"
+                />
+                <div className="relative flex flex-col gap-3 sm:gap-4">
+                  <span className="inline-flex w-fit items-center rounded-full border border-primary/35 bg-primary/12 px-3 py-0.5 text-[13.5px] font-semibold text-primary sm:px-3.5 sm:py-1 sm:text-[14.5px] dark:text-[#9FC7FF]">
+                    {item.category}
+                  </span>
+                  <h3 className="font-sans text-[24px] leading-tight font-bold tracking-[-0.03em] break-keep text-foreground sm:text-[28px] xl:text-[32px]">
+                    {item.title}
+                  </h3>
+                </div>
+                <p className="relative mt-3.5 text-[15px] leading-[1.6] break-keep text-muted-foreground sm:mt-5 sm:text-[17.5px] sm:whitespace-pre-line xl:text-[18.5px]">
+                  {item.description}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Section>
 
-      {/* 02 · LS 현직자와 함께하는 교육 + 팀 프로젝트 멘토링 */}
-      <Section id="programs" kicker="02" title="LS 현직자와 함께하는 교육">
+      {/* 02 · LS그룹 현직자와 함께하는 교육 + 팀 프로젝트 멘토링 */}
+      <Section id="programs" kicker="02" title="LS그룹 현직자와 함께하는 교육">
         <ItemGroup className="gap-0 border-y border-border">
           {BENEFITS_PROGRAMS.slice(0, 3).map((item, idx) => {
             const Icon = BENEFIT_ICONS[idx]

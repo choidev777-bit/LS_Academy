@@ -65,9 +65,9 @@ export const ROADMAP_PROJECTS = [
   {
     code: "1차",
     track: "직무 단위 AX 프로젝트",
-    title: "제조 AI 서비스 개발 프로젝트(1차)",
+    title: "직무 특화 AI 서비스 개발 프로젝트",
     summary:
-      "현장 사용자의 반복 업무와 개선 요구사항을 분석해\n직무 특화 AI 서비스를 직접 구현하고 검증합니다",
+      "현업의 업무 프로세스와 개선 요구사항을 분석하고\n직무별 업무 효율을 높이는 AI 서비스를 설계·구현·검증합니다",
   },
   {
     code: "2차",
@@ -82,50 +82,50 @@ export const CORE_SUBJECTS = [
   {
     code: "01",
     hours: "4시간",
-    track: "제조 도메인",
-    title: "제조업의 이해",
+    track: "도메인 이해",
+    title: "LS그룹 사업과 현업의 이해",
     summary:
-      "전선·전력기기·에너지 등 제조업의\n업무 흐름과 데이터 구조를 이해합니다",
+      "LS그룹의 주요 사업과 업무 프로세스를 이해하고\n기업의 AI 전환 사례를 학습합니다",
   },
   {
     code: "02",
     hours: "80시간",
     track: "데이터 엔지니어링",
-    title: "Python 기반 제조 데이터 엔지니어링",
+    title: "Python 기반 데이터 엔지니어링",
     summary:
-      "Python과 SQL로 제조 데이터를 처리하고\n재현 가능한 파이프라인을 구축합니다",
+      "Python과 SQL을 활용해 데이터를 수집·가공·분석하고\n데이터 파이프라인을 구축합니다",
   },
   {
     code: "03",
     hours: "88시간",
     track: "분석 · 모델링",
-    title: "제조 특화 AI 모델링",
+    title: "실무 중심 모델링",
     summary:
-      "공정·품질·설비 데이터로 불량을 예측하고\n센서·이미지로 이상 탐지를 실습합니다",
+      "머신러닝과 딥러닝을 기반으로 산업 데이터 분석 및 예측 모델을 구축하고 센서·이미지 기반 이상 탐지를 실습합니다",
   },
   {
     code: "04",
     hours: "88시간",
     track: "생성형 AI",
-    title: "제조 특화 LLM·AI Agent 설계 및 구현",
+    title: "LLM·AI Agent 설계 및 구현",
     summary:
-      "프롬프트·컨텍스트 등 AI 기술을 익히고\nLLM·RAG·Agent 자동화를 구현합니다",
+      "LLM, RAG, MCP와 Agent 엔지니어링 기술을 학습하고, 기업의 업무 자동화를 위한 AI Agent 서비스를 개발합니다",
   },
   {
     code: "05",
+    hours: "80시간",
+    track: "AI 인프라 · 운영",
+    title: "AI 인프라 구축 및 운영",
+    summary:
+      "AI 서비스 배포 환경을 구축하고\n운영 모니터링 및 권한 관리 등 실무 기술을 익힙니다",
+  },
+  {
+    code: "06",
     hours: "24시간",
     track: "서비스 인터페이스",
     title: "AI 서비스 UI/UX 설계 및 구현",
     summary:
-      "현장 업무 흐름에 맞춰 화면을 설계하고\n대시보드에 AI 모델·에이전트를 연동합니다",
-  },
-  {
-    code: "06",
-    hours: "80시간",
-    track: "AI 인프라 · 운영",
-    title: "제조 특화 AI 인프라 구축 및 운영",
-    summary:
-      "제조 모사 환경에 AI 서비스를 배포하고\n운영 모니터링과 권한 관리를 실습합니다",
+      "사용자 중심의 화면을 설계하고\nAI 모델과 AI Agent를 연동한 서비스를 완성합니다",
   },
 ] as const
 
@@ -164,7 +164,8 @@ export const COHORT_SUMMARY = {
   startDate: "2027년 2월 11일",
   period: "2027.02.11 ~ 2027.05.28",
   totalHours: "560시간",
-  campuses: "정규교과 서울 성수 캠퍼스 · 프로젝트 LS미래원(경기 안성)",
+  campuses:
+    "정규교과 서울 성수 캠퍼스(스페이스에이드 성수지점) · 프로젝트 경기 안성 캠퍼스 LS미래원(LS그룹 연수원)",
 } as const
 
 export interface CampusSceneData {
@@ -187,11 +188,11 @@ export const CAMPUS_SCENES: readonly CampusSceneData[] = [
   {
     id: "seongsu",
     displayWord: "서울 성수 캠퍼스",
-    title: "정규교과 집중 훈련",
+    title: "AI 실무 집중 교육",
     hours: "364시간",
     venue: "스페이스에이드 성수지점",
     summary:
-      "개인 노트북·모니터가 제공되는 환경에서\n6개 핵심 과목과 취업 코칭을 전일제로 이수합니다",
+      "6개 핵심 과목으로 AI 서비스 개발의 전 과정을 배웁니다\n개인 노트북·모니터와 취업 코칭을 제공합니다",
     layers: {
       bg: "/assets/campus/seongsu-v3-bg.webp",
       fg: "/assets/campus/seongsu-v3-fg.webp",
@@ -206,7 +207,7 @@ export const CAMPUS_SCENES: readonly CampusSceneData[] = [
     hours: "176시간",
     venue: "LS미래원(LS그룹 연수원)",
     summary:
-      "제조 현업 과제를 팀 단위로 설계·구현하고\nLS 현직자 피드백으로 완성도를 높입니다",
+      "LS그룹의 현업 과제를 기반으로 AI 서비스를 구현하고\n현직자 멘토링과 평가를 통해 실무 역량을 키웁니다",
     layers: {
       bg: "/assets/campus/miraewon-v2-bg.webp",
       mid: "/assets/campus/miraewon-v2-mid.webp",
@@ -284,7 +285,7 @@ export const CURRICULUM_REGULAR_SUBJECTS = [
   },
   {
     code: "03",
-    title: "제조 특화 AI 모델링",
+    title: "제조 특화 모델링",
     summary:
       "공정·품질·설비 데이터를 활용한 머신러닝 기반 불량 예측부터\n설비 센서 데이터 이상 탐지와 제품 이미지 불량 검출까지\n제조산업에 특화된 AI 모델링 기술을 학습합니다",
     topics: [
@@ -489,35 +490,52 @@ export const PROGRAM_OPERATION_ITEMS = [
   },
 ] as const
 
-export const SELECTION_STEPS = [
-  { code: "01", title: "온라인 지원", meta: null },
-  { code: "02", title: "서류 심사", meta: null },
-  { code: "03", title: "기초역량 진단", meta: null },
-  { code: "04", title: "비대면 면접", meta: null },
-  { code: "05", title: "최종 선발", meta: null },
-  { code: "06", title: "개강", meta: null },
+export interface SelectionStep {
+  code: string
+  title: string
+  /** KST 기준 해당 단계 시작일 (YYYY-MM-DD). 미정이면 null */
+  startDate: string | null
+  meta: string | null
+}
+
+export const SELECTION_STEPS: readonly SelectionStep[] = [
+  { code: "01", title: "온라인 지원", startDate: "2026-12-30", meta: null },
+  { code: "02", title: "서류 심사", startDate: null, meta: null },
+  { code: "03", title: "기초역량 진단", startDate: null, meta: null },
+  { code: "04", title: "비대면 면접", startDate: null, meta: null },
+  { code: "05", title: "최종 선발", startDate: null, meta: null },
+  { code: "06", title: "개강", startDate: "2027-02-11", meta: null },
 ] as const
+
+export const BENEFIT_FEATURED_RECRUITMENT = {
+  category: "채용",
+  title: "서류 전형 가산점",
+  subtitle: "우수 훈련생 대상, LS그룹 5개 계열사 지원 시 적용",
+  companies: [
+    "LS전선",
+    "LS ELECTRIC",
+    "LS MnM",
+    "LS엠트론",
+    "LS ITC",
+  ] as const,
+  note: "※ 1기 기준이며 대상 기업 및 가산점 혜택은 기수별로 상이할 수 있습니다",
+} as const
 
 export const BENEFIT_HIGHLIGHTS = [
   {
-    category: "채용",
-    title: "서류 전형 가산점",
-    description: "LS그룹 계열사 지원 시 적용",
-  },
-  {
     category: "최우수 장학금",
-    title: "100만원",
+    title: "100만 원",
     description: "최우수 수료생 대상",
   },
   {
     category: "훈련장학금",
-    title: "매월 최대 30만원",
-    description: "훈련 기간 동안 지원",
+    title: "매월 최대 30만 원",
+    description: "지급 요건 충족 시 훈련 기간 동안 지원",
   },
   {
     category: "생활",
     title: "숙식 제공",
-    description: "팀 프로젝트 기간 LS미래원",
+    description: "팀 프로젝트 기간\n경기 안성 캠퍼스(LS미래원) 내 숙식 지원",
   },
 ] as const
 
@@ -545,21 +563,21 @@ export const CAREER_PREP_ITEMS = [
   },
   {
     code: "02",
-    title: "실전 모의면접",
+    title: "실전 모의 면접",
     description:
-      "인성·직무 모의면접을 통해 실전 대응력을 높이고\n답변 내용과 전달 방식에 대한 맞춤형 피드백을 받습니다",
+      "인성·직무 모의 면접을 통해 실전 대응력을 높이고\n답변 내용과 전달 방식에 대한 맞춤형 피드백을 받습니다",
   },
   {
     code: "03",
-    title: "퍼스널컬러·헤어·메이크업",
+    title: "퍼스널 컬러·헤어·메이크업",
     description:
-      "개인별 퍼스널컬러 진단과 헤어·메이크업 컨설팅을 통해\n자신에게 어울리는 전문적인 면접 이미지를 완성합니다",
+      "개인별 퍼스널 컬러 진단과 헤어·메이크업 컨설팅을 통해\n자신에게 어울리는 전문적인 면접 이미지를 완성합니다",
   },
   {
     code: "04",
     title: "현직자 취업 멘토링",
     description:
-      "희망 직무에 필요한 역량과 취업 준비 현황을 점검하고\n현직자의 실무 경험을 바탕으로 구체적인 취업 전략을 수립합니다",
+      "희망 직무에 필요한 역량과 취업 준비 현황을 점검하고\n현직자의 실무 경험을 바탕으로 맞춤형 취업 전략을 수립합니다",
   },
 ] as const
 
@@ -568,24 +586,24 @@ export const BENEFITS_PROGRAMS = [
     code: "01",
     title: "현직자 참여 강의",
     description:
-      "LS 현직자가 정규 기술 교과에 직접 참여해\n제조 현장의 실무 사례와 업무 노하우를 공유합니다",
+      "LS그룹 현직자가 정규 기술 교과에 직접 참여해\n기업의 AI 활용 사례와 실무 노하우를 공유합니다",
   },
   {
     code: "02",
     title: "원데이 커피챗",
     description:
-      "LS 현직자와 직접 만나\n직무 탐색과 커리어 설계 및 취업 준비에 대한 조언을 얻습니다",
+      "LS그룹 현직자와 직접 만나\n직무 탐색·커리어 설계·취업 준비에 대한 실질적인 조언을 얻습니다",
   },
   {
     code: "03",
     title: "현직자 특강",
     description:
-      "제조산업의 AI 전환 사례를 살펴보고\n현업에서 요구하는 직무별 핵심 역량을 이해합니다",
+      "LS그룹의 AI 전환 사례와 산업별 AI 활용 동향을 살펴보고\n기업에서 요구하는 직무별 핵심 역량을 이해합니다",
   },
   {
     code: "04",
     title: "팀 프로젝트 멘토링",
     description:
-      "프로젝트 기획부터 최종 평가까지\nLS 현직자의 실무 경험과 강사진의 전문성을 바탕으로\n단계별 멘토링과 피드백을 제공합니다",
+      "프로젝트 기획부터 최종 평가까지\nLS그룹 현직자의 실무 경험과 강사진의 전문성을 바탕으로\n단계별 멘토링과 피드백을 제공합니다",
   },
 ] as const

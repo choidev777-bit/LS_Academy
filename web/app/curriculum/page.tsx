@@ -116,12 +116,23 @@ export default function CurriculumPage() {
       </div>
       <Section id="subjects" kicker="01" title="정규교과">
         <div className="grid gap-6 sm:gap-7 lg:grid-cols-[1fr_2.3fr]">
-          <div>
-            <p className="mb-2 flex items-center gap-2 text-[16px] text-ink-secondary sm:mb-3 sm:text-[19px]">
-              <MapPin size={18} className="shrink-0 sm:size-5" aria-hidden />
-              서울 성수 캠퍼스
-            </p>
-            <p className="text-[16px] text-muted-foreground sm:text-[19px]">
+          <div className="flex flex-col gap-1.5 sm:gap-2">
+            <div className="flex items-start gap-2">
+              <MapPin
+                size={18}
+                className="mt-1 shrink-0 text-ink-secondary sm:size-5"
+                aria-hidden
+              />
+              <div className="flex flex-col gap-0.5">
+                <p className="text-[16px] font-medium text-ink-secondary sm:text-[19px]">
+                  서울 성수 캠퍼스
+                </p>
+                <p className="text-[14.5px] text-muted-foreground sm:text-[16.5px]">
+                  스페이스에이드 성수지점
+                </p>
+              </div>
+            </div>
+            <p className="mt-1 text-[16px] text-muted-foreground sm:mt-1.5 sm:text-[19px]">
               6개 과목 · 364시간
             </p>
           </div>
@@ -166,9 +177,10 @@ export default function CurriculumPage() {
         </div>
       </Section>
       <Section id="projects" kicker="02" title="두 번의 팀 프로젝트">
-        <p className="mb-6 flex items-center gap-2 text-[16px] text-ink-secondary sm:mb-8 sm:text-[19px]">
+        <p className="mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-[16px] break-keep text-ink-secondary sm:mb-8 sm:text-[19px]">
           <MapPin size={18} className="shrink-0 sm:size-5" aria-hidden />
-          LS미래원(경기 안성) · 총 176시간
+          <span>경기 안성 캠퍼스 · LS미래원(LS그룹 연수원)</span>
+          <span className="text-muted-foreground">· 총 176시간</span>
         </p>
 
         {/* Mobile & Tablet Stacked Cards (< 1024px) */}
