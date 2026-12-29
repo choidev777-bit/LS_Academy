@@ -42,8 +42,8 @@ const subjects = [
   { hours: 80, icon: Database },
   { hours: 88, icon: ChartSpline },
   { hours: 88, icon: Bot },
-  { hours: 24, icon: PanelsTopLeft },
   { hours: 80, icon: Server },
+  { hours: 24, icon: PanelsTopLeft },
 ]
 const hours = [
   { label: "발대식", hours: 2, hue: "bg-foreground" },

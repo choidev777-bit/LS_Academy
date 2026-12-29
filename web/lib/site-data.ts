@@ -261,7 +261,7 @@ export const CURRICULUM_BREAKDOWN: readonly CurriculumBreakdownItem[] = [
 export const CURRICULUM_REGULAR_SUBJECTS = [
   {
     code: "01",
-    title: "제조업의 이해",
+    title: "LS그룹 사업과 현업의 이해",
     summary:
       "전선·전력기기·에너지 등 LS그룹의 주요 사업을 중심으로\n제조산업의 밸류체인과 현장 데이터의 특성을 이해하고\nAI 기반 제조 혁신과 디지털 전환의 흐름을 학습합니다",
     topics: [
@@ -272,7 +272,7 @@ export const CURRICULUM_REGULAR_SUBJECTS = [
   },
   {
     code: "02",
-    title: "Python 기반 제조 데이터 엔지니어링",
+    title: "Python 기반 데이터 엔지니어링",
     summary:
       "Python과 SQL을 활용해 제조 데이터를 수집·정제·분석하고\n데이터 정합성 검증부터 ETL 파이프라인 구축 및 자동화까지\n데이터 엔지니어링 전반의 실무 기술을 익힙니다",
     topics: [
@@ -285,7 +285,7 @@ export const CURRICULUM_REGULAR_SUBJECTS = [
   },
   {
     code: "03",
-    title: "제조 특화 모델링",
+    title: "실무 중심 모델링",
     summary:
       "공정·품질·설비 데이터를 활용한 머신러닝 기반 불량 예측부터\n설비 센서 데이터 이상 탐지와 제품 이미지 불량 검출까지\n제조산업에 특화된 AI 모델링 기술을 학습합니다",
     topics: [
@@ -298,7 +298,7 @@ export const CURRICULUM_REGULAR_SUBJECTS = [
   },
   {
     code: "04",
-    title: "제조 특화 LLM·AI Agent 설계 및 구현",
+    title: "LLM·AI Agent 설계 및 구현",
     summary:
       "LLM의 핵심 원리와 프롬프트·컨텍스트·에이전트 엔지니어링을 이해하고\nRAG 기반 제조 문서 질의응답부터 MCP 기반 업무 자동화까지\n제조 현장에 적용할 수 있는 AI Agent를 직접 구현합니다",
     topics: [
@@ -311,19 +311,7 @@ export const CURRICULUM_REGULAR_SUBJECTS = [
   },
   {
     code: "05",
-    title: "AI 서비스 UI/UX 설계 및 구현",
-    summary:
-      "제조 현장 사용자의 요구사항과 업무 프로세스를 분석하고\n바이브코딩을 활용한 웹 화면·대시보드 제작부터 AI 모델·Agent 연동까지\n사용자 중심의 AI 서비스를 완성합니다",
-    topics: [
-      "제조 현장 사용자 및 업무 프로세스 분석",
-      "서비스 기획 및 화면·대시보드 UI/UX 설계",
-      "바이브코딩 기반 웹 화면 및 대시보드 구현",
-      "AI 모델·Agent 연동 및 서비스 배포",
-    ],
-  },
-  {
-    code: "06",
-    title: "제조 특화 AI 인프라 구축 및 운영",
+    title: "AI 인프라 구축 및 운영",
     summary:
       "제조기업의 IT·OT망 구조와 AI 인프라 환경을 이해하고\n폐쇄망 모사 환경에서의 sLLM 구축부터 보안 관리 및 운영 모니터링까지\n현장에 필요한 AI 인프라 구축·운영 역량을 갖춥니다",
     topics: [
@@ -332,6 +320,18 @@ export const CURRICULUM_REGULAR_SUBJECTS = [
       "사용자·Agent 접근권한 설정 및 데이터 보안 관리",
       "AI 서비스 성능·비용·보안성 비교 평가",
       "이상탐지·불량검출 모델 배포·운영 모니터링 및 통합 운영 실습",
+    ],
+  },
+  {
+    code: "06",
+    title: "AI 서비스 UI/UX 설계 및 구현",
+    summary:
+      "제조 현장 사용자의 요구사항과 업무 프로세스를 분석하고\n바이브코딩을 활용한 웹 화면·대시보드 제작부터 AI 모델·Agent 연동까지\n사용자 중심의 AI 서비스를 완성합니다",
+    topics: [
+      "제조 현장 사용자 및 업무 프로세스 분석",
+      "서비스 기획 및 화면·대시보드 UI/UX 설계",
+      "바이브코딩 기반 웹 화면 및 대시보드 구현",
+      "AI 모델·Agent 연동 및 서비스 배포",
     ],
   },
 ] as const
@@ -604,6 +604,6 @@ export const BENEFITS_PROGRAMS = [
     code: "04",
     title: "팀 프로젝트 멘토링",
     description:
-      "프로젝트 기획부터 최종 평가까지\nLS그룹 현직자의 실무 경험과 강사진의 전문성을 바탕으로\n단계별 멘토링과 피드백을 제공합니다",
+      "프로젝트 기획부터 최종 평가까지 LS그룹 현직자와 강사진이\n단계별 멘토링과 실무 중심의 피드백을 제공합니다",
   },
 ] as const

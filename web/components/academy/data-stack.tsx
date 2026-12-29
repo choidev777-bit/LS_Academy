@@ -3,12 +3,12 @@ import styles from "./stack.module.css"
 const range = (n: number) => Array.from({ length: n }, (_, i) => i)
 
 const LAYERS = [
-  { code: "01", label: "제조업의 이해", cy: 414, highlight: false },
+  { code: "01", label: "LS 사업 · 현업 이해", cy: 414, highlight: false },
   { code: "02", label: "데이터 엔지니어링", cy: 368, highlight: false },
-  { code: "03", label: "제조 특화 모델링", cy: 322, highlight: false },
+  { code: "03", label: "실무 중심 모델링", cy: 322, highlight: false },
   { code: "04", label: "LLM · AI Agent", cy: 276, highlight: false },
-  { code: "05", label: "서비스 UI/UX", cy: 230, highlight: false },
-  { code: "06", label: "AI 인프라 · 운영", cy: 184, highlight: false },
+  { code: "05", label: "AI 인프라 · 운영", cy: 230, highlight: false },
+  { code: "06", label: "서비스 UI/UX", cy: 184, highlight: false },
   { code: "P1·2", label: "팀 프로젝트", cy: 138, highlight: true },
 ] as const
 
