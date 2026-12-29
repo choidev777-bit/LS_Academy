@@ -23,7 +23,7 @@ export function LsRoleSection() {
           <div className="flex flex-col items-start gap-4 sm:gap-6">
             <h2
               id="ls-role-heading"
-              className="font-heading text-[23px] leading-[1.28] font-semibold tracking-[-0.025em] break-keep text-foreground sm:text-[32px] sm:leading-[1.2] lg:text-[clamp(26px,2.35vw,40px)] lg:whitespace-nowrap"
+              className="font-heading text-[21.5px] leading-[1.28] font-semibold tracking-[-0.025em] break-keep text-foreground sm:text-[32px] sm:leading-[1.2] lg:text-[clamp(26px,2.35vw,40px)] lg:whitespace-nowrap"
             >
               LS그룹의 산업{"\u00A0"}전문성과
               <br className="sm:hidden" /> 현업{"\u00A0"}수요를 반영한

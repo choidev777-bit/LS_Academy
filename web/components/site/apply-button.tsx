@@ -59,9 +59,10 @@ export function ApplyButton({
     () => getRecruitmentPhase(),
     () => "before" as RecruitmentPhase
   )
-  const [noticePhase, setNoticePhase] = React.useState<
-    "before" | "after" | null
-  >(null)
+  const [dialogOpen, setDialogOpen] = React.useState(false)
+  const [noticePhase, setNoticePhase] = React.useState<"before" | "after">(
+    "before"
+  )
 
   const classes = getActionButtonClasses({ variant, compact, className })
 
@@ -76,6 +77,7 @@ export function ApplyButton({
       return
     }
     setNoticePhase(current)
+    setDialogOpen(true)
   }
 
   const handleAnchorClick: React.MouseEventHandler<HTMLAnchorElement> = (e) => {
@@ -83,6 +85,7 @@ export function ApplyButton({
     if (current !== "open") {
       e.preventDefault()
       setNoticePhase(current)
+      setDialogOpen(true)
     }
   }
 
@@ -110,15 +113,10 @@ export function ApplyButton({
         </button>
       )}
 
-      <Dialog.Root
-        open={noticePhase !== null}
-        onOpenChange={(open) => {
-          if (!open) setNoticePhase(null)
-        }}
-      >
+      <Dialog.Root open={dialogOpen} onOpenChange={setDialogOpen}>
         <Dialog.Portal>
           <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0" />
-          <Dialog.Popup className="fixed top-1/2 left-1/2 z-50 w-[min(92vw,440px)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-[#5E86FF]/45 bg-gradient-to-b from-[#0E1E4A] via-[#09122B] to-[#070D1F] p-6 text-white shadow-[0_24px_64px_-16px_rgba(4,10,28,0.85),0_0_40px_-16px_rgba(44,76,253,0.45)] transition duration-200 outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 sm:p-7">
+          <Dialog.Popup className="fixed top-1/2 left-1/2 z-50 w-[min(92vw,440px)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-[#5E86FF]/45 bg-gradient-to-b from-[#0E1E4A] via-[#09122B] to-[#070D1F] p-6 text-white shadow-[0_24px_64px_-16px_rgba(4,10,28,0.85),0_0_40px_-16px_rgba(44,76,253,0.45)] transition-opacity duration-150 outline-none data-ending-style:opacity-0 data-starting-style:opacity-0 sm:p-7">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#7AA6FF]/85 to-transparent"
@@ -130,7 +128,7 @@ export function ApplyButton({
 
             <Dialog.Close
               aria-label="닫기"
-              className="absolute top-4 right-4 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-white/65 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-[#7AA6FF] focus-visible:outline-none"
+              className="absolute top-4 right-4 z-10 inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-white/65 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-[#7AA6FF] focus-visible:outline-none"
             >
               <XIcon className="size-4.5" aria-hidden="true" />
             </Dialog.Close>

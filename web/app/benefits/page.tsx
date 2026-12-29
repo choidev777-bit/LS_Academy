@@ -70,9 +70,10 @@ export default function BenefitsPage() {
         }
         description={
           <>
-            LS그룹{"\u00A0"}현직자의 강의와 멘토링으로 실무{"\u00A0"}역량을 높이고
-            <br /> 장학·채용 혜택과 면접{"\u00A0"}특강으로
-            취업{"\u00A0"}경쟁력을 키웁니다
+            LS그룹{"\u00A0"}현직자의 강의와 멘토링으로
+            실무{"\u00A0"}역량을{"\u00A0"}높이고
+            <br className="hidden sm:block" /> 장학·채용 혜택과
+            면접{"\u00A0"}특강으로 취업{"\u00A0"}경쟁력을{"\u00A0"}키웁니다
           </>
         }
         visual={<Photo name="mentor" />}

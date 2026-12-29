@@ -536,9 +536,17 @@ export function CampusParallaxSection() {
                 <p className="font-sans text-[14.5px] font-medium text-[#9FC7FF] sm:text-[15.5px]">
                   {scene.venue}
                 </p>
-                <p className="type-body whitespace-pre-line text-white/90">
-                  {scene.summary}
-                </p>
+                {scene.id === "seongsu" ? (
+                  <div className="type-body flex flex-col gap-1.5 text-white/90">
+                    {scene.summary.split("\n").map((line) => (
+                      <p key={line}>{line}</p>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="type-body text-white/90 sm:whitespace-pre-line">
+                    {scene.summary}
+                  </p>
+                )}
               </div>
             </article>
           )

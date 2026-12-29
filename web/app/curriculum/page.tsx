@@ -68,9 +68,9 @@ export default function CurriculumPage() {
         }
         description={
           <>
-            6개 핵심{"\u00A0"}교과로 AI·데이터 실무{"\u00A0"}역량을 쌓고
-            <br /> LS{"\u00A0"}현장{"\u00A0"}연계 프로젝트로
-            문제{"\u00A0"}해결력을 키웁니다
+            6개 핵심{"\u00A0"}교과로 AI·데이터 실무{"\u00A0"}역량을{"\u00A0"}쌓고
+            <br className="hidden sm:block" /> LS{"\u00A0"}현장{"\u00A0"}연계
+            프로젝트로 문제{"\u00A0"}해결력을{"\u00A0"}키웁니다
           </>
         }
         visual={<DataStack />}
