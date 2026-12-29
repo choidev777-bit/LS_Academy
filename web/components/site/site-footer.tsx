@@ -1,6 +1,6 @@
 import Link from "next/link"
 
-import { NAV_ITEMS, PARTICIPATING_ORGS } from "@/lib/site-data"
+import { COMPANY_INFO, NAV_ITEMS, PARTICIPATING_ORGS } from "@/lib/site-data"
 import { LsLogo } from "@/components/site/brand-mark"
 
 export function SiteFooter() {
@@ -77,6 +77,55 @@ export function SiteFooter() {
               </ul>
             </div>
           </div>
+
+          {/* Company Information */}
+          <address className="mt-9 border-t border-border/80 pt-7 not-italic sm:mt-11 sm:pt-8">
+            <p className="text-[14.5px] font-semibold text-foreground sm:text-[15.5px]">
+              {COMPANY_INFO.name}
+            </p>
+
+            <div className="mt-2.5 flex flex-col gap-1.5 text-[13.5px] leading-relaxed text-muted-foreground sm:text-[14px]">
+              <p className="flex flex-wrap items-baseline gap-x-2">
+                <span className="font-medium text-subtle-foreground">주소</span>
+                <span className="break-keep">{COMPANY_INFO.address}</span>
+              </p>
+
+              <div className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-1">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="whitespace-nowrap">
+                    <span className="mr-1.5 font-medium text-subtle-foreground">
+                      TEL
+                    </span>
+                    <a
+                      href={`tel:${COMPANY_INFO.tel}`}
+                      className="tabular-nums transition-colors hover:text-foreground"
+                    >
+                      {COMPANY_INFO.tel}
+                    </a>
+                  </span>
+                  <span aria-hidden="true" className="h-3 w-px bg-border" />
+                  <span className="whitespace-nowrap">
+                    <span className="mr-1.5 font-medium text-subtle-foreground">
+                      FAX
+                    </span>
+                    <span className="tabular-nums">{COMPANY_INFO.fax}</span>
+                  </span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="hidden h-3 w-px bg-border sm:inline-block"
+                />
+                <span className="whitespace-nowrap">
+                  <span className="mr-1.5 font-medium text-subtle-foreground">
+                    사업자등록번호
+                  </span>
+                  <span className="tabular-nums">
+                    {COMPANY_INFO.businessNumber}
+                  </span>
+                </span>
+              </div>
+            </div>
+          </address>
         </div>
       </div>
     </footer>

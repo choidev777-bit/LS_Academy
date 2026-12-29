@@ -34,6 +34,14 @@ export const PARTICIPATING_ORGS = [
   },
 ] as const
 
+export const COMPANY_INFO = {
+  name: "㈜LS",
+  address: "서울특별시 용산구 한강대로 92 LS용산타워\u00A017~18층",
+  tel: "02-6342-1389",
+  fax: "02-6342-1390",
+  businessNumber: "116-81-19007",
+} as const
+
 export const TRAINING_METHODS = [
   {
     step: "01",
