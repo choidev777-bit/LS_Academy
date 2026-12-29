@@ -386,6 +386,14 @@ export const RECRUITMENT_LINKS = {
   inquiryUrl: "",
 } as const
 
+export const RECRUITMENT_WINDOW = {
+  /** 1기 지원 활성화 시작 시각 (KST 2026-12-30 00:00:00) */
+  startAt: "2026-12-30T00:00:00+09:00",
+  /** 1기 지원 활성화 종료 시각 (KST 2027-01-21 23:59:59.999) */
+  endAt: "2027-01-21T23:59:59.999+09:00",
+  displayPeriod: "2026.12.30 00:00 ~ 2027.01.21 23:59",
+} as const
+
 export const RECRUITMENT_STATES: Record<
   RecruitmentStatus,
   {

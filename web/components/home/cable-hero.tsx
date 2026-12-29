@@ -2,8 +2,9 @@
 
 import * as React from "react"
 
-import { COHORT_SUMMARY, RECRUITMENT_LINKS } from "@/lib/site-data"
+import { COHORT_SUMMARY } from "@/lib/site-data"
 import { ActionButton } from "@/components/site/action-button"
+import { ApplyButton } from "@/components/site/apply-button"
 
 const COMMON_GLSL = `#version 300 es
 precision highp float;
@@ -1013,12 +1014,7 @@ export function CableHero() {
           </div>
 
           <div className="mt-8 grid w-full max-w-[320px] grid-cols-2 gap-2.5 sm:mt-10 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
-            <ActionButton
-              label="지원하기"
-              href={RECRUITMENT_LINKS.applicationUrl}
-              external
-              className="w-full sm:w-auto"
-            />
+            <ApplyButton label="지원하기" className="w-full sm:w-auto" />
             <ActionButton
               label="과정안내"
               href="/program"

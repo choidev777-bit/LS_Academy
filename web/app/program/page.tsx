@@ -16,6 +16,7 @@ import {
   RECRUITMENT_STATES,
 } from "@/lib/site-data"
 import { ActionButton } from "@/components/site/action-button"
+import { ApplyButton } from "@/components/site/apply-button"
 import { Hero, Section } from "@/components/academy/layout"
 import styles from "@/components/academy/academy.module.css"
 import { Campuses } from "./campuses"
@@ -56,7 +57,11 @@ export default function ProgramPage() {
         }
         visual={<Campuses />}
       >
-        {url && <ActionButton label={state.ctaLabel} href={url} external />}
+        {status === "open" ? (
+          <ApplyButton label={state.ctaLabel} />
+        ) : (
+          url && <ActionButton label={state.ctaLabel} href={url} external />
+        )}
       </Hero>
 
       <div className={styles.frame}>
