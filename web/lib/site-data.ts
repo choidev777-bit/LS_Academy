@@ -162,7 +162,7 @@ export const COHORT_SUMMARY = {
   recruitmentPeriod: "12/30 - 1/21",
   capacity: "40명",
   startDate: "2027년 2월 11일",
-  period: "2027.02.11 ~ 2027.05.28",
+  period: "2027. 2. 11. ~ 2027. 5. 28.",
   totalHours: "560시간",
   campuses:
     "정규교과 서울 성수 캠퍼스(스페이스에이드 성수지점) · 프로젝트 경기 안성 캠퍼스 LS미래원(LS그룹 연수원)",
@@ -434,7 +434,7 @@ export const RECRUITMENT_STATES: Record<
 export const PROGRAM_SPECS = [
   { label: "교육 과정명", value: "LS ACE Academy (K-디지털 트레이닝)" },
   { label: "기수 · 정원", value: "1기 · 40명", mono: true },
-  { label: "교육 기간", value: "2027.02.11 ~ 2027.05.28", mono: true },
+  { label: "교육 기간", value: "2027. 2. 11. ~ 2027. 5. 28.", mono: true },
   {
     label: "수업 시간 · 방식",
     value: "평일 09:00~18:00 · 전일제 오프라인 교육",

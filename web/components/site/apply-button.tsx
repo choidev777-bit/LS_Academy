@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Dialog } from "@base-ui/react/dialog"
-import { CalendarClockIcon, CalendarX2Icon, XIcon } from "lucide-react"
+import { XIcon } from "lucide-react"
 
 import { RECRUITMENT_LINKS, RECRUITMENT_WINDOW } from "@/lib/site-data"
 import { getActionButtonClasses } from "@/components/site/action-button"
@@ -116,7 +116,7 @@ export function ApplyButton({
       <Dialog.Root open={dialogOpen} onOpenChange={setDialogOpen}>
         <Dialog.Portal>
           <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0" />
-          <Dialog.Popup className="fixed top-1/2 left-1/2 z-50 w-[min(92vw,440px)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-[#5E86FF]/45 bg-gradient-to-b from-[#0E1E4A] via-[#09122B] to-[#070D1F] p-6 text-white shadow-[0_24px_64px_-16px_rgba(4,10,28,0.85),0_0_40px_-16px_rgba(44,76,253,0.45)] transition-opacity duration-150 outline-none data-ending-style:opacity-0 data-starting-style:opacity-0 sm:p-7">
+          <Dialog.Popup className="fixed top-1/2 left-1/2 z-50 w-[min(92vw,468px)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-[#5E86FF]/45 bg-gradient-to-b from-[#0E1E4A] via-[#09122B] to-[#070D1F] p-6 text-white shadow-[0_24px_64px_-16px_rgba(4,10,28,0.85),0_0_40px_-16px_rgba(44,76,253,0.45)] transition-opacity duration-150 outline-none data-ending-style:opacity-0 data-starting-style:opacity-0 sm:p-7">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#7AA6FF]/85 to-transparent"
@@ -133,27 +133,14 @@ export function ApplyButton({
               <XIcon className="size-4.5" aria-hidden="true" />
             </Dialog.Close>
 
-            <div className="relative flex flex-col items-start gap-4">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-[#5E86FF]/45 bg-[#122458]/90 text-[#9FC7FF] shadow-[0_0_24px_-6px_rgba(44,76,253,0.65)]">
-                  {isBefore ? (
-                    <CalendarClockIcon className="size-5.5" aria-hidden="true" />
-                  ) : (
-                    <CalendarX2Icon className="size-5.5" aria-hidden="true" />
-                  )}
-                </span>
-                <span className="inline-flex items-center rounded-full border border-[#5E86FF]/40 bg-[#2C4CFD]/18 px-3 py-1 font-sans text-[13px] font-semibold text-[#B5D2FF]">
-                  1기 모집 안내
-                </span>
-              </div>
-
+            <div className="relative flex flex-col gap-5">
               <div className="flex flex-col gap-2">
-                <Dialog.Title className="font-sans text-[21px] leading-snug font-bold tracking-[-0.025em] break-keep text-white sm:text-[23px]">
+                <Dialog.Title className="pr-8 font-sans text-[18px] leading-snug font-bold tracking-[-0.025em] break-keep text-white sm:text-[20px] sm:whitespace-nowrap">
                   {isBefore
                     ? "1기 지원 접수가 아직 시작되지 않았습니다"
                     : "LS ACE Academy 1기 모집이 마감되었습니다"}
                 </Dialog.Title>
-                <Dialog.Description className="font-sans text-[15px] leading-relaxed break-keep text-[#CFE1FF]/85 sm:text-[16px]">
+                <Dialog.Description className="font-sans text-[14px] leading-relaxed break-keep text-[#CFE1FF]/85 sm:text-[15px] sm:whitespace-nowrap">
                   {isBefore ? (
                     <>
                       2026년 12월 30일(수) 00시부터{" "}
@@ -161,26 +148,25 @@ export function ApplyButton({
                     </>
                   ) : (
                     <>
-                      1기 모집 기간이 종료되었습니다.
-                      <br />
-                      많은 관심과 지원에 감사드립니다.
+                      1기 모집 기간이 종료되었습니다. 많은 관심과 지원에
+                      감사드립니다.
                     </>
                   )}
                 </Dialog.Description>
               </div>
 
-              <div className="w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 text-[13.5px] sm:text-[14.5px]">
-                <span className="block font-medium text-[#9FC7FF]">
-                  1기 모집 기간
-                </span>
-                <span className="mt-0.5 block font-sans font-semibold tracking-[-0.01em] text-white tabular-nums">
+              <div className="flex flex-col gap-1 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3.5 text-[13.5px] sm:text-[14.5px]">
+                <span className="font-medium text-[#9FC7FF]">1기 모집 기간</span>
+                <span className="font-sans font-semibold tracking-[-0.01em] text-white tabular-nums">
                   {RECRUITMENT_WINDOW.displayPeriod}
                 </span>
               </div>
 
-              <Dialog.Close className="mt-1 inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-primary font-sans text-[15.5px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(44,76,253,0.7)] transition-colors hover:bg-[#3A59FF] focus-visible:ring-2 focus-visible:ring-[#7AA6FF] focus-visible:outline-none">
-                확인
-              </Dialog.Close>
+              <div className="flex justify-center">
+                <Dialog.Close className="inline-flex h-10.5 min-w-[116px] cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-primary px-7 font-sans text-[15px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(44,76,253,0.7)] transition-colors hover:bg-[#3A59FF] focus-visible:ring-2 focus-visible:ring-[#7AA6FF] focus-visible:outline-none">
+                  확인
+                </Dialog.Close>
+              </div>
             </div>
           </Dialog.Popup>
         </Dialog.Portal>
