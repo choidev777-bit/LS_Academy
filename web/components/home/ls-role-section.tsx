@@ -23,21 +23,24 @@ export function LsRoleSection() {
           <div className="flex flex-col items-start gap-4 sm:gap-6">
             <h2
               id="ls-role-heading"
-              className="font-heading text-[24px] leading-[1.24] font-semibold tracking-[-0.025em] break-keep text-foreground sm:text-[32px] sm:leading-[1.2] lg:text-[clamp(26px,2.35vw,40px)] lg:whitespace-nowrap"
+              className="font-heading text-[23px] leading-[1.28] font-semibold tracking-[-0.025em] break-keep text-foreground sm:text-[32px] sm:leading-[1.2] lg:text-[clamp(26px,2.35vw,40px)] lg:whitespace-nowrap"
             >
-              LS그룹의 산업 전문성과 현업 수요를 반영한 AI 교육과정
+              LS그룹의 산업{"\u00A0"}전문성과
+              <br className="sm:hidden" /> 현업{"\u00A0"}수요를 반영한
+              AI{"\u00A0"}교육과정
             </h2>
             <div className="flex flex-col gap-3 font-sans text-[15.5px] leading-[1.68] tracking-[-0.015em] break-keep text-ink-secondary sm:gap-4 sm:text-[18.5px] sm:leading-[1.7] xl:text-[20px]">
               <p>
-                LS그룹은 전선·전력기기·에너지·자동화·소재 등
-                <br className="hidden sm:block" /> 다양한 산업 분야에서 기술
-                역량과 현장 경험을 축적해 왔습니다
+                LS그룹은 전선·전력기기·에너지·자동화·소재{"\u00A0"}등
+                <br className="hidden sm:block" /> 다양한 산업{"\u00A0"}분야에서
+                기술{"\u00A0"}역량과 현장{"\u00A0"}경험을 축적해{"\u00A0"}왔습니다
               </p>
               <p>
-                계열사의 데이터 활용 사례와 현업부서가 요구하는 직무 역량을
-                교육과정에 담아
-                <br className="hidden sm:block" /> 현업의 문제를 해결하고 AI
-                전환을 이끌어갈 실무형 인재를 양성합니다
+                계열사의 데이터{"\u00A0"}활용 사례와 현업부서가 요구하는
+                직무{"\u00A0"}역량을 교육과정에{"\u00A0"}담아
+                <br className="hidden sm:block" /> 현업의{"\u00A0"}문제를
+                해결하고 AI{"\u00A0"}전환을 이끌어갈 실무형{"\u00A0"}인재를
+                양성합니다
               </p>
             </div>
           </div>

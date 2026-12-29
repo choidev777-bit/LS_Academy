@@ -1002,9 +1002,13 @@ export function CableHero() {
             <h1 className="ls-hero-title">LS ACE Academy</h1>
             <div className="flex flex-col items-center gap-1.5 sm:gap-2">
               <p className="ls-hero-subtitle">
-                LS그룹이 주도하는 실무 중심 AI 인재 양성 과정
+                LS그룹이 주도하는
+                <br className="sm:hidden" />{" "}
+                실무{"\u00A0"}중심 AI{"\u00A0"}인재 양성{"\u00A0"}과정
               </p>
-              <p className="ls-hero-lead">데이터 분석부터 AI Agent 개발까지</p>
+              <p className="ls-hero-lead">
+                데이터{"\u00A0"}분석부터 AI{"\u00A0"}Agent 개발까지
+              </p>
             </div>
           </div>
 

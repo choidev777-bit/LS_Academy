@@ -61,16 +61,16 @@ export default function CurriculumPage() {
         label="커리큘럼"
         title={
           <>
-            제조 데이터 분석부터
+            제조{"\u00A0"}데이터 분석부터
             <br />
-            AI 서비스 구현까지
+            AI{"\u00A0"}서비스 구현까지
           </>
         }
         description={
           <>
-            6개 핵심 교과로 AI·데이터 실무 역량을 쌓고
-            <br className="hidden sm:block" /> LS 현장 연계 프로젝트로 문제
-            해결력을 키웁니다
+            6개 핵심{"\u00A0"}교과로 AI·데이터 실무{"\u00A0"}역량을 쌓고
+            <br /> LS{"\u00A0"}현장{"\u00A0"}연계 프로젝트로
+            문제{"\u00A0"}해결력을 키웁니다
           </>
         }
         visual={<DataStack />}
@@ -153,7 +153,7 @@ export default function CurriculumPage() {
                       aria-hidden
                       className="hidden size-6 shrink-0 text-ink-secondary sm:block"
                     />
-                    <span className="min-w-0 flex-1 text-[17px] leading-snug font-semibold tracking-tight break-keep sm:text-[25px]">
+                    <span className="min-w-0 flex-1 text-[16px] leading-snug font-semibold tracking-tight break-keep sm:text-[25px]">
                       {subject.title}
                     </span>
                     <span className="mt-0.5 shrink-0 text-[14px] font-normal whitespace-nowrap text-muted-foreground tabular-nums sm:mt-0 sm:text-[17px]">
@@ -176,12 +176,33 @@ export default function CurriculumPage() {
           </Accordion>
         </div>
       </Section>
-      <Section id="projects" kicker="02" title="두 번의 팀 프로젝트">
-        <p className="mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-[16px] break-keep text-ink-secondary sm:mb-8 sm:text-[19px]">
-          <MapPin size={18} className="shrink-0 sm:size-5" aria-hidden />
-          <span>경기 안성 캠퍼스 · LS미래원(LS그룹 연수원)</span>
-          <span className="text-muted-foreground">· 총 176시간</span>
-        </p>
+      <Section id="projects" kicker="02" title={"두 번의 팀\u00A0프로젝트"}>
+        <div className="mb-6 flex flex-col gap-1.5 sm:mb-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2.5 sm:gap-y-1">
+          <div className="flex items-start gap-2 text-[16px] text-ink-secondary sm:items-center sm:text-[19px]">
+            <MapPin
+              size={18}
+              className="mt-1 shrink-0 sm:mt-0 sm:size-5"
+              aria-hidden
+            />
+            <div className="flex flex-col gap-0.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2">
+              <span className="font-medium whitespace-nowrap sm:font-normal">
+                경기 안성 캠퍼스
+              </span>
+              <span aria-hidden className="hidden text-muted-foreground sm:inline">
+                ·
+              </span>
+              <span className="text-[14.5px] whitespace-nowrap text-muted-foreground sm:text-[19px] sm:text-ink-secondary">
+                LS미래원(LS그룹 연수원)
+              </span>
+            </div>
+          </div>
+          <span aria-hidden className="hidden text-muted-foreground sm:inline sm:text-[19px]">
+            ·
+          </span>
+          <p className="text-[16px] text-muted-foreground sm:text-[19px]">
+            총 176시간
+          </p>
+        </div>
 
         {/* Mobile & Tablet Stacked Cards (< 1024px) */}
         <ol className="grid gap-4 lg:hidden">

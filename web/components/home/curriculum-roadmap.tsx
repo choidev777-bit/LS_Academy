@@ -15,7 +15,7 @@ import {
 import { CORE_SUBJECTS, ROADMAP_PROJECTS } from "@/lib/site-data"
 
 const COACHING_SUMMARY =
-  "자기소개서·면접 코칭과 현직자 멘토링으로\n직무 이해도를 높이고 취업 경쟁력을 강화합니다"
+  "자기소개서·면접 코칭과 현직자\u00A0멘토링으로\n직무\u00A0이해도를 높이고 취업\u00A0경쟁력을 강화합니다"
 
 const SUPPORT_TRACK = [
   { icon: PresentationIcon, label: "현직자 강의" },
@@ -35,18 +35,18 @@ function RoadmapRow({ badge, title, location, summary }: RoadmapRowProps) {
     <li className="relative">
       <div
         tabIndex={0}
-        className="group flex w-full items-start gap-2.5 py-2.5 pr-1 pl-[11px] text-left transition-colors outline-none hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring sm:gap-4 sm:py-2 sm:pr-3 lg:items-center lg:py-1.5"
+        className="group flex w-full items-start gap-2 py-2.5 pr-1 pl-[11px] text-left transition-colors outline-none hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring sm:gap-4 sm:py-2 sm:pr-3 lg:items-center lg:py-1.5"
       >
         <span
           aria-hidden="true"
           className="relative z-10 mt-2 size-[9px] shrink-0 rounded-full border-2 border-[#7B9BFF] bg-background transition-colors group-hover:border-[#2C4CFD] group-focus-visible:border-[#2C4CFD] lg:mt-0 dark:border-[#6F8BFF]"
         />
-        <span className="mt-0.5 ml-0.5 flex w-[54px] shrink-0 items-center font-sans text-[13px] font-semibold text-[#2C4CFD] tabular-nums sm:ml-2 sm:w-[62px] sm:text-[15px] lg:mt-0 dark:text-[#87A8FF]">
+        <span className="mt-0.5 ml-0.5 flex w-[46px] shrink-0 items-center font-sans text-[13px] font-semibold text-[#2C4CFD] tabular-nums sm:ml-2 sm:w-[62px] sm:text-[15px] lg:mt-0 dark:text-[#87A8FF]">
           {badge}
         </span>
         <div className="grid min-w-0 flex-1 grid-cols-1 items-center gap-x-6 gap-y-1 lg:grid-cols-[310px_1fr] xl:grid-cols-[345px_1fr]">
           <div className="flex flex-col gap-0.5">
-            <span className="font-sans text-[16.5px] font-semibold tracking-[-0.015em] break-keep text-foreground transition-colors group-hover:text-[#2C4CFD] group-focus-visible:text-[#2C4CFD] sm:text-[20px] dark:group-hover:text-[#7BA0FF] dark:group-focus-visible:text-[#7BA0FF]">
+            <span className="font-sans text-[15.5px] leading-snug font-semibold tracking-[-0.02em] break-keep text-foreground transition-colors group-hover:text-[#2C4CFD] group-focus-visible:text-[#2C4CFD] sm:text-[20px] dark:group-hover:text-[#7BA0FF] dark:group-focus-visible:text-[#7BA0FF]">
               {title}
             </span>
             {location && (
@@ -126,9 +126,20 @@ export function CurriculumRoadmap() {
                   정규교과
                 </h3>
               </div>
-              <span className="inline-flex items-center gap-1.5 pl-[44px] text-sm font-medium break-keep text-muted-foreground sm:pl-0 sm:text-base sm:whitespace-nowrap">
-                <MapPinIcon className="size-4 shrink-0" aria-hidden="true" />
-                서울 성수 캠퍼스 · 스페이스에이드 성수지점
+              <span className="inline-flex items-start gap-1.5 pl-[44px] text-sm font-medium break-keep text-muted-foreground sm:items-center sm:pl-0 sm:text-base">
+                <MapPinIcon
+                  className="mt-0.5 size-4 shrink-0 sm:mt-0"
+                  aria-hidden="true"
+                />
+                <span className="flex flex-wrap items-center gap-x-1.5">
+                  <span className="whitespace-nowrap">서울 성수 캠퍼스</span>
+                  <span aria-hidden="true" className="hidden sm:inline">
+                    ·
+                  </span>
+                  <span className="whitespace-nowrap">
+                    스페이스에이드 성수지점
+                  </span>
+                </span>
               </span>
             </div>
 
@@ -152,12 +163,23 @@ export function CurriculumRoadmap() {
                   <LayersIcon className="size-4" aria-hidden="true" />
                 </span>
                 <h3 className="font-sans text-xl font-bold tracking-[-0.02em] break-keep text-foreground sm:text-2xl">
-                  팀 프로젝트 · 취업 코칭
+                  팀{"\u00A0"}프로젝트 · 취업{"\u00A0"}코칭
                 </h3>
               </div>
-              <span className="inline-flex items-center gap-1.5 pl-[44px] text-sm font-medium break-keep text-muted-foreground sm:pl-0 sm:text-base sm:whitespace-nowrap">
-                <MapPinIcon className="size-4 shrink-0" aria-hidden="true" />
-                경기 안성 캠퍼스 · LS미래원(LS그룹 연수원)
+              <span className="inline-flex items-start gap-1.5 pl-[44px] text-sm font-medium break-keep text-muted-foreground sm:items-center sm:pl-0 sm:text-base">
+                <MapPinIcon
+                  className="mt-0.5 size-4 shrink-0 sm:mt-0"
+                  aria-hidden="true"
+                />
+                <span className="flex flex-wrap items-center gap-x-1.5">
+                  <span className="whitespace-nowrap">경기 안성 캠퍼스</span>
+                  <span aria-hidden="true" className="hidden sm:inline">
+                    ·
+                  </span>
+                  <span className="whitespace-nowrap">
+                    LS미래원(LS그룹 연수원)
+                  </span>
+                </span>
               </span>
             </div>
 
@@ -169,11 +191,11 @@ export function CurriculumRoadmap() {
               />
               <RoadmapRow
                 badge={
-                  <span className="text-[11px] font-bold tracking-[0.02em] sm:text-[12.5px]">
+                  <span className="text-[10px] font-bold tracking-[0.01em] sm:text-[12.5px]">
                     CAREER
                   </span>
                 }
-                title="맞춤형 취업 코칭"
+                title={"맞춤형 취업\u00A0코칭"}
                 location="서울 성수 캠퍼스"
                 summary={COACHING_SUMMARY}
               />

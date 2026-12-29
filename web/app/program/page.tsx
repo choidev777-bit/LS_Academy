@@ -177,7 +177,7 @@ export default function ProgramPage() {
               <h3 className="text-xl font-semibold tracking-[-0.025em] text-foreground sm:text-2xl lg:text-[28px]">
                 {item.title}
               </h3>
-              <p className="type-body text-muted-foreground sm:whitespace-pre-line lg:text-[20px]">
+              <p className="type-body whitespace-pre-line text-muted-foreground lg:text-[20px]">
                 {item.description}
               </p>
             </li>
@@ -187,9 +187,9 @@ export default function ProgramPage() {
 
       <Section id="selection" kicker="03" title="교육생 모집 안내">
         <p className="mb-8 max-w-4xl text-[16px] leading-relaxed break-keep text-ink-secondary sm:mb-10 sm:text-[22px]">
-          AI·데이터 분야 실무 전문가를 꿈꾸는 분
+          AI·데이터{"\u00A0"}분야 실무{"\u00A0"}전문가를 꿈꾸는{"\u00A0"}분
           <br />
-          전공과 관계없이 지원 가능
+          전공과 관계없이 지원{"\u00A0"}가능
         </p>
 
         {/* 지원 대상 */}

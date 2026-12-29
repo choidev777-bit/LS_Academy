@@ -89,10 +89,10 @@
   letter-spacing: -0.04em;
   line-height: 1.24;
   margin: 12px 0 clamp(28px, 3vw, 44px);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 .section [data-slot="accordion-trigger"] {
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 .section [data-slot="accordion-trigger"]:global(.border-y) {
   padding-inline: 14px;
@@ -157,6 +157,6 @@
 }
 @media (max-width: 480px) {
   .intro p {
-    text-wrap: balance;
+    text-wrap: pretty;
   }
 }

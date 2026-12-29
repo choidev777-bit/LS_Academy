@@ -840,7 +840,7 @@ html:not(.dark) .ls-hero-title {
   line-height: 1.44;
   letter-spacing: -0.02em;
   word-break: keep-all;
-  text-wrap: balance;
+  text-wrap: pretty;
   color: rgba(236, 244, 255, 0.96);
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
@@ -857,7 +857,7 @@ html:not(.dark) .ls-hero-subtitle {
   line-height: 1.48;
   letter-spacing: -0.015em;
   word-break: keep-all;
-  text-wrap: balance;
+  text-wrap: pretty;
   color: rgba(203, 224, 255, 0.86);
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
 }

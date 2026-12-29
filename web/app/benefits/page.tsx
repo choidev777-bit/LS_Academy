@@ -41,17 +41,17 @@ const mentoringStages = [
   {
     code: "01",
     title: "프로젝트 기획",
-    text: "현업 요구사항과 업무 프로세스를 분석하고\n멘토와 함께 문제 정의 및 해결 방향을 설정합니다",
+    text: "현업\u00A0요구사항과 업무\u00A0프로세스를 분석하고\n멘토와 함께 문제\u00A0정의 및 해결\u00A0방향을 설정합니다",
   },
   {
     code: "02",
     title: "중간 점검 및 고도화",
-    text: "AI 서비스의 구현 과정과 기술적 문제를 점검하고\n멘토의 피드백을 반영해 서비스 완성도를 높입니다",
+    text: "AI\u00A0서비스의 구현\u00A0과정과 기술적\u00A0문제를 점검하고\n멘토의 피드백을 반영해 서비스\u00A0완성도를 높입니다",
   },
   {
     code: "03",
     title: "최종 발표 및 평가",
-    text: "완성한 AI 서비스를 직접 발표하고 시연하며\n현직자로부터 완성도와 업무 개선 효과를 평가받습니다",
+    text: "완성한 AI\u00A0서비스를 직접 발표하고 시연하며\n현직자로부터 완성도와 업무\u00A0개선\u00A0효과를 평가받습니다",
   },
 ] as const
 
@@ -70,9 +70,9 @@ export default function BenefitsPage() {
         }
         description={
           <>
-            LS 현직자의 강의와 멘토링으로 실무 역량을 높이고
-            <br className="hidden sm:block" /> 장학·채용 혜택과 공채 면접
-            특강으로 취업 경쟁력을 키웁니다
+            LS그룹{"\u00A0"}현직자의 강의와 멘토링으로 실무{"\u00A0"}역량을 높이고
+            <br /> 장학·채용 혜택과 공채{"\u00A0"}면접{"\u00A0"}특강으로
+            취업{"\u00A0"}경쟁력을 키웁니다
           </>
         }
         visual={<Photo name="mentor" />}
@@ -148,7 +148,7 @@ export default function BenefitsPage() {
                     {item.title}
                   </h3>
                 </div>
-                <p className="relative mt-3.5 text-[15px] leading-[1.6] break-keep text-muted-foreground sm:mt-5 sm:text-[17.5px] sm:whitespace-pre-line xl:text-[18.5px]">
+                <p className="relative mt-3.5 text-[15px] leading-[1.6] break-keep whitespace-pre-line text-muted-foreground sm:mt-5 sm:text-[17.5px] xl:text-[18.5px]">
                   {item.description}
                 </p>
               </li>
@@ -158,7 +158,11 @@ export default function BenefitsPage() {
       </Section>
 
       {/* 02 · LS그룹 현직자와 함께하는 교육 + 팀 프로젝트 멘토링 */}
-      <Section id="programs" kicker="02" title="LS그룹 현직자와 함께하는 교육">
+      <Section
+        id="programs"
+        kicker="02"
+        title={"LS그룹\u00A0현직자와 함께하는\u00A0교육"}
+      >
         <ItemGroup className="gap-0 border-y border-border">
           {BENEFITS_PROGRAMS.slice(0, 3).map((item, idx) => {
             const Icon = BENEFIT_ICONS[idx]
@@ -178,7 +182,7 @@ export default function BenefitsPage() {
                       </span>
                       <span>{item.title}</span>
                     </ItemTitle>
-                    <ItemDescription className="line-clamp-none text-[15px] leading-relaxed break-keep text-muted-foreground sm:text-[18.5px] sm:whitespace-pre-line">
+                    <ItemDescription className="line-clamp-none text-[14.5px] leading-relaxed break-keep text-muted-foreground sm:text-[18.5px] sm:whitespace-pre-line">
                       {item.description}
                     </ItemDescription>
                   </ItemContent>
@@ -228,7 +232,11 @@ export default function BenefitsPage() {
       </Section>
 
       {/* 03 · 수료 후에도 이어지는 취업 지원 */}
-      <Section id="post-grad" kicker="03" title="수료 후에도 이어지는 취업 지원">
+      <Section
+        id="post-grad"
+        kicker="03"
+        title={"수료\u00A0후에도 이어지는 취업\u00A0지원"}
+      >
         <div className="grid gap-5 md:grid-cols-2">
           {POST_GRAD_SUPPORT_ITEMS.map((item, index) => (
             <article
@@ -264,11 +272,15 @@ export default function BenefitsPage() {
       </Section>
 
       {/* 04 · 취업 멘토링 프로그램 (4단계 · @shadcn/item 리스트) */}
-      <Section id="career-prep" kicker="04" title="취업 멘토링 프로그램">
+      <Section
+        id="career-prep"
+        kicker="04"
+        title={"취업\u00A0멘토링 프로그램"}
+      >
         <p className="mb-7 max-w-4xl text-[16px] leading-relaxed break-keep text-ink-secondary sm:mb-10 sm:text-[22px]">
-          지원 서류 작성부터 실전 면접까지
+          지원{"\u00A0"}서류 작성부터 실전{"\u00A0"}면접까지
           <br />
-          취업 경쟁력 강화를 위한 단계별 맞춤형 코칭
+          취업{"\u00A0"}경쟁력 강화를 위한 단계별{"\u00A0"}맞춤형{"\u00A0"}코칭
         </p>
         <ItemGroup className="gap-0 border-y border-border">
           {CAREER_PREP_ITEMS.map((item, idx) => {
@@ -289,7 +301,7 @@ export default function BenefitsPage() {
                       </span>
                       <span>{item.title}</span>
                     </ItemTitle>
-                    <ItemDescription className="line-clamp-none text-[15px] leading-relaxed break-keep text-muted-foreground sm:text-[18.5px] sm:whitespace-pre-line">
+                    <ItemDescription className="line-clamp-none text-[14.5px] leading-relaxed break-keep text-muted-foreground sm:text-[18.5px] sm:whitespace-pre-line">
                       {item.description}
                     </ItemDescription>
                   </ItemContent>

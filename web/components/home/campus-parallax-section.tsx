@@ -472,7 +472,8 @@ export function CampusParallaxSection() {
       <div className="flex flex-col lg:hidden">
         <div className="border-b border-white/10 bg-[#050A17] px-[var(--edge)] py-8 sm:py-10">
           <h2 className="font-sans text-[24px] leading-snug font-semibold tracking-[-0.02em] break-keep text-white sm:text-4xl">
-            AI 전문 교육부터 LS 현업 프로젝트까지
+            AI{"\u00A0"}전문{"\u00A0"}교육부터
+            <br className="sm:hidden" /> LS{"\u00A0"}현업{"\u00A0"}프로젝트까지
           </h2>
         </div>
 
@@ -535,7 +536,7 @@ export function CampusParallaxSection() {
                 <p className="font-sans text-[14.5px] font-medium text-[#9FC7FF] sm:text-[15.5px]">
                   {scene.venue}
                 </p>
-                <p className="type-body text-white/90 sm:whitespace-pre-line">
+                <p className="type-body whitespace-pre-line text-white/90">
                   {scene.summary}
                 </p>
               </div>
